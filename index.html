@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SEUNGJIN — Interaction &amp; Experience Design Portfolio</title>
-<meta name="description" content="최승진의 인터랙션·경험 디자인 포트폴리오. About Me, Projects, Contact.">
+<meta name="description" content="최승진의 인터랙션·경험 디자인 포트폴리오. About, Projects, Contact.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SEUNGJIN — Portfolio">
 <meta property="og:description" content="Interaction &amp; Experience Design">
@@ -12,36 +12,60 @@
 <link rel="canonical" href="https://seungjinchoi-05.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@500&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+KR:wght@400;700&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;500&family=Zalando+Sans+Expanded:wght@500&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+KR:wght@400;700&family=Inter:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>
+:root{
+  --sans:"Zalando Sans","Helvetica Neue",Arial,sans-serif;
+  --vh:1vh;
+  /* 표지는 1920×1080 프레임을 화면 가로·세로 중 작은 쪽 기준으로 맞춤 */
+  --k:min(var(--u), calc(100 * var(--vh) / 1080));
+}
+@supports (height:1svh){:root{--vh:1svh}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.title{font:500 max(40px,calc(88 * var(--u)))/1.068 var(--display);letter-spacing:-.06em;white-space:nowrap}
-.title .arrow{font-family:var(--kr);font-weight:400;letter-spacing:0;display:inline-block;transform:translateY(.08em)}
+.label{font:400 max(13px,calc(15 * var(--u)))/normal var(--sans);color:#000}
 
-/* ── 표지 (43:1783) ─────────────────────────── */
-.cover{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#fff}
-.field{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--fs,1));pointer-events:none}
+/* ── 인트로 + 표지 (152:1205) ─────────────────
+   .intro가 스크롤 길이를 만들고 .stage가 화면에 고정된 채로
+   조리개만 크게 → 스크롤하면 줌아웃되며 표지가 드러남 */
+.intro{position:relative;height:calc(100 * var(--vh) + 140 * var(--vh))}
+.stage{position:sticky;top:0;height:calc(100 * var(--vh));min-height:520px;overflow:hidden;background:#fff;color:#111}
+.cv-in{opacity:0;will-change:opacity,transform}
+
+.gl{position:absolute;background:#dcdcdc;will-change:transform}
+.gl--v{top:0;bottom:0;width:1px;transform-origin:50% 50%}
+.gl--h{left:0;right:0;height:1px;transform-origin:50% 50%}
+.gl--v1{left:33.333%}.gl--v2{left:66.667%}
+.gl--h1{top:calc(220 / 1080 * 100%)}.gl--h2{top:calc(835 / 1080 * 100%)}
+
+.ap{position:absolute;left:50%;top:calc(545 / 1080 * 100%);width:calc(600 * var(--k));height:calc(600 * var(--k));transform:translate(-50%,-50%);pointer-events:none}
+.field{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform:scale(var(--fs,.3));will-change:transform}
 .field>*{position:absolute}
 .rings{left:0;top:0;width:1920px;height:1080px}
 .blade{left:620px;top:200px;width:680px;height:680px;transform-origin:50% 50%;will-change:transform,opacity}
 .cross{left:-3px;top:-1px;width:1920px;height:1080px;opacity:.7}
 .cross img{position:absolute}
 .particle{border-radius:50%}
-.cover__title{position:absolute;z-index:2;left:var(--pad);top:max(96px,calc(171 * var(--u)))}
-.discipline{position:absolute;z-index:2;left:var(--pad);bottom:max(28px,calc(83 * var(--u)));font:400 max(12px,calc(17 * var(--u)))/1.53 var(--mono);letter-spacing:.05em;color:rgba(0,0,0,.61)}
-.cover__word{position:absolute;z-index:2;right:var(--pad);bottom:max(112px,calc(138 * var(--u)));display:grid;justify-items:end}
-.cover__word span{grid-area:1/1}
-.cover__word .w-lab{opacity:0}
-.top-btn{position:fixed;z-index:40;right:max(16px,calc(117 * var(--u)));bottom:max(16px,calc(29 * var(--u)));width:48px;height:48px;border:1px solid #000;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 16px/1 var(--kr);color:rgba(0,0,0,.92);opacity:.7;transition:opacity .2s}
-.top-btn:hover{opacity:1}
 
-/* ── About Me (75:1383) ─────────────────────── */
-.about{padding:max(104px,calc(171 * var(--u))) var(--pad) max(80px,calc(187 * var(--u)))}
-.about__body{display:grid;grid-template-columns:405fr 586fr 689fr;margin-top:max(40px,calc(122 * var(--u)))}
+.c{position:absolute;font:400 max(11px,calc(14 * var(--k)))/calc(22 / 14) var(--sans);white-space:nowrap}
+.c--r{text-align:right}
+.c--top{top:calc(46 / 1080 * 100%)}
+.c--l{left:max(20px,calc(56 * var(--u)))}
+.c--rr{right:max(20px,calc(56 * var(--u)))}
+.c-brand{left:50%;transform:translateX(-50%);font-size:max(13px,calc(16 * var(--k)));line-height:normal}
+.c-tag{top:calc(390 / 1080 * 100%);font-size:max(11px,calc(13 * var(--k)));line-height:normal}
+.c-head{top:calc(435 / 1080 * 100%);font-size:max(34px,calc(84 * var(--k)));line-height:.9;letter-spacing:-.05em}
+.c-head--r{font-size:max(36px,calc(90 * var(--k)))}
+.c-kr{top:calc(650 / 1080 * 100%);font:400 max(14px,calc(20 * var(--k)))/1.6 var(--kr);color:#111}
+.c-foot{top:calc(926 / 1080 * 100%);line-height:calc(23 / 14)}
+.c-mid{left:50%;transform:translateX(-50%);text-align:center;font-size:max(11px,calc(13 * var(--k)))}
+
+/* ── About (152:1304) ───────────────────────── */
+.about{padding:max(96px,calc(299 * var(--u))) var(--pad) max(80px,calc(244 * var(--u)))}
+.about__body{display:grid;grid-template-columns:405fr 586fr 689fr;margin-top:max(16px,calc(13 * var(--u)))}
 .about__photo{width:100%;aspect-ratio:405/506;object-fit:cover;background:#e6e6e6}
-.about__quote{align-self:end;padding-left:calc(20 * var(--u));margin-bottom:calc(-1 * var(--u));font:400 max(15px,calc(20 * var(--u)))/1.45 var(--kr);letter-spacing:-.02em;color:rgba(42,43,48,.7)}
+.about__quote{align-self:end;padding-left:calc(21 * var(--u));margin-bottom:calc(10 * var(--u));font:400 max(15px,calc(20 * var(--u)))/1.45 var(--kr);letter-spacing:-.02em;color:rgba(42,43,48,.7)}
 .cv{margin-top:calc(70 * var(--u))}
 .cv__group+.cv__group{margin-top:max(36px,calc(63 * var(--u)))}
 .cv__label{font:400 max(15px,calc(18 * var(--u)))/1.44 var(--mono);letter-spacing:.01em;margin-bottom:max(10px,calc(16 * var(--u)))}
@@ -50,35 +74,32 @@ html{scroll-behavior:smooth}
 .cv__row dt{font:400 max(13px,calc(16 * var(--u)))/1.56 var(--mono);color:rgba(42,43,48,.82)}
 .cv__row dd{font:400 max(15px,calc(18 * var(--u)))/1.89 var(--kr);letter-spacing:-.02em;color:#121212}
 
-/* ── Projects (64:251) ──────────────────────── */
-.projects{padding:max(104px,calc(171 * var(--u))) 0 max(72px,calc(107 * var(--u))) var(--pad);overflow:hidden}
-.projects .title{margin-left:calc(2 * var(--u))}
-.projects__body{display:grid;grid-template-columns:calc(283 * var(--u)) minmax(0,1fr);margin-top:max(32px,calc(90 * var(--u)))}
+/* ── Projects (152:1322) ────────────────────── */
+.projects{padding:max(72px,calc(178 * var(--u))) 0 max(72px,calc(80 * var(--u))) var(--pad);overflow:hidden}
+.projects__body{display:grid;grid-template-columns:calc(426 * var(--u)) minmax(0,1fr);margin-top:max(16px,calc(38 * var(--u)))}
 .list-btn{display:flex;justify-content:space-between;align-items:center;width:max(132px,calc(180 * var(--u)));height:max(40px,calc(47 * var(--u)));padding:0 max(14px,calc(17 * var(--u)));border:1px solid #000;border-radius:50px;background:#fff;font:400 max(14px,calc(17.333 * var(--u)))/1 var(--kr);color:rgba(0,0,0,.92);transition:background .2s,color .2s}
 .list-btn:hover,.list-btn[aria-pressed="true"]{background:#000;color:#fff}
-.track-wrap{margin-top:calc(8 * var(--u))}
-.track{--cu:calc(max(280px, calc(405 * var(--u))) / 405);display:flex;gap:calc(20 * var(--cu));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:0 var(--pad) calc(28 * var(--cu)) 0;margin-bottom:calc(-28 * var(--cu));scrollbar-width:none}
+/* 카드 469.8×635.68 = 기존 405×548 × 1.16 → --cu 기준은 405 유지 */
+.track{--cu:calc(max(300px, calc(469.8 * var(--u))) / 405);display:flex;gap:calc(14.66 * var(--cu));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 var(--pad) calc(28 * var(--cu)) 0;margin-bottom:calc(-28 * var(--cu));scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .track.is-list{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}
-.arrows{display:flex;gap:max(20px,calc(22 * var(--u)));margin-top:max(16px,calc(22 * var(--u)))}
+.arrows{display:flex;gap:max(20px,calc(22 * var(--u)));margin-top:max(10px,calc(10 * var(--u)))}
 .arrows button{font:400 max(26px,calc(33.333 * var(--u)))/1.2 var(--kr);color:rgba(0,0,0,.92)}
 .arrows button:disabled{color:rgba(0,0,0,.25);cursor:default}
 .track.is-list~.arrows{visibility:hidden}
 
-/* 카드 405×548 · 커버 405×245 */
 .card{flex:none;position:relative;width:calc(405 * var(--cu));height:calc(548 * var(--cu));border-radius:calc(36 * var(--cu));background:#f9f9f9;overflow:hidden;scroll-snap-align:start}
 .card__cover{position:relative;height:calc(245 * var(--cu));border-radius:calc(12 * var(--cu));background:#000;overflow:hidden}
+.card__img{width:100%;height:100%;object-fit:cover}
 .ph{position:absolute;left:0;right:0;top:calc(43.78 * var(--cu));height:calc(157.43 * var(--cu));color:rgba(255,255,255,.83);
   background-image:linear-gradient(to right,rgba(255,255,255,.3) .5px,transparent .5px),linear-gradient(to bottom,rgba(255,255,255,.3) .5px,transparent .5px);
   background-size:calc(11.113 * var(--cu)) calc(11.113 * var(--cu))}
-.ph--top{top:0;height:calc(160.67 * var(--cu))}
 .ph__c1{left:calc(230.85 * var(--cu));top:calc(11.02 * var(--cu));width:calc(129.09 * var(--cu));height:calc(129.09 * var(--cu))}
 .ph__c2{left:calc(241.87 * var(--cu));top:calc(22.04 * var(--cu));width:calc(107.05 * var(--cu));height:calc(107.05 * var(--cu))}
 .ph img{position:absolute}
 .ph__rule{position:absolute;left:calc(7.41 * var(--cu));top:calc(144.78 * var(--cu));width:calc(390.18 * var(--cu));height:1px;background:currentColor;opacity:.5}
 .ph__tag{position:absolute;left:calc(7.41 * var(--cu));top:calc(6.79 * var(--cu));font:400 calc(3.396 * var(--cu))/normal var(--mono);white-space:nowrap}
 .ph__name{position:absolute;left:calc(7.41 * var(--cu));top:calc(62.97 * var(--cu));font:500 calc(24.078 * var(--cu))/1.3 var(--display);white-space:nowrap}
-.ph__name--kr{font:700 calc(24.573 * var(--cu))/1.3 var(--kr)}
 .card__body{padding:calc(25 * var(--cu)) calc(22 * var(--cu)) 0}
 .card__name{font:700 calc(33.333 * var(--cu))/calc(48 * var(--cu)) var(--kr);color:rgba(0,0,0,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card__name--long{font-size:calc(27 * var(--cu))}
@@ -88,80 +109,108 @@ html{scroll-behavior:smooth}
 .card__go{position:absolute;left:calc(22 * var(--cu));top:calc(492 * var(--cu));width:calc(42 * var(--cu));height:calc(42 * var(--cu));border-radius:50%;background:rgba(0,0,0,.05);display:grid;place-items:center;font:400 calc(21.333 * var(--cu))/1 var(--kr);color:rgba(0,0,0,.92);transition:background .2s,color .2s}
 a.card__go:hover{background:#000;color:#fff}
 .card__go[aria-disabled="true"]{color:rgba(0,0,0,.3);cursor:not-allowed}
-.card--malmoi{background:rgba(243,243,243,.5)}
+.card--malmoi{background:rgba(243,243,243,.5);border-radius:calc(8.62 * var(--cu))}
+.card--malmoi .card__cover{background:#f3f3f3}
 
-/* ── Contact (75:2372) ──────────────────────── */
-.contact{display:grid;grid-template-columns:1275fr 361fr 44fr;align-items:start;padding:max(80px,calc(216 * var(--u))) var(--pad) max(72px,calc(101 * var(--u)))}
-.contact__name{font:300 max(13px,calc(17 * var(--u)))/1.3 var(--latin);letter-spacing:.03em;margin-bottom:calc(9 * var(--u))}
-.contact__links{margin-top:calc(42 * var(--u));display:flex;flex-direction:column;gap:max(18px,calc(25 * var(--u)));font:400 max(16px,calc(19 * var(--u)))/1.3 var(--latin)}
+/* ── Contact (152:1590) ─────────────────────── */
+.contact{position:relative;overflow:hidden;padding-top:max(72px,calc(116 * var(--u)))}
+.contact__grid{display:grid;grid-template-columns:1134fr 490fr 176fr;padding:0 var(--pad)}
+.contact .label{grid-column:3;justify-self:start}
+.contact__links{grid-column:2;grid-row:2;margin-top:max(24px,calc(56 * var(--u)));display:flex;flex-direction:column;gap:max(18px,calc(25 * var(--u)));font:400 max(16px,calc(19 * var(--u)))/1.3 var(--latin)}
 .contact__links b{display:block;font-weight:500;margin-bottom:calc(8 * var(--u))}
 .contact__links .mail{color:rgba(0,0,0,.73)}
 .contact__links a:hover{text-decoration:underline;text-underline-offset:4px}
 .contact__links .be{font-weight:500}
-.contact__arrow{margin-top:calc(104 * var(--u));width:max(32px,calc(44 * var(--u)));transition:transform .25s}
-.contact__arrow img{width:100%;height:auto}
-.contact__arrow:hover{transform:translate(3px,-3px)}
+.mark{height:calc(313 * var(--u));margin-top:max(96px,calc(294 * var(--u)));overflow:hidden;padding-left:calc(20 * var(--u))}
+.mark span{display:block;font:500 calc(401 * var(--u))/1 var(--sans);letter-spacing:-.04em;color:#f1f1f1;white-space:nowrap;user-select:none}
 
-/* ── 모바일 ───────────────────────────────── */
+/* TOP: 스크롤 후 노출 */
+.top-btn{position:fixed;z-index:40;right:max(16px,calc(120 * var(--u)));bottom:max(16px,calc(40 * var(--u)));width:48px;height:48px;border:1px solid #000;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 16px/1 var(--kr);color:rgba(0,0,0,.92);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility .3s,background .2s,color .2s}
+.top-btn.is-on{opacity:1;visibility:visible;transform:none}
+.top-btn:hover{background:#000;color:#fff}
+
+/* ── 세로 화면 · 모바일 ─────────────────────── */
+@media (max-width:900px), (max-aspect-ratio:1/1){
+  .stage{--k:calc(min(100vw, 70 * var(--vh)) / 900)}
+  .gl--v{display:none}
+  .gl--h1{top:11%}.gl--h2{top:87%}
+  .c--top{top:24px}
+  .c-brand{display:none}
+  .ap{top:47%;width:min(80vw,46 * var(--vh));height:min(80vw,46 * var(--vh))}
+  .c-tag.c--l{top:15%}.c-head.c--l{top:calc(15% + 24px)}
+  .c-kr.c--l{display:none}
+  .c-tag.c--rr{top:auto;bottom:calc(13% + 158px)}.c-head.c--rr{top:auto;bottom:calc(13% + 84px)}
+  .c-kr.c--rr{top:auto;bottom:calc(13% + 14px)}
+  .c-foot{top:auto;bottom:20px;font-size:11px}
+  .c-mid{display:none}
+}
 @media (max-width:900px){
   .about__body{grid-template-columns:1fr;max-width:560px}
   .about__photo{max-width:320px}
-  .about__quote{padding:20px 0 0}
+  .about__quote{padding:20px 0 0;margin:0}
   .cv{margin-top:48px}
   .cv__row{grid-template-columns:132px 1fr;align-items:baseline}
   .cv__row dd{line-height:1.6}
   .cv__row dt{white-space:nowrap}
   .projects__body{grid-template-columns:1fr}
   .list-btn{margin-bottom:24px}
-  .contact{grid-template-columns:1fr auto}
-  .contact__links{grid-column:1;margin-top:40px}
-  .contact__arrow{grid-column:2;grid-row:2;align-self:end;margin-top:0}
+  .contact__grid{grid-template-columns:1fr}
+  .contact .label,.contact__links{grid-column:1}
 }
 @media (max-width:560px){
   .cv__row{grid-template-columns:1fr}
   .cv__row dd{margin-top:2px}
   .cv__row+.cv__row{margin-top:14px}
-  .title{font-size:min(40px,10.4vw)}
 }
 </style>
 </head>
 <body>
-<header class="gnb">
-  <div class="gnb__in">
-    <a class="gnb__brand" href="#top">SEUNGJIN</a>
-    <nav aria-label="주요 메뉴"><ul class="gnb__menu">
-      <li><a href="#about">PROFILE</a></li>
-      <li><a href="#projects">WORKS</a></li>
-    </ul></nav>
-  </div>
-</header>
-
 <main>
-  <!-- 표지 -->
-  <section class="cover" id="top" aria-label="표지">
-    <div class="field" id="field" aria-hidden="true">
-      <img class="rings" id="rings" src="assets/home/lens-rings.svg" alt="" width="1920" height="1080">
-      <img class="blade" src="assets/home/blade-1.svg" alt="" width="680" height="680">
-      <img class="blade" src="assets/home/blade-2.svg" alt="" width="680" height="680">
-      <img class="blade" src="assets/home/blade-3.svg" alt="" width="680" height="680">
-      <img class="blade" src="assets/home/blade-4.svg" alt="" width="680" height="680">
-      <img class="blade" src="assets/home/blade-5.svg" alt="" width="680" height="680">
-      <img class="blade" src="assets/home/blade-6.svg" alt="" width="680" height="680">
-      <img class="blade" src="assets/home/blade-7.svg" alt="" width="680" height="680">
-      <img class="blade" src="assets/home/blade-8.svg" alt="" width="680" height="680">
-      <div class="cross">
-        <img src="assets/home/crosshair-lines.svg" alt="" width="71" height="69" style="left:925px;top:507px">
-        <img src="assets/home/crosshair-dot.svg" alt="" width="10" height="10" style="left:955.3px;top:535.3px">
+  <!-- 인트로 → 표지 -->
+  <section class="intro" id="top" aria-label="표지">
+    <div class="stage" id="stage">
+      <i class="gl gl--v gl--v1 cv-in" aria-hidden="true"></i><i class="gl gl--v gl--v2 cv-in" aria-hidden="true"></i>
+      <i class="gl gl--h gl--h1 cv-in" aria-hidden="true"></i><i class="gl gl--h gl--h2 cv-in" aria-hidden="true"></i>
+
+      <div class="ap" id="ap" aria-hidden="true">
+        <div class="field" id="field">
+          <img class="rings" id="rings" src="assets/home/lens-rings.svg" alt="" width="1920" height="1080">
+          <img class="blade" src="assets/home/blade-1.svg" alt="" width="680" height="680">
+          <img class="blade" src="assets/home/blade-2.svg" alt="" width="680" height="680">
+          <img class="blade" src="assets/home/blade-3.svg" alt="" width="680" height="680">
+          <img class="blade" src="assets/home/blade-4.svg" alt="" width="680" height="680">
+          <img class="blade" src="assets/home/blade-5.svg" alt="" width="680" height="680">
+          <img class="blade" src="assets/home/blade-6.svg" alt="" width="680" height="680">
+          <img class="blade" src="assets/home/blade-7.svg" alt="" width="680" height="680">
+          <img class="blade" src="assets/home/blade-8.svg" alt="" width="680" height="680">
+          <div class="cross">
+            <img src="assets/home/crosshair-lines.svg" alt="" width="71" height="69" style="left:925px;top:507px">
+            <img src="assets/home/crosshair-dot.svg" alt="" width="10" height="10" style="left:955.3px;top:535.3px">
+          </div>
+        </div>
       </div>
+
+      <p class="c c--top c--l cv-in">[ Project ]<br>DESIGN PORTFOLIO</p>
+      <h1 class="c c--top c-brand cv-in">SEUNGJIN</h1>
+      <p class="c c--top c--rr c--r cv-in">[ Focus ]<br>USER EXPERIENCE</p>
+
+      <p class="c c-tag c--l cv-in">[ BEFORE ]</p>
+      <p class="c c-head c--l cv-in">From<br>visuals.</p>
+      <p class="c c-kr c--l cv-in">전에는 시안에<br>시선을 빼앗겼지만,</p>
+
+      <p class="c c-tag c--rr c--r cv-in">[ NOW ]</p>
+      <p class="c c-head c-head--r c--rr c--r cv-in">To<br>people.</p>
+      <p class="c c-kr c--rr c--r cv-in">이제 사용자의<br>눈으로 본다.</p>
+
+      <p class="c c-foot c--l cv-in">INTERACTION<br>EXPERIENCE<br>DESIGN</p>
+      <p class="c c-foot c-mid cv-in">APERTURE<br>A SHIFT IN PERSPECTIVE</p>
+      <p class="c c-foot c--rr c--r cv-in">CHOI SEUNGJIN<br>PORTFOLIO / 2026<br>SCROLL TO EXPLORE</p>
     </div>
-    <h1 class="title cover__title">APERTURE.</h1>
-    <p class="discipline">INTERACTION &amp;<br>EXPERIENCE DESIGN</p>
-    <p class="cover__word title" aria-label="USER."><span class="w-user">USER.</span><span class="w-lab" aria-hidden="true">LAB.</span></p>
   </section>
 
-  <!-- About Me -->
+  <!-- About -->
   <section class="about" id="about" aria-labelledby="about-title">
-    <h2 class="title" id="about-title">ABOUT ME<span class="arrow" aria-hidden="true">↴</span></h2>
+    <h2 class="label" id="about-title">About</h2>
     <div class="about__body">
       <img class="about__photo" src="assets/home/profile.webp" alt="최승진 프로필 사진" width="405" height="506" loading="lazy">
       <p class="about__quote">전에는 시안에 시선을 빼앗겼지만,<br>이제 사용자의 눈으로 본다.</p>
@@ -187,18 +236,14 @@ a.card__go:hover{background:#000;color:#fff}
 
   <!-- Projects -->
   <section class="projects" id="projects" aria-labelledby="projects-title">
-    <h2 class="title" id="projects-title">Projects. <span class="arrow" aria-hidden="true">↴</span></h2>
+    <h2 class="label" id="projects-title">Projects</h2>
     <div class="projects__body">
       <div><button class="list-btn" id="listBtn" type="button" aria-pressed="false" aria-controls="track"><span id="listLabel">LIST</span><span aria-hidden="true">↗</span></button></div>
-      <div class="track-wrap">
+      <div>
         <ul class="track" id="track" role="list">
           <!-- ↗ 링크: 웹 쇼잉 URL이 생기면 href만 바꾸면 됩니다 -->
           <li class="card card--malmoi">
-            <div class="card__cover" aria-hidden="true"><div class="ph ph--top">
-              <img class="ph__c1" src="assets/home/circle-outer.svg" alt="" style="left:calc(235.6 * var(--cu));top:calc(11.25 * var(--cu));width:calc(131.75 * var(--cu));height:calc(131.75 * var(--cu))">
-              <img class="ph__c2" src="assets/home/circle-inner.svg" alt="" style="left:calc(246.85 * var(--cu));top:calc(22.49 * var(--cu));width:calc(109.26 * var(--cu));height:calc(109.26 * var(--cu))">
-              <i class="ph__rule" style="top:calc(147.75 * var(--cu))"></i><span class="ph__tag">INTERACTIVE EXHIBITION</span><span class="ph__name ph__name--kr" style="top:calc(64.27 * var(--cu))">말모이</span>
-            </div></div>
+            <div class="card__cover"><img class="card__img" src="assets/home/malmoi-cover.webp" alt="말모이 — 그 많은 말들은 어디로 갔을까?" width="470" height="285" loading="lazy"></div>
             <div class="card__body">
               <h3 class="card__name">말모이</h3><div class="card__rule"></div>
               <p class="card__desc">감정에 어울리는 말을 발견하는 인터랙티브 리듬게임.</p>
@@ -265,65 +310,100 @@ a.card__go:hover{background:#000;color:#fff}
 
   <!-- Contact -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div>
-      <p class="contact__name">CHOI SEUNGJIN</p>
-      <h2 class="title" id="contact-title">Contact.</h2>
+    <div class="contact__grid">
+      <h2 class="label" id="contact-title">Contact</h2>
+      <div class="contact__links">
+        <div><b>gmail</b><a class="mail" href="mailto:sjin.c.26@gmail.com">sjin.c.26@gmail.com</a></div>
+        <a class="be" href="https://www.behance.net/323e4701" target="_blank" rel="noopener">behance</a>
+      </div>
     </div>
-    <div class="contact__links">
-      <div><b>gmail</b><a class="mail" href="mailto:sjin.c.26@gmail.com">sjin.c.26@gmail.com</a></div>
-      <a class="be" href="https://www.behance.net/323e4701" target="_blank" rel="noopener">behance</a>
-    </div>
-    <a class="contact__arrow" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sjin.c.26@gmail.com" target="_blank" rel="noopener" aria-label="Gmail 작성창 새 탭에서 열기"><img src="assets/home/arrow-ne.svg" alt="" width="44" height="44"></a>
+    <div class="mark" aria-hidden="true"><span>SEUNGJIN</span></div>
   </section>
 </main>
 
-<a class="top-btn" href="#top" aria-label="맨 위로">TOP</a>
+<a class="top-btn" id="topBtn" href="#top" aria-label="맨 위로">TOP</a>
 
 <script>
+/* 인트로: 조리개만 크게 → 스크롤하면 줌아웃 + 날개가 열리며 표지(웹)가 나타남 */
 (function(){
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var intro = document.querySelector('.intro'), stage = document.getElementById('stage');
+  var ap = document.getElementById('ap'), field = document.getElementById('field');
+  var rings = document.getElementById('rings'), topBtn = document.getElementById('topBtn');
+  var blades = [].slice.call(document.querySelectorAll('.blade'));
+  var ins = [].slice.call(document.querySelectorAll('.cv-in'));
 
-  /* 1920×1080 조리개 필드를 표지 크기에 맞춰 cover 배율로 */
-  var cover = document.querySelector('.cover'), field = document.getElementById('field');
-  function fit(){
-    var w = cover.clientWidth, h = cover.clientHeight;
-    /* 가로 화면은 1920×1080을 꽉 채우고, 세로(모바일) 화면은 조리개 지름(약 1040px)이 폭에 맞도록 */
-    var s = w/h >= 1.2 ? Math.max(w/1920, h/1080) : Math.max(w/1040, h*.5/1080);
-    field.style.setProperty('--fs', s);
-  }
-  fit(); addEventListener('resize', fit);
-
-  /* 초점 파티클 32개 (43:1834–1865) */
+  /* 초점 파티클 32개 */
   var P=[[1371.56,644.19,0],[1375.79,737.55,1],[1321.42,810.31,0],[1254.13,867.65,0],[1178.69,909.49,0],[1114.78,981.1,0],[1023.93,992.14,0],[934.83,985.16,0],[849.38,959.7,1],[754.19,966.36,0],[681.3,909.42,0],[622.51,840.81,0],[579.51,763.79,0],[553.28,681.81,0],[495.56,605.36,0],[500.91,512.74,1],[526.67,428.46,0],[566.42,351.02,0],[580.17,255.3,0],[650.11,195.07,0],[728.71,150.91,0],[812.46,123.85,0],[896.24,112.61,1],[983.84,72.47,0],[1071.62,96.98,0],[1150.9,137.4,0],[1218.92,191.39,0],[1309.97,223.42,0],[1355.29,303.61,0],[1381.63,387.58,1],[1393.34,476.37,0],[1386.18,561.75,0]];
   P.forEach(function(p){ var i=document.createElement('img'); i.className='particle'; i.alt=''; i.src='assets/home/particle-'+(p[2]?'l':'s')+'.svg';
     var s=p[2]?5.5:2.4; i.style.cssText='left:'+p[0]+'px;top:'+p[1]+'px;width:'+s+'px;height:'+s+'px'; field.appendChild(i); });
 
-  /* 조리개 모션: Iris(열림) → Rotate → Gathered(중앙) → Replay(열림)
-     값은 피그마 각 상태 프레임의 블레이드 중심·회전·불투명도 (Figma 회전 + = CSS 회전 −) */
-  var OPEN=[[134,16.2,24.06],[83.3,106.2,20.05],[-16.2,134,21.2],[-106.2,83.3,23.66],[-134,-16.2,24.06],[-83.3,-106.2,20.05],[16.2,-134,21.2],[106.2,-83.3,23.66]];
+  /* 날개 상태: 닫힘(중앙) → 회전 → 열림(피그마 152:1214) [x, y, 회전°] */
+  var SHUT=[0,0,0];
   var ROT =[[56.6,6.8,10.31],[35.2,44.8,6.3],[-6.8,56.6,7.45],[-44.8,35.2,9.91],[-56.6,-6.8,10.31],[-35.2,-44.8,6.3],[6.8,-56.6,7.45],[44.8,-35.2,9.91]];
-  var T=function(v){return 'translate('+v[0]+'px,'+v[1]+'px) rotate('+(-v[2])+'deg)'};
-  var blades=[].slice.call(document.querySelectorAll('.blade'));
-  blades.forEach(function(b,i){ b.style.transform=T(OPEN[i]); b.style.opacity=.46; });
-  document.getElementById('rings').style.opacity=.86;
-  if(calm || !Element.prototype.animate) return;
+  var OPEN=[[134,16.2,24.06],[83.3,106.2,20.05],[-16.2,134,21.2],[-106.2,83.3,23.66],[-134,-16.2,24.06],[-83.3,-106.2,20.05],[16.2,-134,21.2],[106.2,-83.3,23.66]];
 
-  var D=7200, ease='cubic-bezier(.65,0,.35,1)';
-  blades.forEach(function(b,i){
-    b.animate([
-      {offset:0,   transform:T(OPEN[i]),  opacity:.46, easing:ease},
-      {offset:.12, transform:T(OPEN[i]),  opacity:.46, easing:ease},
-      {offset:.36, transform:T(ROT[i]),   opacity:.86, easing:ease},
-      {offset:.52, transform:T([0,0,0]),  opacity:1},
-      {offset:.78, transform:T([0,0,0]),  opacity:1, easing:ease},
-      {offset:1,   transform:T(OPEN[i]),  opacity:.46}
-    ],{duration:D,iterations:Infinity});
-  });
-  document.getElementById('rings').animate([{opacity:.86},{opacity:.86,offset:.12},{opacity:.92,offset:.36},{opacity:1,offset:.52},{opacity:1,offset:.78},{opacity:.86}],{duration:D,iterations:Infinity});
-  /* 하단 단어: 열림 USER. / 모임 LAB. */
-  var sw=[{opacity:1},{opacity:1,offset:.3},{opacity:0,offset:.36},{opacity:0,offset:.8},{opacity:1,offset:.86},{opacity:1}];
-  document.querySelector('.w-user').animate(sw,{duration:D,iterations:Infinity});
-  document.querySelector('.w-lab').animate(sw.map(function(k){return {opacity:1-k.opacity,offset:k.offset}}),{duration:D,iterations:Infinity});
+  function clamp(v){ return v<0?0:v>1?1:v; }
+  function seg(p,a,b){ return clamp((p-a)/(b-a)); }
+  function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function mix(A,B,t){ return [lerp(A[0],B[0],t),lerp(A[1],B[1],t),lerp(A[2],B[2],t)]; }
+
+  var sEnd=.3, sStart=1, vh=innerHeight;
+  function measure(){
+    vh = stage.clientHeight;
+    var box = ap.offsetWidth;                       /* 표지 속 조리개 600×600 상자 */
+    sEnd = box/1000;                                /* 1920 필드 × 0.6 = 1152 → 600 상자 기준 */
+    var short = Math.min(stage.clientWidth, vh);
+    sStart = Math.max(short*1.12/828, sEnd*1.8);    /* 링 지름 828px이 화면 짧은 변을 살짝 넘도록 */
+  }
+
+  var target=0, cur=-1, raf=0;
+  function progress(){
+    var span = intro.offsetHeight - vh;
+    return span>0 ? clamp(-intro.getBoundingClientRect().top / span) : 1;
+  }
+  function render(p){
+    var z = ease(seg(p,0,.72));                     /* 줌아웃 */
+    field.style.setProperty('--fs', lerp(sStart,sEnd,z));
+    ap.style.clipPath = z>=1 ? 'inset(0)' : 'inset(' + (-(1-z)*3000) + 'px)';
+
+    var b = seg(p,.05,.7);                          /* 날개 열림 */
+    blades.forEach(function(el,i){
+      var v = b<.5 ? mix(SHUT,ROT[i],ease(b*2)) : mix(ROT[i],OPEN[i],ease(b*2-1));
+      el.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+(-v[2])+'deg)';
+      el.style.opacity = b<.5 ? lerp(1,.86,b*2) : lerp(.86,.46,b*2-1);
+    });
+    rings.style.opacity = lerp(1,.86,b);
+
+    var g = ease(seg(p,.35,.8)), t = seg(p,.5,.95); /* 그리드 → 텍스트 */
+    ins.forEach(function(el,i){
+      if(el.classList.contains('gl')){
+        el.style.opacity = g;
+        el.style.transform = el.classList.contains('gl--v') ? 'scaleY('+g+')' : 'scaleX('+g+')';
+      } else {
+        var d = ease(clamp(t*1.25 - (i%3)*.08));
+        el.style.opacity = d;
+        el.style.translate = '0 ' + ((1-d)*14) + 'px';
+      }
+    });
+  }
+  function tick(){
+    cur += (target-cur)*.14;
+    if(Math.abs(target-cur)<.0005) cur=target;
+    render(cur);
+    raf = cur!==target ? requestAnimationFrame(tick) : 0;
+  }
+  function onScroll(){
+    target = calm ? 1 : progress();
+    topBtn.classList.toggle('is-on', scrollY > intro.offsetHeight - vh*.5);
+    if(cur<0 || calm){ cur=target; render(cur); return; }
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+  if(calm) intro.style.height = 'auto';
+  measure(); onScroll();
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', function(){ measure(); render(cur); onScroll(); });
 })();
 
 /* Projects: 화살표 스크롤 + LIST 보기 전환 */
