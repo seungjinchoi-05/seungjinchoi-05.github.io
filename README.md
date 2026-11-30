@@ -5,7 +5,7 @@
 | 경로 | 내용 | 피그마 |
 |---|---|---|
 | `/` | 포트폴리오 홈 (표지·About Me·Projects·Contact) | 웹 메인 `75:1410` › 웹 표지 `75:2395` |
-| `/starbucks/` | Starbucks UI/UX Renewal 웹 쇼잉 | 콘텐츠 `66:1381` |
+| `/starbucks/` | Starbucks UI/UX Renewal — 표지 → 스크롤 확대 → 웹 쇼잉 | 표지 `243:1506` · 웹 쇼잉 `243:560` |
 | `/annyeong-weg/` | Annyeong Weg 웹 쇼잉 | 콘텐츠 `74:929` |
 
 외부 웹 쇼잉: 말모이 → https://leeyoujoungg.github.io/Malmoi/ · nexTree → https://nextree.framer.website/

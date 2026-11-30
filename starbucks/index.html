@@ -13,34 +13,226 @@
 <link rel="canonical" href="https://seungjinchoi-05.github.io/starbucks/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Roboto+Mono:wght@700&family=Noto+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<link rel="preload" as="image" href="img/hero-bg.webp">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/showcase.css">
-<style>:root{--show-max:1405px}</style>
+<style>
+/* 피그마 「Starbucks Project」(243:1506) 표지 → 스크롤하면 사진이 화면 가득 커지며
+   웹 쇼잉(243:560) 히어로로 이어집니다. 1920 프레임 기준 수치를 --u 배율로 옮겼습니다. */
+:root{--cover-bg:#f9f7f5;--side:max(16px,calc(60 * var(--u)));--gnb-h:max(56px,calc(73 * var(--u)))}
+body.show{padding-top:0;background:#fafafa}
+
+/* GNB: SEUNGJIN Inter Bold 22 / ABOUT·WORK Roboto Mono Bold 22 #8e8c8d */
+.gnb{height:var(--gnb-h);background:rgba(249,247,245,.92);transition:background .35s,color .35s}
+.gnb__in{margin:0 var(--side);padding:0;align-items:center;border:0}
+.gnb__brand{font:700 max(17px,calc(22 * var(--u)))/1.06 "Inter","Helvetica Neue",Arial,sans-serif;color:#121212;transition:color .35s}
+.gnb__menu{margin:0;gap:max(18px,calc(20 * var(--u)));font:700 max(13px,calc(22 * var(--u)))/1.06 "Roboto Mono",ui-monospace,monospace;color:#8e8c8d}
+.gnb__menu li{min-width:max(56px,calc(131 * var(--u)));text-align:center}
+.gnb__menu a{transition:color .35s}
+.gnb__menu a:hover{color:#121212}
+.gnb.is-over{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gnb.is-over .gnb__brand,.gnb.is-over .gnb__menu a{color:#fff}
+
+/* 인트로 = 표지 + 확대 구간 */
+.intro{position:relative;background:var(--cover-bg)}
+.stage-wrap{position:absolute;inset:0;z-index:3;pointer-events:none}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.clip{position:absolute;inset:0;background:#005840;clip-path:inset(var(--ct,0) var(--cr,0) var(--cb,0) var(--cl,0))}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;will-change:transform}
+.shot__bg{position:absolute;inset:0;width:100%;height:100%}
+.hero-t{opacity:var(--ht,0);transform:translateY(calc((1 - var(--ht,0)) * 24px))}
+.hero-t--kr{position:absolute;right:calc(1920px - 815px);top:399px;margin:0;text-align:right;font:800 42px/1.51 "SUIT","Pretendard","Noto Sans KR",sans-serif;color:#fff;white-space:nowrap}
+.hero-t--label{position:absolute;left:1110px;top:819px;margin:0;font:400 24px/normal "SUIT","Pretendard","Noto Sans KR",sans-serif;color:#fff;white-space:nowrap}
+.hero-t--logo{position:absolute;left:1097px;top:851px;width:621px;height:73px}
+/* 세로 화면용 히어로 문구 (사진 좌표 대신 화면 기준) */
+.hero-m{display:none;position:absolute;left:0;right:0;bottom:0;padding:120px 24px max(92px,calc(env(safe-area-inset-bottom) + 76px));background:linear-gradient(transparent,rgba(0,0,0,.55) 45%);color:#fff}
+.hero-m p{margin:0;font:800 clamp(22px,6.4vw,32px)/1.45 "SUIT","Pretendard","Noto Sans KR",sans-serif}
+.hero-m small{display:block;margin-top:28px;font:400 14px/normal "SUIT","Pretendard","Noto Sans KR",sans-serif}
+.hero-m img{width:min(78vw,320px);height:auto;margin-top:8px}
+
+/* 표지 본문 */
+.cover{position:relative;z-index:1;padding:var(--gnb-h) var(--side) max(56px,calc(67 * var(--u)))}
+.cover__ph{width:100%;aspect-ratio:1800/675}
+.cover__body{display:grid;grid-template-columns:calc(911 * var(--u)) minmax(0,1fr);margin-top:calc(60 * var(--u));transition:opacity .2s linear}
+.cover__title{margin-left:calc(-3 * var(--u));font:700 max(40px,calc(96 * var(--u)))/1.06 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;color:#121212}
+.details{padding-top:calc(29 * var(--u));max-width:calc(894 * var(--u))}
+.details h2{font:600 max(17px,calc(22 * var(--u)))/1.2 "Noto Sans KR",sans-serif;color:#121212;margin-bottom:max(12px,calc(17 * var(--u)))}
+.details dl{border-bottom:1px solid #c9c9c9}
+.details dl div{display:grid;grid-template-columns:calc(190 * var(--u)) minmax(0,1fr);column-gap:calc(114 * var(--u));padding:max(2px,calc(3 * var(--u))) 0;border-top:1px solid #c9c9c9;font:600 max(15px,calc(20 * var(--u)))/1.6 "Noto Sans KR",sans-serif;letter-spacing:.01em}
+.details dt{color:#7a7a7a}
+.details dd{color:#575757}
+.details dd.multi{line-height:1.3;padding:max(3px,calc(4 * var(--u))) 0}
+.details p{margin-top:max(36px,calc(77 * var(--u)));font:400 max(15px,calc(20 * var(--u)))/1.6 "Noto Sans KR",sans-serif;letter-spacing:.01em;color:#575757;text-align:justify}
+.spacer{height:var(--spacer,120vh)}
+
+/* 웹 쇼잉 */
+.show__stack{max-width:1920px}
+.show__stack img{background:#fafafa}
+
+/* TOP: 홈과 같은 버튼, 표지를 지나면 계속 노출 */
+.top-btn{position:fixed;z-index:40;right:max(16px,calc(120 * var(--u)));bottom:max(16px,calc(40 * var(--u)));width:48px;height:48px;border:1px solid #000;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 16px/1 var(--kr);color:rgba(0,0,0,.92);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility .3s,background .2s,color .2s}
+.top-btn.is-on{opacity:1;visibility:visible;transform:none}
+.top-btn:hover{background:#000;color:#fff}
+
+@media (max-width:760px){
+  .cover__ph{aspect-ratio:4/3}
+  .cover__body{grid-template-columns:1fr;row-gap:28px;margin-top:28px}
+  .details{max-width:none;padding-top:0}
+  .details dl div{grid-template-columns:96px minmax(0,1fr);column-gap:16px}
+  .details p{text-align:left}
+}
+@media (max-aspect-ratio:6/5){ .shot .hero-t{display:none} .hero-m{display:block} }
+.hero-m{opacity:var(--ht,0);transform:translateY(calc((1 - var(--ht,0)) * 24px))}
+
+/* 움직임 줄이기: 확대 없이 표지 → 히어로 → 웹 쇼잉 순서로 쌓기 */
+.calm .intro{display:flex;flex-direction:column}
+.calm .stage-wrap{order:2;position:relative;inset:auto}
+.calm .stage{position:relative;height:auto;aspect-ratio:16/9}
+.calm .clip{clip-path:none}
+.calm .spacer{display:none}
+</style>
 </head>
 <body class="show">
-<header class="gnb">
+<header class="gnb" id="gnb">
   <div class="gnb__in">
     <a class="gnb__brand" href="https://seungjinchoi-05.github.io/">SEUNGJIN</a>
+    <ul class="gnb__menu">
+      <li><a href="https://seungjinchoi-05.github.io/#about">ABOUT</a></li>
+      <li><a href="https://seungjinchoi-05.github.io/#projects">WORK</a></li>
+    </ul>
   </div>
 </header>
-<main>
-  <h1 class="sr-only">Starbucks UI/UX Renewal — UI/UX 앱 리뉴얼</h1>
+
+<main id="top">
+  <div class="intro" id="intro">
+    <!-- 확대되는 사진 레이어 -->
+    <div class="stage-wrap" aria-hidden="true"><div class="stage" id="stage">
+      <div class="clip" id="clip">
+        <div class="shot" id="shot">
+          <img class="shot__bg" src="img/hero-bg.webp" alt="" width="1920" height="1080" decoding="async">
+          <p class="hero-t hero-t--kr">주문부터 결제까지, 하나의 흐름으로<br>복잡함은 줄이고, 주문은 더 쉽게</p>
+          <p class="hero-t hero-t--label">UI/UX DESIGN App Renewal Project:</p>
+          <img class="hero-t hero-t--logo" src="img/starbucks-logo.webp" alt="" width="621" height="73">
+        </div>
+        <div class="hero-m">
+          <p>주문부터 결제까지,<br>하나의 흐름으로<br>복잡함은 줄이고,<br>주문은 더 쉽게</p>
+          <small>UI/UX DESIGN App Renewal Project:</small>
+          <img src="img/starbucks-logo.webp" alt="" width="621" height="73">
+        </div>
+      </div>
+    </div></div>
+
+    <!-- 표지 -->
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover__ph" id="ph" role="img" aria-label="스타벅스 매장에서 아이스 음료를 만드는 바리스타"></div>
+      <div class="cover__body" id="coverBody">
+        <h1 class="cover__title" id="cover-title">Starbucks<br>UI/UX Renewal</h1>
+        <div class="details">
+          <h2>Project Details</h2>
+          <dl>
+            <div><dt>Category</dt><dd>UI/UX Design</dd></div>
+            <div><dt>Services</dt><dd class="multi">UX Research<br>UI/UX Design<br>Design System</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+          </dl>
+          <p>앱스토어와 구글플레이의 리뷰 750여 개를 분석해 복잡한 주문 단계와 부족한 피드백을 주요 불편으로 파악했습니다. 이를 바탕으로 사이렌오더 흐름을 재구성하고 Quick Order를 제안했습니다. UI Kit와 컴포넌트 시스템을 정리해 화면 간 일관성을 높이고, 사용자의 취향과 상황을 고려한 주문 경험을 설계했습니다.</p>
+        </div>
+      </div>
+    </section>
+    <div class="spacer" id="spacer"></div>
+  </div>
+
+  <h2 class="sr-only">웹 쇼잉</h2>
   <div class="show__stack">
-    <img src="img/sb-01.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 1/12" width="1405" height="1917" decoding="async">
-    <img src="img/sb-02.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 2/12" width="1405" height="1917" decoding="async">
-    <img src="img/sb-03.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 3/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-04.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 4/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-05.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 5/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-06.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 6/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-07.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 7/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-08.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 8/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-09.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 9/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-10.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 10/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-11.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 11/12" width="1405" height="1917" loading="lazy" decoding="async">
-    <img src="img/sb-12.webp" alt="Starbucks UI/UX Renewal 웹 쇼잉 12/12" width="1405" height="1913" loading="lazy" decoding="async">
+    <img src="img/sb-01.webp" alt="Overview — 일관된 인터페이스를 통한 주문 경험 개선" width="1920" height="538" decoding="async">
+    <img src="img/sb-02.webp" alt="User Pain Points — 스타벅스만의 독보적인 O2O 서비스 설계 원칙" width="1920" height="1035" loading="lazy" decoding="async">
+    <img src="img/sb-03.webp" alt="User Pain Points — 앱 리뷰 750여 개로 본 사용자가 마주한 진짜 스타벅스 앱" width="1920" height="1080" loading="lazy" decoding="async">
+    <img src="img/sb-04.webp" alt="User Needs &amp; Wants — 사용자가 원하는 스타벅스 앱은 무엇일까?" width="1920" height="1080" loading="lazy" decoding="async">
+    <img src="img/sb-05.webp" alt="Problem Analysis — 기존 서비스 화면 구조 분석" width="1920" height="5091" loading="lazy" decoding="async">
+    <img src="img/sb-06.webp" alt="Project Goal — 사용자의 시간을 아끼는 빠른 주문 경험, As-is / To-be" width="1920" height="1167" loading="lazy" decoding="async">
+    <img src="img/sb-07.webp" alt="Persona — 가상 인물 설정을 통한 문제 정의" width="1920" height="1897" loading="lazy" decoding="async">
+    <img src="img/sb-08.webp" alt="Solution — 사용성 향상을 위해 개선한 5가지 핵심 기능과 즉시 주문형 IA" width="1920" height="2601" loading="lazy" decoding="async">
+    <img src="img/sb-09.webp" alt="Bench Marking — 유사 경쟁사를 분석하여 구체적인 방안을 제시" width="1920" height="2071" loading="lazy" decoding="async">
+    <img src="img/sb-10.webp" alt="Insight — #Intuitive #Seamless #Efficient" width="1920" height="1080" loading="lazy" decoding="async">
+    <img src="img/sb-11.webp" alt="Design System — 타이포그래피, 컬러 팔레트, 무드보드" width="1920" height="1767" loading="lazy" decoding="async">
+    <img src="img/sb-12.webp" alt="UI kit — 아이콘, 버튼, 옵션, 주문 상태 컴포넌트" width="1920" height="1449" loading="lazy" decoding="async">
+    <img src="img/sb-13.webp" alt="브랜드 무드 이미지" width="1920" height="1080" loading="lazy" decoding="async">
+    <img src="img/sb-14.webp" alt="Service — 홈, Quick Order, 나만의 메뉴, 실시간 주문 상태" width="1920" height="2784" loading="lazy" decoding="async">
+    <img src="img/sb-15.webp" alt="Service — 메뉴 카테고리, 상품 상세, 장바구니·결제 통합 흐름" width="1920" height="2800" loading="lazy" decoding="async">
+    <img src="img/sb-16.webp" alt="Final Thoughts — 복잡한 주문 과정을 단순화하고 일관된 주문 경험을 제안" width="1920" height="2850" loading="lazy" decoding="async">
   </div>
 </main>
 <footer class="show__foot"><a href="https://seungjinchoi-05.github.io/#projects">← ALL PROJECTS</a><span>© 2026 CHOI SEUNGJIN</span></footer>
+
+<a class="top-btn" id="topBtn" href="#top" aria-label="맨 위로">TOP</a>
+
+<script>
+/* 표지 사진(1800×675 박스)이 스크롤에 따라 화면 가득 커지고, 끝에서 히어로 문구가 나타남 */
+(function(){
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement, intro = document.getElementById('intro'),
+      stage = document.getElementById('stage'), clip = document.getElementById('clip'),
+      shot = document.getElementById('shot'), ph = document.getElementById('ph'),
+      body = document.getElementById('coverBody'), spacer = document.getElementById('spacer'),
+      gnb = document.getElementById('gnb'), topBtn = document.getElementById('topBtn');
+  var vw, vh, phTop, phLeft, phW, phH, s0, D, HOLD, end;
+
+  function measure(){
+    vw = root.clientWidth; vh = stage.clientHeight || innerHeight;
+    var r = ph.getBoundingClientRect(), y = scrollY;
+    phTop = r.top + y; phLeft = r.left; phW = r.width; phH = r.height;
+    var coverH = intro.offsetHeight - spacer.offsetHeight;
+    s0 = Math.max(0, coverH - vh);          // 표지를 끝까지 본 뒤부터 확대 시작
+    D = vh * 0.9; HOLD = vh * 0.45;          // 확대 구간 / 히어로 머무는 구간
+    spacer.style.height = Math.max(0, Math.max(coverH, vh) + D + HOLD - coverH) + 'px';
+    end = intro.offsetHeight - vh;          // 이 지점부터 웹 쇼잉이 올라옴
+  }
+  function ease(t){ return t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+  function lerp(a,b,t){ return a + (b-a)*t; }
+
+  function render(){
+    var y = scrollY, p = ease(Math.min(1, Math.max(0, (y - s0) / D)));
+    // 사진 박스(화면 좌표): 확대 전엔 표지와 함께 위로 이동, 이후 화면 전체로
+    var top0 = phTop - Math.min(y, s0);
+    var t = lerp(top0, 0, p), l = lerp(phLeft, 0, p),
+        w = lerp(phW, vw, p), h = lerp(phH, vh, p);
+    clip.style.setProperty('--ct', t + 'px');
+    clip.style.setProperty('--cl', l + 'px');
+    clip.style.setProperty('--cr', (vw - l - w) + 'px');
+    clip.style.setProperty('--cb', (vh - t - h) + 'px');
+    // 사진: 시작은 피그마 표지 크롭(폭 101.36%, 위로 -39.36%), 끝은 화면 cover
+    var k0 = phW * 1.0136 / 1920, x0 = phLeft - phW * .0014, y0 = top0 - phH * .3936;
+    var k0h = Math.max(k0, phH / 1080);     // 모바일 4:3 박스에서도 빈틈 없게
+    if (k0h > k0){ x0 = phLeft + (phW - 1920*k0h)/2; y0 = top0 + (phH - 1080*k0h)/2; k0 = k0h; }
+    var k1 = Math.max(vw/1920, vh/1080), x1 = (vw - 1920*k1)/2, y1 = (vh - 1080*k1)/2;
+    shot.style.transform = 'translate(' + lerp(x0,x1,p) + 'px,' + lerp(y0,y1,p) + 'px) scale(' + lerp(k0,k1,p) + ')';
+    var ht = Math.min(1, Math.max(0, (p - .7) / .3));
+    clip.style.setProperty('--ht', ht);
+    body.style.opacity = Math.max(0, 1 - p * 2.2);
+    gnb.classList.toggle('is-over', p > .6 && y < end + vh * .15);
+    topBtn.classList.toggle('is-on', y > vh * .5);
+  }
+
+  if (calm){
+    document.body.classList.add('calm');
+    clip.style.setProperty('--ht', 1);
+    shot.style.transform = 'none';
+    addEventListener('scroll', function(){ topBtn.classList.toggle('is-on', scrollY > innerHeight * .5); }, {passive:true});
+    // 정지 상태: 히어로를 16:9 박스에 맞춤
+    function fit(){ var k = stage.clientWidth/1920; shot.style.transform = 'scale(' + k + ')'; }
+    addEventListener('resize', fit); fit();
+    return;
+  }
+  var raf = 0;
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; render(); }); }
+  function onResize(){ measure(); render(); }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onResize);
+  addEventListener('load', onResize);
+  if (document.fonts) document.fonts.ready.then(onResize);
+  onResize();
+})();
+</script>
 </body>
 </html>
