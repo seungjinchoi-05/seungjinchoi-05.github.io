@@ -40,9 +40,13 @@ html{scroll-behavior:smooth}
 @keyframes spin{to{rotate:360deg}}
 
 /* ── 표지 (310:6591) ─────────────────────────── */
-.cover{height:calc(100 * var(--vh));min-height:560px;color:#111;--k:min(var(--u), calc(100 * var(--vh) / 1080))}
+.cover{height:calc(100 * var(--vh));min-height:560px;background:#000;color:#fff;--k:min(var(--u), calc(100 * var(--vh) / 1080))}
 .cover:focus{outline:none}
-.gl{position:absolute;z-index:0;background:#dcdcdc}
+/* 블랙 표지: 검정·회색 SVG를 반전해 화이트와 여러 농도의 그레이로 표현 (SVG 원본은 그대로) */
+.cover .deco,.cover .ap{filter:invert(1)}
+.cover .c-kr,.cover .c-tag{color:#b5b5b5}
+.cover .c-cap{color:#8a8a8a}
+.gl{position:absolute;z-index:0;background:#2e2e2e}
 .gl--v{top:0;bottom:0;width:1px}
 .gl--h{left:0;right:0;height:1px}
 .gl--v1{left:33.333%}.gl--v2{left:66.667%}
@@ -97,41 +101,33 @@ html.is-splash .cv-in{opacity:0}
 .work .sec__title{grid-area:title}
 .views{grid-area:views;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding-right:12px}
 .view-btn{display:inline-flex;justify-content:space-between;align-items:center;gap:10px;width:max(92px,calc(122 * var(--u)));height:max(34px,calc(35 * var(--u)));padding:0 12px;border:1px solid #e9e9e9;border-radius:500px;background:#fff;font:400 14px/1 var(--sans);color:#474747;transition:background .25s,color .25s,border-color .25s}
-.view-btn svg{flex:none;width:10px;height:10px}
-.view-btn:hover,.view-btn[aria-pressed="true"]{background:#000;border-color:#000;color:#fff}
+.view-btn svg{flex:none;width:12px;height:12px}
+.view-btn:hover{background:#f2f2f2;border-color:#d6d6d6;color:#111}
+.view-btn[aria-pressed="true"],.view-btn[aria-pressed="true"]:hover{background:#000;border-color:#000;color:#fff;cursor:default}
+.work__body>[hidden]{display:none!important}
 .view-btn:focus-visible{outline-offset:3px}
 .work__body{grid-area:body;min-width:0}
 
-/* GRID: 가로 카드 467×518, 간격 20 */
-.track{--cu:calc(max(300px, calc(467 * var(--u))) / 467);display:flex;gap:calc(20 * var(--cu));margin:0;padding:0 var(--pad) 2px 0;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.track::-webkit-scrollbar{display:none}
-.track:focus-visible{outline:1.5px solid #000;outline-offset:6px}
-.track>li{flex:none;scroll-snap-align:start}
-.card{display:flex;flex-direction:column;align-items:center;gap:calc(84 * var(--cu));width:calc(467 * var(--cu));height:calc(518 * var(--cu));padding:calc(23 * var(--cu)) 0 calc(21 * var(--cu));border:1px solid #e9e9e9;border-radius:calc(30 * var(--cu));background:#fbfbfb;color:#080808;transition:border-color .3s,box-shadow .3s}
+/* GRID: 반응형 격자 — 데스크톱 3열 · 좁은 화면 2열 · 모바일 1열. 카드 비율은 피그마 467 기준(--cu)을 칸 너비에 맞춤 */
+.track{--cu:calc(max(300px, calc(467 * var(--u))) / 467);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(16px,calc(20 * var(--u)));margin:0;padding:0 var(--pad) 2px 0;list-style:none}
+.track>li{display:flex;min-width:0;container-type:inline-size}
+.card{--cu:min(calc(100cqi / 467), 1px);display:flex;flex-direction:column;align-items:center;gap:calc(84 * var(--cu));width:100%;min-height:100%;padding:calc(23 * var(--cu)) 0 calc(28 * var(--cu));border:1px solid #e9e9e9;border-radius:calc(30 * var(--cu));background:#fbfbfb;color:#080808;transition:border-color .3s,box-shadow .3s}
 a.card:hover{border-color:#cfcfcf;box-shadow:0 12px 30px -18px rgba(0,0,0,.25)}
-.card__cover{flex:none;width:calc(414 * var(--cu));height:calc(252 * var(--cu));border-radius:calc(30 * var(--cu));background:#f1f1f1;overflow:hidden}
+.card__cover{flex:none;width:calc(100% - 53 * var(--cu));height:auto;aspect-ratio:414/252;border-radius:calc(30 * var(--cu));background:#f1f1f1;overflow:hidden}
 .card__cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 a.card:hover .card__cover img{transform:scale(1.03)}
 .card__body{align-self:stretch;padding:0 calc(30 * var(--cu))}
-.card__name{display:flex;align-items:center;gap:calc(6 * var(--cu));font:700 calc(20 * var(--cu))/1.2 var(--kr);color:#080808}
+.card__name{display:flex;align-items:center;gap:calc(6 * var(--cu));font:700 max(15px,calc(20 * var(--cu)))/1.2 var(--kr);color:#080808}
 .card__name span{position:relative}
 .card__name span::after{content:"";position:absolute;left:0;right:0;bottom:calc(-8 * var(--cu));height:1px;background:#282828}
 .card__name svg{flex:none;width:calc(24 * var(--cu));height:calc(24 * var(--cu));transition:transform .3s var(--ease)}
 a.card:hover .card__name svg{transform:translate(2px,-2px)}
-.card__desc{margin-top:calc(26 * var(--cu));font:400 calc(18 * var(--cu))/1.6 var(--kr);letter-spacing:.01em;color:#282828}
+.card__desc{margin-top:calc(26 * var(--cu));font:400 max(13px,calc(18 * var(--cu)))/1.6 var(--kr);letter-spacing:.01em;color:#282828}
 .latin{font-family:"Inter",var(--kr)}
 .is-soon .card__name svg,.is-soon .row__go{opacity:.25}
-.soon{display:inline-block;margin-left:2px;font:400 calc(12 * var(--cu))/1 var(--sans);color:#8c8c8c;letter-spacing:.02em}
-
-.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:max(20px,calc(33 * var(--u)));padding-right:var(--pad)}
-.arrows{display:flex;gap:max(12px,calc(20 * var(--u)));margin-left:-5px}
-.arrow{display:grid;place-items:center;width:36px;height:36px;color:#000;transition:color .25s,transform .25s var(--ease)}
-.arrow svg{width:24px;height:24px;overflow:visible}
-.arrow[aria-disabled="true"]{color:#c2c2c2;cursor:default}
-.arrow:not([aria-disabled="true"]):hover{transform:translateX(var(--nudge,0))}
-#prev{--nudge:-3px}#next{--nudge:3px}
-.progress{position:relative;width:max(120px,calc(218 * var(--u)));height:1px;background:#c2c2c2}
-.progress__bar{position:absolute;left:0;top:0;width:max(44px,calc(80 * var(--u)));height:1px;background:#000;transition:transform .5s var(--ease)}
+.soon{display:inline-block;margin-left:2px;font:400 max(11px,calc(12 * var(--cu)))/1 var(--sans);color:#8c8c8c;letter-spacing:.02em}
+@media (max-width:1279px){ .track{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .track{grid-template-columns:minmax(0,1fr)} }
 
 /* LIST: 행 1255×140, x545 */
 .rows{margin:calc(3 * var(--u)) var(--pad) 0 calc(142 * var(--u));padding:0;list-style:none;max-width:calc(1255 * var(--u))}
@@ -202,7 +198,6 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
   .about .ring-b,.work .orbit,.work .orbit-plus{display:none}
   .work__grid{grid-template-columns:1fr;grid-template-areas:"title" "views" "body";row-gap:16px}
   .views{margin-bottom:8px}
-  .track{--cu:calc(min(78vw, 360px) / 467)}
   .work .ring-c{width:520px;left:auto;right:-260px;top:-200px}
   .contact__grid{grid-template-columns:1fr;row-gap:20px}
   .contact__links{margin-top:0}
@@ -223,7 +218,7 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .spin{animation:none}
-  .card,.card__cover img,.progress__bar,.row,.row__go,.arrow,.top-btn,.card__name svg{transition:none}
+  .card,.card__cover img,.row,.row__go,.top-btn,.card__name svg,.view-btn{transition:none}
 }
 </style>
 </head>
@@ -310,14 +305,14 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
     <div class="work__grid">
       <h2 class="sec__title" id="work-title">WORK</h2>
       <div class="views" role="group" aria-label="프로젝트 보기 방식">
-        <button class="view-btn" type="button" data-view="list" aria-pressed="false" aria-controls="workList">LIST<svg viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M1.35 .5h9v9.02M10.35.5l-10 10" stroke="currentColor"/></svg></button>
-        <button class="view-btn" type="button" data-view="grid" aria-pressed="true" aria-controls="workGrid">GRID<svg viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M1.35 .5h9v9.02M10.35.5l-10 10" stroke="currentColor"/></svg></button>
+        <button class="view-btn" type="button" data-view="list" aria-pressed="false" aria-controls="workList">LIST<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 2h12M0 6h12M0 10h12" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <button class="view-btn" type="button" data-view="grid" aria-pressed="true" aria-controls="workGrid">GRID<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.6.6h4.2v4.2H.6zM7.2.6h4.2v4.2H7.2zM.6 7.2h4.2v4.2H.6zM7.2 7.2h4.2v4.2H7.2z" stroke="currentColor" stroke-width="1.2"/></svg></button>
       </div>
 
       <div class="work__body">
-        <!-- GRID: 기본 가로 카드 -->
+        <!-- GRID: 반응형 카드 격자 -->
         <div id="workGrid">
-          <ul class="track" id="track" tabindex="0" aria-label="프로젝트 카드 목록. 좌우 화살표 키로 이동">
+          <ul class="track" id="track" aria-label="프로젝트 카드 격자">
             <li><a class="card" href="https://leeyoujoungg.github.io/Malmoi/" target="_blank" rel="noopener">
               <div class="card__cover"><img src="assets/home/malmoi-cover.webp" alt="" width="470" height="285" loading="lazy"></div>
               <div class="card__body">
@@ -355,19 +350,11 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
                 <p class="card__desc">손의 형태로 동물 얼굴을 만든<br>AI 이미지 포스터 프로젝트</p>
               </div></div></li>
           </ul>
-          <div class="ctrl">
-            <div class="arrows">
-              <button class="arrow" type="button" id="prev" aria-label="이전 프로젝트" aria-controls="track" aria-disabled="true"><svg viewBox="0 0 25 24" fill="none" aria-hidden="true"><path d="M11.31 22.39.71 11.78 11.34 1.16M.71 11.78h23.56" stroke="currentColor"/></svg></button>
-              <button class="arrow" type="button" id="next" aria-label="다음 프로젝트" aria-controls="track"><svg viewBox="45 0 25 24" fill="none" aria-hidden="true"><path d="m58.23 22.39 10.61-10.61-10.63-10.62M68.84 11.78H45.27" stroke="currentColor"/></svg></button>
-            </div>
-            <div class="progress" aria-hidden="true"><i class="progress__bar" id="bar"></i></div>
-            <p class="sr-only" id="pos" aria-live="polite"></p>
-          </div>
         </div>
 
         <!-- LIST (328:1187) -->
         <div id="workList" hidden>
-          <ol class="rows">
+          <ol class="rows" aria-label="프로젝트 목록">
             <li><a class="row" href="https://leeyoujoungg.github.io/Malmoi/" target="_blank" rel="noopener">
               <span class="row__no">01</span>
               <span class="row__thumb"><img src="assets/home/malmoi-cover.webp" alt="" width="470" height="285" loading="lazy" style="object-position:50% 38%"></span>
@@ -457,8 +444,8 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
     var short = Math.min(cover.clientWidth, cover.clientHeight);
     sStart = Math.max(short*1.12/828, sEnd*1.8);                  /* 링 지름 828이 화면을 살짝 넘도록 */
   }
-  function setZoom(z){
-    field.style.setProperty('--fs', lerp(sStart,sEnd,z).toFixed(4));
+  function setZoom(z, k){                       /* k: 표지 호흡 배율(기본 1) */
+    field.style.setProperty('--fs', (lerp(sStart,sEnd,z) * (k||1)).toFixed(4));
     ap.style.clipPath = z>=1 ? '' : 'inset(' + (-(1-z)*3000).toFixed(1) + 'px)';
   }
   function setIntro(t){                         /* 그리드 → 글자 순으로 등장 */
@@ -476,36 +463,28 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
   }
   function clearIntro(){ ins.forEach(function(el){ el.style.opacity=''; el.style.transform=''; el.style.translate=''; }); }
 
-  /* 표지 인터랙션: 마우스가 조리개 중심에 가까울수록 조이고, 멀어지면 풂.
-     스크롤로 표지를 벗어날 때도 살짝 조임. 범위는 A_MIN(조임 한계)~1(피그마 열림). */
-  var A_MIN = .6, aCur = 1, aPtr = 1, aScr = 1, raf = 0, live = false, inView = true;
-  function aTarget(){ return Math.max(A_MIN, Math.min(aPtr, aScr)); }
-  function loop(){
-    var t = aTarget();
-    aCur += (t - aCur) * .085;                   /* 부드러운 보간 */
-    if(Math.abs(t-aCur) < .0008) aCur = t;
-    setBlades(aCur);
-    raf = (aCur!==t) ? requestAnimationFrame(loop) : 0;
+  /* 표지 호흡 모션: 마우스·스크롤과 무관하게 표지가 보이는 동안 계속 반복.
+     조리개 전체가 천천히 커질수록(최대 GROW배) 안쪽 날개는 B_MIN까지 오므라들고,
+     작아지며 원래 크기로 돌아올 때 날개가 다시 열림(1 = 피그마 열림 상태). */
+  var PERIOD = 7000, GROW = 1.14, B_MIN = .34;
+  var raf = 0, live = false, inView = true, elapsed = 0, last = 0;
+  function breathe(w){                         /* w: 0 작고 열림 → 1 크고 오므라듦 */
+    setZoom(1, lerp(1, GROW, w));
+    setBlades(lerp(1, B_MIN, w));
   }
-  function kick(){ if(calm){ aCur=aTarget(); setBlades(aCur); return; } if(!raf && inView) raf=requestAnimationFrame(loop); }
-  cover.addEventListener('pointermove', function(e){
-    if(!live || e.pointerType!=='mouse') return;
-    var r = ap.getBoundingClientRect();
-    var d = Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2)) / (r.width*.95);
-    var s = clamp(d); s = s*s*(3-2*s);           /* smoothstep */
-    aPtr = lerp(A_MIN, 1, s); kick();
-  });
-  cover.addEventListener('pointerleave', function(){ aPtr = 1; kick(); });
-  function onCoverScroll(){
-    if(!live) return;
-    var p = clamp(scrollY / Math.max(1, cover.offsetHeight*.8));
-    aScr = 1 - (1-A_MIN)*.75*p; kick();
+  function loop(now){
+    if(last) elapsed += Math.min(now - last, 100);   /* 탭 전환 등 긴 공백은 건너뜀 */
+    last = now;
+    breathe((1 - Math.cos(elapsed / PERIOD * 2 * Math.PI)) / 2);   /* 코사인: 양 끝에서 감속 */
+    raf = requestAnimationFrame(loop);
   }
+  function play(){ if(live && !calm && inView && !raf){ last = 0; raf = requestAnimationFrame(loop); } }
+  function pause(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ inView = es[0].isIntersecting; if(inView) kick(); }).observe(cover);
+    new IntersectionObserver(function(es){ inView = es[0].isIntersecting; inView ? play() : pause(); }).observe(cover);
   }
 
-  function goLive(){ live = true; root.classList.remove('is-splash'); clearIntro(); setZoom(1); onCoverScroll(); aCur = aTarget(); setBlades(aCur); }
+  function goLive(){ live = true; root.classList.remove('is-splash'); clearIntro(); setZoom(1); setBlades(1); play(); }
 
   /* 스플래시: 크게 닫힌 조리개 → 열리며 축소 → 표지 텍스트 등장 (약 1.9초, 한 번만) */
   measure();
@@ -535,7 +514,6 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
   var topBtn = document.getElementById('topBtn');
   function onScroll(){
     topBtn.classList.toggle('is-on', scrollY > cover.offsetHeight*.85);
-    onCoverScroll();
   }
   topBtn.addEventListener('click', function(e){
     e.preventDefault();
@@ -544,83 +522,21 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
     if(history.replaceState) history.replaceState(null,'',location.pathname);
   });
   addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', function(){ measure(); if(live) setZoom(1); onScroll(); });
+  addEventListener('resize', function(){ measure(); if(live && !raf) setZoom(1); onScroll(); });
   onScroll();
 })();
 
-/* ── WORK: GRID/LIST 전환 + 카드 이동 · 진행 표시 ── */
+/* ── WORK: GRID/LIST 보기 전환 (선택한 보기만 표시) ── */
 (function(){
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var track = document.getElementById('track'), prev = document.getElementById('prev'), next = document.getElementById('next');
-  var bar = document.getElementById('bar'), pos = document.getElementById('pos');
   var gridView = document.getElementById('workGrid'), listView = document.getElementById('workList');
   var btns = [].slice.call(document.querySelectorAll('.view-btn'));
-  var stops = [0], idx = 0, lock = null, settle = 0;
-
-  /* 멈출 위치: 각 카드 시작점(끝은 최대 스크롤로 맞춤). 데스크톱 6장 → 4개 위치 = 3단계 */
-  function compute(){
-    var cards = [].slice.call(track.children), max = track.scrollWidth - track.clientWidth;
-    if(!cards.length || max <= 1){ stops = [0]; return; }
-    var base = cards[0].offsetLeft, step = cards.length>1 ? cards[1].offsetLeft - base : max, out = [];
-    cards.forEach(function(c){
-      var p = Math.min(c.offsetLeft - base, max);
-      if(!out.length || p - out[out.length-1] > step*.35) out.push(p); else out[out.length-1] = p;
-    });
-    if(max - out[out.length-1] > step*.35) out.push(max); else out[out.length-1] = max;
-    stops = out;
-  }
-  function nearest(){
-    var x = track.scrollLeft, best = 0;
-    stops.forEach(function(p,i){ if(Math.abs(p-x) < Math.abs(stops[best]-x)) best = i; });
-    return best;
-  }
-  function render(i){
-    idx = i;
-    var n = stops.length, first = i<=0, last = i>=n-1;
-    prev.setAttribute('aria-disabled', first); next.setAttribute('aria-disabled', last);
-    var room = bar.parentNode.clientWidth - bar.offsetWidth;
-    bar.style.transform = 'translateX(' + (n>1 ? room*i/(n-1) : 0).toFixed(2) + 'px)';
-    pos.textContent = '프로젝트 위치 ' + (i+1) + ' / ' + n;
-  }
-  function go(i){
-    i = Math.max(0, Math.min(stops.length-1, i));
-    if(i===idx && Math.abs(track.scrollLeft - stops[i]) < 2) return;
-    lock = i; render(i);
-    track.scrollTo({left: stops[i], behavior: calm ? 'auto' : 'smooth'});
-    clearTimeout(settle); settle = setTimeout(function(){ lock = null; render(nearest()); }, 900);
-  }
-  prev.addEventListener('click', function(){ if(prev.getAttribute('aria-disabled')!=='true') go(idx-1); });
-  next.addEventListener('click', function(){ if(next.getAttribute('aria-disabled')!=='true') go(idx+1); });
-  track.addEventListener('keydown', function(e){
-    if(e.key==='ArrowRight'){ e.preventDefault(); go(idx+1); }
-    else if(e.key==='ArrowLeft'){ e.preventDefault(); go(idx-1); }
-    else if(e.key==='Home'){ e.preventDefault(); go(0); }
-    else if(e.key==='End'){ e.preventDefault(); go(stops.length-1); }
-  });
-  track.addEventListener('scroll', function(){
-    if(lock===null) render(nearest());               /* 직접 스와이프하면 위치를 바로 따라감 */
-    clearTimeout(settle);
-    settle = setTimeout(function(){ lock = null; render(nearest()); }, 140);
-  }, {passive:true});
-  /* 키보드로 카드 링크에 포커스가 가면 그 카드가 보이도록 */
-  track.addEventListener('focusin', function(e){
-    var li = e.target.closest('li'); if(!li) return;
-    var i = [].indexOf.call(track.children, li), base = track.children[0].offsetLeft, x = li.offsetLeft - base;
-    var j = 0; stops.forEach(function(p,k){ if(p <= x + 1) j = k; });
-    if(x < track.scrollLeft || x + li.offsetWidth > track.scrollLeft + track.clientWidth) go(j);
-  });
-  function refresh(){ compute(); render(Math.min(nearest(), stops.length-1)); }
-  addEventListener('resize', refresh);
-  addEventListener('load', refresh);
-
   function setView(v){
     var list = v === 'list';
     listView.hidden = !list; gridView.hidden = list;
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
-    if(!list){ track.scrollLeft = 0; refresh(); }
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); }); });
-  refresh();
+  setView('grid');
 })();
 </script>
 </body>
