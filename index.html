@@ -41,6 +41,12 @@ html{scroll-behavior:smooth}
 
 /* ── 표지 (310:6591) ─────────────────────────── */
 .cover{height:calc(100 * var(--vh));min-height:560px;color:#111;background:#fff;--k:min(var(--u), calc(100 * var(--vh) / 1080))}
+html.is-cover-transition .cover{transition:background-color 1.3s var(--ease),color 1.3s var(--ease)}
+html.is-cover-transition .cover .gl{transition:background-color 1.3s var(--ease),opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+html.is-cover-transition .cover .deco,
+html.is-cover-transition .cover .ap img,
+html.is-cover-transition .cover .cross img{transition:filter 1.3s var(--ease),opacity 1.3s var(--ease)}
+html.is-cover-transition .cover .cv-in{transition:opacity 1.3s var(--ease),color 1.3s var(--ease),transform 1.3s var(--ease),translate 1.3s var(--ease)}
 html.is-splash .cover{background:#050505;color:#f4f4f4}
 html.is-splash .cover .gl{background:#666}
 html.is-splash .cover .deco,
@@ -485,7 +491,7 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
   var raf = 0, live = false, inView = true, motionStart = 0;
   function coverMotion(now){
     if(!live || !inView || calm){ raf=0; return; }
-    if(!motionStart) motionStart=now;
+    if(!motionStart) motionStart=now-4500;              /* 전환 직후에는 표지의 열린 상태에서 시작 */
     var phase=((now-motionStart)%9000)/9000;
     var wave=(1-Math.cos(phase*Math.PI*2))/2;
     setZoom(lerp(.78,1,wave));
@@ -504,12 +510,22 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
     }).observe(cover);
   }
 
-  function goLive(){ live = true; root.classList.remove('is-splash'); clearIntro(); setZoom(1); setBlades(1); startCoverMotion(); }
+  function goLive(){
+    live = true;
+    clearIntro();
+    var wasSplash=root.classList.contains('is-splash');
+    root.classList.remove('is-splash');
+    if(wasSplash && !calm){
+      root.classList.add('is-cover-transition');
+      setTimeout(function(){ root.classList.remove('is-cover-transition'); },1300);
+    }
+    setZoom(1); setBlades(1); startCoverMotion();
+  }
 
-  /* 스플래시: 크게 닫힌 조리개 → 열리며 축소 → 표지 텍스트 등장 (약 1.9초, 한 번만) */
+  /* 스플래시: 크게 닫힌 조리개 → 열리며 축소 → 표지로 부드럽게 전환 (약 3초) */
   measure();
   if(root.classList.contains('is-splash')){
-    var DUR = 1900, t0 = 0, skip = false;
+    var DUR = 3000, t0 = 0, skip = false;
     setZoom(0); setBlades(0); setIntro(0);
     var frame = function(now){
       if(!t0) t0 = now;
