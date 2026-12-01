@@ -13,7 +13,7 @@
 <script>
 /* 첫 방문에만 조리개 스플래시 (모션 줄이기 설정이면 생략) */
 (function(){var d=document.documentElement;d.classList.add('js');
-  try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('sj-splash')) d.classList.add('is-splash'); }catch(e){}
+  try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is-splash'); }catch(e){}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -509,7 +509,6 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
   /* 스플래시: 크게 닫힌 조리개 → 열리며 축소 → 표지 텍스트 등장 (약 1.9초, 한 번만) */
   measure();
   if(root.classList.contains('is-splash')){
-    try{ localStorage.setItem('sj-splash','1'); }catch(e){}
     var DUR = 1900, t0 = 0, skip = false;
     setZoom(0); setBlades(0); setIntro(0);
     var frame = function(now){
