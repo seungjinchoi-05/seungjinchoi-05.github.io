@@ -40,7 +40,14 @@ html{scroll-behavior:smooth}
 @keyframes spin{to{rotate:360deg}}
 
 /* ── 표지 (310:6591) ─────────────────────────── */
-.cover{height:calc(100 * var(--vh));min-height:560px;color:#111;--k:min(var(--u), calc(100 * var(--vh) / 1080))}
+.cover{height:calc(100 * var(--vh));min-height:560px;color:#111;background:#fff;--k:min(var(--u), calc(100 * var(--vh) / 1080))}
+html.is-splash .cover{background:#050505;color:#f4f4f4}
+html.is-splash .cover .gl{background:#666}
+html.is-splash .cover .deco,
+html.is-splash .cover .ap img,
+html.is-splash .cover .cross img{filter:brightness(0) invert(1)}
+html.is-splash .cover .rings{opacity:.42}
+html.is-splash .cover .particle{opacity:.58}
 .cover:focus{outline:none}
 .gl{position:absolute;z-index:0;background:#dcdcdc}
 .gl--v{top:0;bottom:0;width:1px}
@@ -476,36 +483,30 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
   }
   function clearIntro(){ ins.forEach(function(el){ el.style.opacity=''; el.style.transform=''; el.style.translate=''; }); }
 
-  /* 표지 인터랙션: 마우스가 조리개 중심에 가까울수록 조이고, 멀어지면 풂.
-     스크롤로 표지를 벗어날 때도 살짝 조임. 범위는 A_MIN(조임 한계)~1(피그마 열림). */
-  var A_MIN = .6, aCur = 1, aPtr = 1, aScr = 1, raf = 0, live = false, inView = true;
-  function aTarget(){ return Math.max(A_MIN, Math.min(aPtr, aScr)); }
-  function loop(){
-    var t = aTarget();
-    aCur += (t - aCur) * .085;                   /* 부드러운 보간 */
-    if(Math.abs(t-aCur) < .0008) aCur = t;
-    setBlades(aCur);
-    raf = (aCur!==t) ? requestAnimationFrame(loop) : 0;
+  /* 표지에 머무는 동안 조리개가 천천히 커지고 작아지며 날개가 닫혔다 열림 */
+  var raf = 0, live = false, inView = true, motionStart = 0;
+  function coverMotion(now){
+    if(!live || !inView || calm){ raf=0; return; }
+    if(!motionStart) motionStart=now;
+    var phase=((now-motionStart)%9000)/9000;
+    var wave=(1-Math.cos(phase*Math.PI*2))/2;
+    setZoom(lerp(.78,1,wave));
+    setBlades(lerp(.42,1,wave));
+    raf=requestAnimationFrame(coverMotion);
   }
-  function kick(){ if(calm){ aCur=aTarget(); setBlades(aCur); return; } if(!raf && inView) raf=requestAnimationFrame(loop); }
-  cover.addEventListener('pointermove', function(e){
-    if(!live || e.pointerType!=='mouse') return;
-    var r = ap.getBoundingClientRect();
-    var d = Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2)) / (r.width*.95);
-    var s = clamp(d); s = s*s*(3-2*s);           /* smoothstep */
-    aPtr = lerp(A_MIN, 1, s); kick();
-  });
-  cover.addEventListener('pointerleave', function(){ aPtr = 1; kick(); });
-  function onCoverScroll(){
-    if(!live) return;
-    var p = clamp(scrollY / Math.max(1, cover.offsetHeight*.8));
-    aScr = 1 - (1-A_MIN)*.75*p; kick();
+  function startCoverMotion(){
+    if(!live || !inView || calm || raf) return;
+    raf=requestAnimationFrame(coverMotion);
   }
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ inView = es[0].isIntersecting; if(inView) kick(); }).observe(cover);
+    new IntersectionObserver(function(es){
+      inView=es[0].isIntersecting;
+      if(inView) startCoverMotion();
+      else if(raf){ cancelAnimationFrame(raf); raf=0; }
+    }).observe(cover);
   }
 
-  function goLive(){ live = true; root.classList.remove('is-splash'); clearIntro(); setZoom(1); onCoverScroll(); aCur = aTarget(); setBlades(aCur); }
+  function goLive(){ live = true; root.classList.remove('is-splash'); clearIntro(); setZoom(1); setBlades(1); startCoverMotion(); }
 
   /* 스플래시: 크게 닫힌 조리개 → 열리며 축소 → 표지 텍스트 등장 (약 1.9초, 한 번만) */
   measure();
@@ -535,7 +536,6 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
   var topBtn = document.getElementById('topBtn');
   function onScroll(){
     topBtn.classList.toggle('is-on', scrollY > cover.offsetHeight*.85);
-    onCoverScroll();
   }
   topBtn.addEventListener('click', function(e){
     e.preventDefault();
@@ -544,7 +544,7 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
     if(history.replaceState) history.replaceState(null,'',location.pathname);
   });
   addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', function(){ measure(); if(live) setZoom(1); onScroll(); });
+  addEventListener('resize', function(){ measure(); onScroll(); });
   onScroll();
 })();
 
