@@ -127,8 +127,6 @@ a.card:hover .card__cover img{transform:scale(1.03)}
 a.card:hover .card__name svg{transform:translate(2px,-2px)}
 .card__desc{margin-top:calc(26 * var(--cu));font:400 calc(18 * var(--cu))/1.6 var(--kr);letter-spacing:.01em;color:#282828}
 .latin{font-family:"Inter",var(--kr)}
-.is-soon .card__name svg,.is-soon .row__go{opacity:.25}
-.soon{display:inline-block;margin-left:2px;font:400 calc(12 * var(--cu))/1 var(--sans);color:#8c8c8c;letter-spacing:.02em}
 
 .ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:max(20px,calc(33 * var(--u)));padding-right:var(--pad)}
 .arrows{display:flex;gap:max(12px,calc(20 * var(--u)));margin-left:-5px}
@@ -332,33 +330,33 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
                 <p class="card__desc">손동작과 리듬게임으로 감정 어휘를<br>경험하는 실감형 콘텐츠</p>
               </div><span class="sr-only">(새 탭에서 웹 쇼잉 열기)</span></a></li>
             <li><a class="card" href="starbucks/" target="_blank" rel="noopener">
-              <div class="card__cover"><img src="starbucks/img/thumb.webp" alt="" width="1280" height="720" loading="lazy"></div>
+              <div class="card__cover" aria-hidden="true"></div>
               <div class="card__body">
                 <h3 class="card__name latin"><span>Starbucks UI/UX Renewal</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg></h3>
                 <p class="card__desc">사용자 리뷰를 바탕으로<br>주문 흐름을 개선한 앱 리뉴얼</p>
               </div><span class="sr-only">(새 탭에서 웹 쇼잉 열기)</span></a></li>
-            <li><div class="card is-soon" title="웹 쇼잉 준비 중">
-              <div class="card__cover"><img src="a/rangeye.webp" alt="" width="1546" height="864" loading="lazy"></div>
+            <li><div class="card" title="웹 쇼잉 준비 중">
+              <div class="card__cover" aria-hidden="true"></div>
               <div class="card__body">
-                <h3 class="card__name"><span>RANGEYE</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg><em class="soon">준비 중</em></h3>
+                <h3 class="card__name"><span>RANGEYE</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg></h3>
                 <p class="card__desc">차량 센터페시아와 클러스터를<br>설계한 차량 UI/UX 프로젝트</p>
               </div></div></li>
-            <li><div class="card is-soon" title="웹 쇼잉 준비 중">
+            <li><div class="card" title="웹 쇼잉 준비 중">
               <div class="card__cover" aria-hidden="true"></div>
               <div class="card__body">
-                <h3 class="card__name"><span>LEGO PLAYBACK</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg><em class="soon">준비 중</em></h3>
+                <h3 class="card__name"><span>LEGO PLAYBACK</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg></h3>
                 <p class="card__desc">90년대 문방구 추억을 담은<br>LEGO 브랜드 캠페인 프로젝트</p>
               </div></div></li>
-            <li><div class="card is-soon" title="웹 쇼잉 준비 중">
+            <li><div class="card" title="웹 쇼잉 준비 중">
               <div class="card__cover" aria-hidden="true"></div>
               <div class="card__body">
-                <h3 class="card__name"><span>형태와 컬러풀 배색</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg><em class="soon">준비 중</em></h3>
+                <h3 class="card__name"><span>형태와 컬러풀 배색</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg></h3>
                 <p class="card__desc">전통 탈의 형태와 색채를<br>재해석한 그래픽 디자인 프로젝트</p>
               </div></div></li>
-            <li><div class="card is-soon" title="웹 쇼잉 준비 중">
+            <li><div class="card" title="웹 쇼잉 준비 중">
               <div class="card__cover" aria-hidden="true"></div>
               <div class="card__body">
-                <h3 class="card__name"><span>실사의 위력</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg><em class="soon">준비 중</em></h3>
+                <h3 class="card__name"><span>실사의 위력</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg></h3>
                 <p class="card__desc">손의 형태로 동물 얼굴을 만든<br>AI 이미지 포스터 프로젝트</p>
               </div></div></li>
           </ul>
@@ -382,25 +380,25 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
               <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">(새 탭에서 웹 쇼잉 열기)</span></a></li>
             <li><a class="row" href="starbucks/" target="_blank" rel="noopener">
               <span class="row__no">02</span>
-              <span class="row__thumb"><img src="starbucks/img/thumb.webp" alt="" width="1280" height="720" loading="lazy"></span>
+              <span class="row__thumb" aria-hidden="true"></span>
               <span class="row__text"><strong class="row__name latin">Starbucks UI/UX Renewal</strong><span class="row__desc">사용자 리뷰를 바탕으로 <br>주문 흐름을 개선한 앱 리뉴얼</span></span>
               <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">(새 탭에서 웹 쇼잉 열기)</span></a></li>
-            <li><div class="row is-soon" title="웹 쇼잉 준비 중">
+            <li><div class="row" title="웹 쇼잉 준비 중">
               <span class="row__no">03</span>
-              <span class="row__thumb"><img src="a/rangeye.webp" alt="" width="1546" height="864" loading="lazy"></span>
+              <span class="row__thumb" aria-hidden="true"></span>
               <span class="row__text"><strong class="row__name">RANGEYE</strong><span class="row__desc">차량 센터페시아와 클러스터를 <br>설계한 차량 UI/UX 프로젝트</span></span>
               <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">웹 쇼잉 준비 중</span></div></li>
-            <li><div class="row is-soon" title="웹 쇼잉 준비 중">
+            <li><div class="row" title="웹 쇼잉 준비 중">
               <span class="row__no">04</span>
               <span class="row__thumb" aria-hidden="true"></span>
               <span class="row__text"><strong class="row__name">LEGO PLAYBACK</strong><span class="row__desc">90년대 문방구 추억을 담은 <br>LEGO 브랜드 캠페인 프로젝트</span></span>
               <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">웹 쇼잉 준비 중</span></div></li>
-            <li><div class="row is-soon" title="웹 쇼잉 준비 중">
+            <li><div class="row" title="웹 쇼잉 준비 중">
               <span class="row__no">05</span>
               <span class="row__thumb" aria-hidden="true"></span>
               <span class="row__text"><strong class="row__name">형태와 컬러풀 배색</strong><span class="row__desc">전통 탈의 형태와 색채를 <br>재해석한 그래픽 디자인 프로젝트</span></span>
               <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">웹 쇼잉 준비 중</span></div></li>
-            <li><div class="row is-soon" title="웹 쇼잉 준비 중">
+            <li><div class="row" title="웹 쇼잉 준비 중">
               <span class="row__no">06</span>
               <span class="row__thumb" aria-hidden="true"></span>
               <span class="row__text"><strong class="row__name">실사의 위력</strong><span class="row__desc">손의 형태로 동물 얼굴을 만든 <br>AI 이미지 포스터 프로젝트</span></span>
