@@ -48,6 +48,7 @@ html.is-cover-transition .cover .cross img,
 html.is-cover-transition .cover .rings,
 html.is-cover-transition .cover .particle{transition:filter 1.3s var(--ease),opacity 1.3s var(--ease)}
 html.is-cover-transition .cover .ap img{transition:filter 1.3s var(--ease)}
+html.is-cover-transition .cover .blade{transition:opacity 1.3s var(--ease),filter 1.3s var(--ease)}
 html.is-cover-transition .cover .cv-in{transition:opacity 1.3s var(--ease),color 1.3s var(--ease),transform 1.3s var(--ease),translate 1.3s var(--ease)}
 html.is-splash .cover{background:#050505;color:#f4f4f4}
 html.is-splash .cover .gl{background:#666}
@@ -56,6 +57,9 @@ html.is-splash .cover .ap img,
 html.is-splash .cover .cross img{filter:brightness(0) invert(1)}
 html.is-splash .cover .rings{opacity:.42}
 html.is-splash .cover .particle{opacity:.58}
+html.is-splash .cover .blade-line,
+html.is-splash .cover .gnode,
+html.is-splash .cover .cross img[src*="crosshair-dot"]{filter:url(#splash-line-only)}
 .cover:focus{outline:none}
 .gl{position:absolute;z-index:0;background:#dcdcdc}
 .gl--v{top:0;bottom:0;width:1px}
@@ -241,6 +245,16 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
 </style>
 </head>
 <body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="splash-line-only" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="erode" radius="3" result="inner" />
+      <feComposite in="SourceAlpha" in2="inner" operator="out" result="outline" />
+      <feFlood flood-color="#f4f4f4" result="line-color" />
+      <feComposite in="line-color" in2="outline" operator="in" result="line-only" />
+    </filter>
+  </defs>
+</svg>
 <main>
   <!-- 표지 -->
   <section class="sec cover" id="top" tabindex="-1" aria-label="표지">
@@ -256,14 +270,22 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
     <div class="ap" id="ap" aria-hidden="true">
       <div class="field" id="field">
         <img class="rings" id="rings" src="assets/home/lens-rings.svg" alt="" width="1920" height="1080">
-        <img class="blade" src="assets/home/blade-1.svg" alt="" width="680" height="680">
-        <img class="blade" src="assets/home/blade-2.svg" alt="" width="680" height="680">
-        <img class="blade" src="assets/home/blade-3.svg" alt="" width="680" height="680">
-        <img class="blade" src="assets/home/blade-4.svg" alt="" width="680" height="680">
-        <img class="blade" src="assets/home/blade-5.svg" alt="" width="680" height="680">
-        <img class="blade" src="assets/home/blade-6.svg" alt="" width="680" height="680">
-        <img class="blade" src="assets/home/blade-7.svg" alt="" width="680" height="680">
-        <img class="blade" src="assets/home/blade-8.svg" alt="" width="680" height="680">
+        <img class="blade blade-fill" src="assets/home/blade-1.svg" alt="" width="680" height="680">
+        <img class="blade blade-fill" src="assets/home/blade-2.svg" alt="" width="680" height="680">
+        <img class="blade blade-fill" src="assets/home/blade-3.svg" alt="" width="680" height="680">
+        <img class="blade blade-fill" src="assets/home/blade-4.svg" alt="" width="680" height="680">
+        <img class="blade blade-fill" src="assets/home/blade-5.svg" alt="" width="680" height="680">
+        <img class="blade blade-fill" src="assets/home/blade-6.svg" alt="" width="680" height="680">
+        <img class="blade blade-fill" src="assets/home/blade-7.svg" alt="" width="680" height="680">
+        <img class="blade blade-fill" src="assets/home/blade-8.svg" alt="" width="680" height="680">
+        <img class="blade blade-line" src="assets/home/blade-1.svg" alt="" width="680" height="680">
+        <img class="blade blade-line" src="assets/home/blade-2.svg" alt="" width="680" height="680">
+        <img class="blade blade-line" src="assets/home/blade-3.svg" alt="" width="680" height="680">
+        <img class="blade blade-line" src="assets/home/blade-4.svg" alt="" width="680" height="680">
+        <img class="blade blade-line" src="assets/home/blade-5.svg" alt="" width="680" height="680">
+        <img class="blade blade-line" src="assets/home/blade-6.svg" alt="" width="680" height="680">
+        <img class="blade blade-line" src="assets/home/blade-7.svg" alt="" width="680" height="680">
+        <img class="blade blade-line" src="assets/home/blade-8.svg" alt="" width="680" height="680">
         <div class="cross">
           <img src="assets/home/crosshair-lines.svg" alt="" width="71" height="69" style="left:925px;top:507px">
           <img src="assets/home/crosshair-dot.svg" alt="" width="10" height="10" style="left:955.3px;top:535.3px">
@@ -444,7 +466,8 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
 
   /* ── 표지 조리개 ─────────────────────────────── */
   var cover = document.getElementById('top'), ap = document.getElementById('ap'), field = document.getElementById('field');
-  var blades = [].slice.call(document.querySelectorAll('.blade'));
+  var blades = [].slice.call(document.querySelectorAll('.blade-fill'));
+  var lineBlades = [].slice.call(document.querySelectorAll('.blade-line'));
   var ins = [].slice.call(cover.querySelectorAll('.cv-in'));
 
   /* 초점 파티클 32개 (피그마 Focus particle 1–32) */
@@ -458,10 +481,15 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
   var OPEN=[[134,16.2,24.06],[83.3,106.2,20.05],[-16.2,134,21.2],[-106.2,83.3,23.66],[-134,-16.2,24.06],[-83.3,-106.2,20.05],[16.2,-134,21.2],[106.2,-83.3,23.66]];
   function mix(A,B,t){ return [lerp(A[0],B[0],t),lerp(A[1],B[1],t),lerp(A[2],B[2],t)]; }
   function setBlades(b){                       /* b: 0 닫힘 · .5 중간 · 1 열림 */
+    var splash = root.classList.contains('is-splash');
     blades.forEach(function(el,i){
       var v = b<.5 ? mix(SHUT,ROT[i],ease(b*2)) : mix(ROT[i],OPEN[i],ease(b*2-1));
-      el.style.transform='translate('+v[0].toFixed(2)+'px,'+v[1].toFixed(2)+'px) rotate('+(-v[2]).toFixed(3)+'deg)';
-      el.style.opacity = (b<.5 ? lerp(1,.86,b*2) : lerp(.86,.46,b*2-1)).toFixed(3);
+      var transform='translate('+v[0].toFixed(2)+'px,'+v[1].toFixed(2)+'px) rotate('+(-v[2]).toFixed(3)+'deg)';
+      var opacity=(b<.5 ? lerp(1,.86,b*2) : lerp(.86,.46,b*2-1)).toFixed(3);
+      el.style.transform=transform;
+      el.style.opacity=splash ? '0' : opacity;
+      lineBlades[i].style.transform=transform;
+      lineBlades[i].style.opacity=splash ? opacity : '0';
     });
   }
   var sEnd=.6, sStart=1;
