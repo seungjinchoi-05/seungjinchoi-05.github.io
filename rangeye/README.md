@@ -23,6 +23,9 @@
 - Design Keywords는 `.keywords-pin` 안에서 sticky로 잠시 고정(스크롤 홀드 = 뷰포트 높이 × 2.1)되어
   중앙 라인 → 굵기 전환 → 다이어그램 순서로 재생됩니다. 홀드 길이는 `js/sections/keywords.js`의 `HOLD`.
 - Visual Inspiration: `.inspiration-pin` 안에서 sticky 고정. 스크롤 진행도에 따라 이미지가 순서대로 전환되고,
-  스크롤을 멈추면 `HOLD`(2s)마다 자동 전환. 전환 시간 `DURATION`(0.8s), 이미지당 고정 거리 `PIN_PER_SLIDE`.
+  고정 중 스크롤을 멈추면 `HOLD`(2s)마다 자동 전환. 전환은 항상 한 장씩, 진행 중인 전환은 끊지 않고 완료 후 다음 장.
+  전환 시간 `DURATION`(0.8s), 이미지당 고정 거리 `PIN_PER_SLIDE`(뷰포트 × 0.8).
   이미지 추가는 `[data-insp-track]` 안에 `<img>`를 넣으면 됩니다 (`js/sections/inspiration.js`).
 - Home 아이콘 드로잉은 `js/sections/type.js` (1.5s 드로잉 → 유지 → 지워지며 초기화, 무한 반복).
+- Design Keywords 강조 문구: 초기 #323439·Regular → 고정 구간의 지정 지점에서 #FFFFFF·Bold 즉시 토글(`.is-on`), 역스크롤 시 복원.
+- 배포 시 `index.html`의 CSS/JS 주소 `?v=` 값을 올리면 브라우저 캐시 없이 바로 반영됩니다.
