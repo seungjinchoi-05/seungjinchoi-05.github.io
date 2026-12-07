@@ -17,12 +17,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <link rel="preload" as="image" href="img/imgD.webp">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/showcase.css">
 <style>
 /* 피그마 「인터렉션 보드」 RANGEYE 웹 쇼잉(598:1212)을 1920px 캔버스 그대로 HTML로 옮겼습니다.
    텍스트·도형·아이콘은 코드, 사진·목업 화면만 이미지입니다. 화면 폭에 맞춰 캔버스 전체를 zoom 합니다. */
-body.show{background:#fff}
-.rg{width:1920px;margin:0 auto;overflow:hidden}
+body{background:#fff}
+.rg{width:1920px;margin:0 auto;overflow:hidden;word-break:normal;overflow-wrap:break-word}
 .sec{position:relative;width:1920px;overflow:hidden}
 .sec>*,.sec .center>*,.scan__sensed>*,.type>*,.cmp>*{position:absolute;margin:0}
 .sec img{display:block;max-width:none}
@@ -44,7 +43,8 @@ body.show{background:#fff}
 
 /* User Research */
 .obs{display:flex;align-items:center;gap:8px;opacity:.8}
-.obs p{margin:0 0 4px;width:132px}
+.sec .obs>img{position:static;flex:none}
+.obs p{margin:0 0 4px;width:132px;white-space:nowrap}
 .obs p:last-child{margin:0}
 .pain{left:270px;top:883px;width:681px;height:348px;box-sizing:border-box;padding:50px;border-radius:80px;background:rgba(33,27,210,.6);display:flex;flex-direction:column;justify-content:center;gap:22px}
 .pain h3{margin:0;font:700 46px/40px "SUIT",sans-serif;letter-spacing:.46px;color:#f2f7fc}
@@ -58,16 +58,12 @@ body.show{background:#fff}
 
 /* Journey Map */
 .jtag{transform:translateX(-50%);font-size:20px;line-height:31px;letter-spacing:.2px;color:#121212;text-align:center}
-.draw{position:absolute;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.6,.05,.3,1)}
-.is-in .draw{clip-path:inset(0 0 0 0)}
-.dot{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-.is-in .dot{transform:none}
-.is-in .dot:nth-of-type(n){transition-delay:calc(var(--i,0) * 1ms)}
+.draw{position:absolute}
 
 /* Service Concept */
 .concept{width:447px;box-sizing:border-box;padding:20px;transform:translateX(-50%);display:flex;flex-direction:column;gap:126px;font-family:"SUIT",sans-serif}
 .concept h3{margin:0;font:700 32px/40px "SUIT",sans-serif;letter-spacing:.32px;color:#1b1b1c}
-.concept strong{display:block;font:800 20px/40px "SUIT",sans-serif;letter-spacing:.2px;color:rgba(27,27,28,.7)}
+.concept strong{display:block;font:900 20px/40px "SUIT",sans-serif;letter-spacing:.2px;color:rgba(27,27,28,.7)}
 .concept p{margin:0;font:400 20px/36px "SUIT",sans-serif;letter-spacing:-.4px;color:#272727;text-align:justify}
 
 /* Design Keywords */
@@ -93,42 +89,20 @@ body.show{background:#fff}
 .cmp__day{left:0;top:0;width:var(--x);height:100%;overflow:hidden}
 .cmp__day img{position:absolute}
 .cmp__bar{left:var(--x);top:0;width:3px;height:100%;margin-left:-1.5px;background:rgba(194,207,214,.95);pointer-events:none}
-.cmp__knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:rgba(5,8,14,.82);border:1px solid rgba(194,207,214,.6);font:500 14px/1 "JetBrains Mono",monospace;letter-spacing:2px;color:#e8eef2;white-space:nowrap;opacity:0;transition:opacity .25s}
-.cmp:hover .cmp__knob,.cmp:focus-within .cmp__knob{opacity:1}
 .cmp__range{inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
 .dot42{font:400 26px/normal "42dot Sans","SUIT",sans-serif;color:#fff;white-space:nowrap}
 .dot42 b{font-weight:700}
 
-/* 움직임 */
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(660px)}}
-.spin-slow{animation:spin 40s linear infinite}
-.pulse{animation:pulse 3.2s ease-in-out infinite}
-.slide{animation:slide 6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){
-  .spin-slow,.pulse,.slide{animation:none}
-  .draw,.dot{transition:none;clip-path:none;transform:none}
-}
 </style>
 </head>
-<body class="show">
-<header class="gnb" id="gnb">
-  <div class="gnb__in">
-    <a class="gnb__brand" href="https://seungjinchoi-05.github.io/">SEUNGJIN</a>
-    <ul class="gnb__menu">
-      <li><a href="https://seungjinchoi-05.github.io/#about">ABOUT</a></li>
-      <li><a href="https://seungjinchoi-05.github.io/#projects">WORK</a></li>
-    </ul>
-  </div>
-</header>
+<body>
 
 <main class="rg" id="rg">
 
 <section class="sec" id="top" style="height:1080px;background:#08112f" aria-label="RANGEYE">
   <img src="img/imgD.webp" alt="" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover" decoding="async" fetchpriority="high">
-  <img class="spin-slow" src="img/ellipse.svg" alt="" style="left:1265px;top:410px;width:220px;height:220px" loading="lazy" decoding="async">
-  <img class="pulse" src="img/ellipse1.webp" alt="" style="left:1215px;top:360px;width:320px;height:320px" loading="lazy" decoding="async">
+  <img src="img/ellipse.svg" alt="" style="left:1265px;top:410px;width:220px;height:220px" loading="lazy" decoding="async">
+  <img src="img/ellipse1.webp" alt="" style="left:1215px;top:360px;width:320px;height:320px" loading="lazy" decoding="async">
   <i class="tick" style="left:1375px;top:300px;width:1px;height:60px"></i>
   <i class="tick" style="left:1375px;top:680px;width:1px;height:60px"></i>
   <i class="tick" style="left:1155px;top:520px;width:60px;height:1px"></i>
@@ -177,7 +151,7 @@ body.show{background:#fff}
   <img src="img/ellipse3.webp" alt="" style="left:calc(25% + 230px);top:709px;width:400px;height:220px" loading="lazy" decoding="async">
   <img src="img/ellipse4.webp" alt="" style="left:calc(16.67% + 250px);top:632px;width:680px;height:374px" loading="lazy" decoding="async">
   <img src="img/ellipse5.webp" alt="" style="left:calc(8.33% + 230px);top:533px;width:1040px;height:572px" loading="lazy" decoding="async">
-  <img class="pulse" src="img/frame402.svg" alt="" style="left:calc(41.67% + 88px);top:797px;width:44px;height:44px" loading="lazy" decoding="async">
+  <img src="img/frame402.svg" alt="" style="left:calc(41.67% + 88px);top:797px;width:44px;height:44px" loading="lazy" decoding="async">
   <div style="left:0;top:0;width:1920px;height:686px;background:linear-gradient(rgba(8,17,47,.75),rgba(255,255,255,0))"></div>
   <h2 class="display" id="h-research" style="left:261px;top:222px;width:729px;color:#fff;line-height:.96">User<br>Research</h2>
   <p class="kr" style="left:261px;top:487px;width:516px;font-size:20px;line-height:40px;letter-spacing:-.8px;color:#fff">보호구역 관리 인력과 야생동물 수의사의 업무 환경과 행동 패턴을 조사해 주요 니즈와 페르소나를 도출했습니다.</p>
@@ -272,7 +246,7 @@ body.show{background:#fff}
     <i class="gl" style="left:1080px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1140px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1200px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1260px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1320px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1380px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1440px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1500px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1560px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1620px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1680px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1740px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1800px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1860px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1060px;top:0px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:60px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:120px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:180px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:240px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:300px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:360px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:420px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:480px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:540px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:600px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:660px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:720px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:780px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:840px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:900px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:960px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:1020px;width:860px;height:1px"></i>
     <p class="mono read" style="left:calc(58.33% - 8px);top:calc(50% + 64px)">RD-021<br>38.2°C</p><p class="mono read" style="left:calc(66.67% + 8px);top:calc(50% + 76px)">RD-022<br>38.3°C</p><p class="mono read" style="left:calc(91.67% - 152px);top:calc(50% + 80px)">RD-024<br>38.1°C</p><p class="mono read" style="left:calc(83.33% - 120px);top:calc(50% + 112px)">RD-023<br>38.4°C</p>
     <i class="stem" style="left:calc(58.33% - 16px);top:calc(50% + 84px);height:94px"></i><i class="stem" style="left:66.67%;top:calc(50% + 96px);height:74px"></i><i class="stem" style="left:calc(91.67% - 160px);top:calc(50% + 100px);height:60px"></i><i class="stem" style="left:calc(83.33% - 128px);top:calc(50% + 132px);height:54px"></i>
-    <img class="pulse" src="img/ellipse6.svg" alt="" style="left:calc(91.67% - 186px);top:calc(66.67% - 13px);width:52px;height:52px" loading="lazy" decoding="async"><img class="pulse" src="img/ellipse6.svg" alt="" style="left:calc(66.67% - 26px);top:calc(66.67% - 10px);width:52px;height:52px" loading="lazy" decoding="async"><img class="pulse" src="img/ellipse6.svg" alt="" style="left:calc(58.33% - 42px);top:calc(66.67% - 2px);width:52px;height:52px" loading="lazy" decoding="async"><img class="pulse" src="img/ellipse6.svg" alt="" style="left:calc(83.33% - 154px);top:calc(66.67% + 6px);width:52px;height:52px" loading="lazy" decoding="async">
+    <img src="img/ellipse6.svg" alt="" style="left:calc(91.67% - 186px);top:calc(66.67% - 13px);width:52px;height:52px" loading="lazy" decoding="async"><img src="img/ellipse6.svg" alt="" style="left:calc(66.67% - 26px);top:calc(66.67% - 10px);width:52px;height:52px" loading="lazy" decoding="async"><img src="img/ellipse6.svg" alt="" style="left:calc(58.33% - 42px);top:calc(66.67% - 2px);width:52px;height:52px" loading="lazy" decoding="async"><img src="img/ellipse6.svg" alt="" style="left:calc(83.33% - 154px);top:calc(66.67% + 6px);width:52px;height:52px" loading="lazy" decoding="async">
     <img src="img/ellipse7.svg" alt="" style="left:calc(91.67% - 166px);top:calc(66.67% + 7px);width:12px;height:12px" loading="lazy" decoding="async"><img src="img/ellipse7.svg" alt="" style="left:calc(66.67% - 6px);top:calc(66.67% + 10px);width:12px;height:12px" loading="lazy" decoding="async"><img src="img/ellipse7.svg" alt="" style="left:calc(58.33% - 22px);top:calc(66.67% + 18px);width:12px;height:12px" loading="lazy" decoding="async"><img src="img/ellipse7.svg" alt="" style="left:calc(83.33% - 134px);top:calc(66.67% + 26px);width:12px;height:12px" loading="lazy" decoding="async">
   </div>
   <p class="mono" style="left:50%;top:calc(100% - 80px);font-weight:500;font-size:16px;letter-spacing:4.8px;color:rgba(255,255,255,.7)">SEEN</p>
@@ -299,7 +273,7 @@ body.show{background:#fff}
   <div class="type" style="left:calc(50% + .5px);top:calc(33.33% + 442.67px)">
     <p>Noto Sans KR</p>
     <img src="img/vector937.svg" alt="" style="left:329px;top:351.5px;width:700px;height:1px" loading="lazy" decoding="async">
-    <img class="slide" src="img/ellipse844.svg" alt="" style="left:349px;top:343px;width:18px;height:18px" loading="lazy" decoding="async">
+    <img src="img/ellipse844.svg" alt="" style="left:349px;top:343px;width:18px;height:18px" loading="lazy" decoding="async">
   </div>
   <img src="img/group3001.webp" alt="홈 아이콘 그리드" style="left:calc(33.33% + 192px);top:calc(66.67% + 119.33px);width:250px;height:250px;object-fit:cover" loading="lazy" decoding="async">
   <img src="img/vector123.svg" alt="" style="left:calc(33.33% + 190px);top:calc(66.67% + 151.83px);width:254px;height:1px" loading="lazy" decoding="async">
@@ -316,7 +290,7 @@ body.show{background:#fff}
   <div class="cmp" id="cmp" style="left:0;top:calc(33.33% + 182.33px)" role="group" aria-label="주간·야간 화면 비교">
     <img src="img/slot357.webp" alt="야간 모드 클러스터·센터페시아 화면" style="left:0;top:0;width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async">
     <div class="cmp__day"><img src="img/slot358.webp" alt="주간 모드 클러스터·센터페시아 화면" style="left:0;top:0;width:1923px;height:361.4px;max-width:none" loading="lazy" decoding="async"></div>
-    <div class="cmp__bar"><span class="cmp__knob" aria-hidden="true">DAY&nbsp;&nbsp;|&nbsp;&nbsp;NIGHT</span></div>
+    <div class="cmp__bar"></div>
     <input class="cmp__range" id="cmpRange" type="range" min="0" max="100" value="50" step="0.1" aria-label="주간·야간 비교 위치">
   </div>
 </section>
@@ -330,7 +304,6 @@ body.show{background:#fff}
 </section>
 </main>
 
-<footer class="show__foot"><a href="https://seungjinchoi-05.github.io/#projects">← ALL PROJECTS</a><span>© 2026 CHOI SEUNGJIN</span></footer>
 
 <script>
 (function(){
@@ -347,15 +320,6 @@ body.show{background:#fff}
     }
   }
   addEventListener('resize', fit); fit();
-
-  // 여정 지도: 화면에 들어오면 곡선이 그려지고 점이 차례로 나타남
-  document.querySelectorAll('.dot').forEach(function(d, i){ d.style.transitionDelay = (300 + i * 120) + 'ms'; });
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, {threshold:.35});
-    document.querySelectorAll('.draw').forEach(function(d){ io.observe(d.closest('.sec')); });
-  } else document.querySelectorAll('.sec').forEach(function(s){ s.classList.add('is-in'); });
 
   // 주간/야간 비교 슬라이더
   var cmp = document.getElementById('cmp'), range = document.getElementById('cmpRange');
