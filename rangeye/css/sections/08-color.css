@@ -1,10 +1,10 @@
-/* 08 VISUAL LANGUAGE · COLOR — Figma 551:2316 (1920×1218) */
-.color{height:1218px;background:#fff}
-.color__lead{left:970px;top:277px;width:555px;font-weight:400;font-size:20px;line-height:40px;letter-spacing:-.6px;color:var(--c-body)}
+/* 08 VISUAL LANGUAGE · COLOR — Figma 551:2316, 수정 시안 기준 1920×1302 */
+.color{height:1302px;background:#fff}
+.color__lead{left:1087px;top:335px;width:555px;font-weight:400;font-size:20px;line-height:40px;letter-spacing:-.6px;color:var(--c-body)}
 .color__lead p{white-space:nowrap}
-.color__title{left:270px;top:126px;width:1380px;color:var(--c-ink)}
+.color__title{left:270px;top:170px;width:1380px;color:var(--c-ink)}
 
-.color__chart{left:0;top:0;width:1920px;height:1218px}
+.color__chart{left:0;top:44px;width:1920px;height:1218px} /* 원형·라벨·연결선·HEX 전체 44px 아래로 (상대 배치 동일) */
 .color__chart > *{position:absolute}
 /* 원형 그래픽은 처음부터 표시 (겹침: Dark → Primary → Gray → White, 배경 블러 포함) */
 .swatch{border-radius:50%}
