@@ -1,7 +1,8 @@
 /* 06 DESIGN KEYWORDS — 섹션을 화면에 고정(스크롤 홀드)한 상태에서 순서대로 재생
    ⓪ Service Direction에서 내려온 중앙 라인 ②가 'Design Keywords'까지 이어짐
-   ① '명확한 정보 전달과 직관적인 상황 인지를 통해' : 주변 문장과 같은 컬러(rgba(235,235,235,.2))·Regular 에서
-      화이트·Bold(700)로 스크롤에 따라 점진 전환 → 강조 완료 후 짧은 간격을 두고 ②가 시작
+   ① '명확한 정보 전달과 직관적인 상황 인지를 통해' : 초기 #323439 · Regular
+      → 특정 스크롤 지점에 닿는 순간 #FFFFFF · Bold 로 즉시 전환(컬러·굵기 동시), 역스크롤 시 즉시 복원
+      → 짧은 간격 후 ②가 시작
       - 글자마다 Bold 기준 폭을 고정해 굵기가 변해도 글자 위치·줄바꿈이 바뀌지 않음
    ② 이어서 USER → 화살표 → 원형 3개(외곽선이 그려짐) → 화살표 → RANGEYE 순차 등장 */
 window.RANGEYE.register('keywords', function (section, R) {
@@ -10,7 +11,7 @@ window.RANGEYE.register('keywords', function (section, R) {
   var steps = section.querySelectorAll('[data-kw-step]');
   var line2 = section.querySelector('[data-flow-line="2"]');
   var pin = section.closest('[data-kw-pin]');
-  var HOLD = 2.1; // 고정 구간 길이 = 뷰포트 높이 × 2.1 (페이지 스크롤 속도는 그대로)
+  var HOLD = 1.6; // 고정 구간 길이 = 뷰포트 높이 × 1.6 (다이어그램 진행 속도는 이전과 동일)
   if (R.reducedMotion) return {};
 
   // 고정 구간 높이(캔버스 px) = 섹션 높이 + 홀드 거리
@@ -37,19 +38,12 @@ window.RANGEYE.register('keywords', function (section, R) {
     chars.forEach(function (c) { c.style.width = (c.getBoundingClientRect().width / k) + 'px'; });
   }
   lockWidths();
+  focus.style.fontWeight = '';   // 굵기는 CSS 상태 클래스(.is-on)로만 제어
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
-    var w = focus.style.fontWeight; lockWidths(); focus.style.fontWeight = w;
+    lockWidths(); focus.style.fontWeight = '';
   });
 
-  // 강조 진행도 0 → 1 : 굵기 400 → 700, 컬러 주변 문장(235,235,235 / 20%) → 화이트
-  var weight = { v: 0 };
-  function applyWeight() {
-    var k = weight.v;
-    focus.style.fontWeight = (400 + 300 * k).toFixed(1);
-    var c = Math.round(235 + 20 * k);
-    focus.style.color = 'rgba(' + c + ',' + c + ',' + c + ',' + (0.2 + 0.8 * k).toFixed(3) + ')';
-  }
-  applyWeight();
+  focus.classList.add('is-armed'); // 초기 상태(#323439 · Regular) 적용
 
   // --- 고정 구간 타임라인: 라인 ② → 굵기 → 다이어그램 ---
   var tl = gsap.timeline({
@@ -62,10 +56,10 @@ window.RANGEYE.register('keywords', function (section, R) {
   });
   gsap.set(line2, { clipPath: 'inset(0% 0% 100% 0%)' });
   tl.to(line2, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'none' }, 0);
-  tl.to(weight, { v: 1, duration: 3.2, ease: 'sine.inOut', onUpdate: applyWeight }, 1.6);
+  var SWITCH = 1.6; // 강조 전환 시점(타임라인 위치) — 스크롤 위치로 환산해 즉시 토글
 
   // 하단 다이어그램: 요소 사이 간격을 넓혀 하나씩 인지되도록
-  var t = 5.6; // 강조 완료(4.8) 후 0.8 간격
+  var t = SWITCH + 1.2; // 강조 전환 후 간격을 두고 시작
   steps.forEach(function (el) {
     if (el.classList.contains('kw-circle')) {
       var c = el.querySelector('circle');
@@ -85,6 +79,14 @@ window.RANGEYE.register('keywords', function (section, R) {
     }
   });
   tl.to({}, { duration: 0.8 }); // 마지막 상태를 잠시 유지한 뒤 고정 해제
+
+  // 강조 전환: 스크롤 진행률 보간 없이, 해당 지점 통과 시 클래스 토글(scrub 지연 없음)
+  ScrollTrigger.create({
+    trigger: pin,
+    start: function () { return 'top top-=' + Math.round(R.vh(HOLD) * SWITCH / tl.duration()); },
+    end: 'max',
+    toggleClass: { targets: focus, className: 'is-on' }
+  });
 
   return { timeline: tl, setHold: setHold };
 });

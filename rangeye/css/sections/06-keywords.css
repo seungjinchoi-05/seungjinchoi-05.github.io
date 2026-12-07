@@ -8,6 +8,9 @@
 .keywords__statement .is-focus{color:#fff}
 /* 굵기 전환 시 위치 고정: 글자마다 Bold 기준 폭을 고정(js/sections/keywords.js) */
 .keywords__statement .is-focus .ch{display:inline-block;text-align:center;white-space:pre}
+/* 강조 상태: JS 동작 시 초기 #323439·Regular → .is-on 에서 #FFFFFF·Bold (전환 시간 없음, 동시 변경) */
+.keywords__statement .is-focus.is-armed{color:#323439;font-weight:400;transition:none}
+.keywords__statement .is-focus.is-armed.is-on{color:#fff;font-weight:700}
 
 .keywords__diagram{left:0;top:0;width:1920px;height:1068px}
 .keywords__diagram > *{position:absolute}
