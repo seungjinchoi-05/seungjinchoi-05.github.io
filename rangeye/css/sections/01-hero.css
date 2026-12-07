@@ -1,0 +1,28 @@
+/* 01 HERO — Figma 551:1913 (1920×1080) */
+.hero{height:1080px;background:var(--c-dark)}
+.hero__photo{left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+
+.hero__brand{left:0;top:0;width:0;height:0}
+.hero__logo{position:absolute;left:272px;top:123px;width:119px;height:18px}
+.hero__system{position:absolute;left:409px;top:124px;white-space:nowrap;font-weight:400;font-size:13px;line-height:17px;letter-spacing:3.9px;color:rgba(255,255,255,.55)}
+
+/* 초점 그래픽 박스: 틱 포함 440×440, 중심 = (1375, 520) */
+.hero__focus{left:1155px;top:300px;width:440px;height:440px;transform-origin:220px 220px;will-change:transform}
+.hero__focus > *{position:absolute}
+.hero__focus-glow{left:60px;top:60px;width:320px;height:320px}
+.hero__focus-ring{left:110px;top:110px;width:220px;height:220px}
+.hero__tick{background:rgba(191,246,52,.8)}
+.hero__tick--t{left:220px;top:0;width:1px;height:60px}
+.hero__tick--b{left:220px;top:380px;width:1px;height:60px}
+.hero__tick--l{left:0;top:220px;width:60px;height:1px}
+.hero__tick--r{left:380px;top:220px;width:60px;height:1px}
+
+.hero__tag{left:1605px;top:540px;display:flex;flex-direction:column;gap:4px;padding:10px 14px;background:rgba(8,17,47,.72);border-left:3px solid rgba(191,246,52,.9);white-space:nowrap}
+.hero__tag-id{font-weight:500;font-size:15px;line-height:20px;letter-spacing:.9px;color:var(--c-primary)}
+.hero__tag-info{font-family:var(--f-kr);font-weight:400;font-size:17px;line-height:20px;color:rgba(255,255,255,.92)}
+
+.hero__title{left:272px;top:300px;line-height:.96;color:#fff;display:flex;flex-direction:column}
+.hero__sub{left:272px;top:692px;display:flex;flex-direction:column;font-family:var(--f-kr);font-weight:500;font-size:32px;line-height:46px;color:var(--c-primary);white-space:nowrap}
+
+/* JS 인트로 준비 상태(깜빡임 방지) */
+.js .hero [data-hero]{visibility:hidden}

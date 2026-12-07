@@ -1,0 +1,33 @@
+/* 03 USER RESEARCH — Figma 529:1732 (1920×1821) */
+.research{height:1821px;background:#fff}
+.research__bg{left:0;top:0;width:1920px;height:1821px}
+.research__route{left:781px;top:296px;width:980px;height:541px;overflow:visible}
+
+.research__point{display:flex;align-items:center;gap:8px;opacity:.8}
+.research__point img{width:32px;height:32px;flex:none}
+.research__point div{display:flex;flex-direction:column;gap:4px;width:132px}
+.research__point p{font-family:var(--f-kr);font-weight:400;font-size:16px;line-height:23px;color:rgba(255,255,255,.85);white-space:nowrap}
+.research__point p.mono{font-family:var(--f-mono);font-weight:500;font-size:14px;line-height:18px;letter-spacing:.84px;color:var(--c-primary)}
+
+.research__rings{left:0;top:0;width:0;height:0}
+.research__rings img{position:absolute}
+
+.research__fade{left:0;top:0;width:1920px;height:686px;background:linear-gradient(to bottom,rgba(8,17,47,.75),rgba(255,255,255,0))}
+.research__title{left:261px;top:222px;width:729px;line-height:.96;color:#fff}
+.research__lead{left:261px;top:487px;width:516.001px;font-family:var(--f-kr);font-weight:400;font-size:20px;line-height:40px;letter-spacing:-.8px;color:#fff}
+
+/* Pain Point Summary */
+.painpoint{left:270px;top:883px;width:681px;height:348px;padding:50px;border-radius:80px;background:rgba(33,27,210,.6);display:flex;flex-direction:column;justify-content:center;gap:22px;font-family:var(--f-suit)}
+.painpoint h3{width:631px;font-weight:700;font-size:46px;line-height:40px;letter-spacing:.46px;color:#f2f7fc}
+.painpoint ul{list-style:disc;font-weight:700;font-size:24px;line-height:48px;letter-spacing:.24px;color:var(--c-gray)}
+.painpoint li{margin-inline-start:36px}
+
+/* Persona cards */
+.persona{left:1196px;width:454px;height:311px;padding:50px;border-radius:80px;background:rgba(28,25,119,.6);display:flex;flex-direction:column;justify-content:center;gap:8px;font-family:var(--f-suit)}
+.persona__head{display:flex;flex-direction:column}
+.persona__row{display:flex;align-items:center;gap:9px;color:#f2f7fc}
+.persona__row strong{width:66px;font-weight:700;font-size:24px;line-height:40px;letter-spacing:.24px}
+.persona__row span{width:213px;font-weight:600;font-size:16px;line-height:30px;letter-spacing:-.16px;white-space:pre}
+.persona__quote{font-weight:700;font-size:20px;line-height:32px;letter-spacing:.2px;color:#5dca58;text-align:justify}
+.persona__rule{width:354.5px;height:2px;margin:.5px 0 -1px}
+.persona__pain{font-weight:400;font-size:16px;line-height:28px;letter-spacing:.16px;color:#a6b8c9;text-align:justify}

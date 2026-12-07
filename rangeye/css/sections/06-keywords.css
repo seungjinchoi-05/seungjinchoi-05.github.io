@@ -1,0 +1,20 @@
+/* 06 DESIGN KEYWORDS — Figma 551:2283 (1920×1068) */
+.keywords{height:1068px;background:var(--c-black)}
+.keywords__line{left:946.667px;top:0;width:27px;height:136px}
+.keywords__label{left:882px;top:145px;width:155px;font-weight:700;font-size:20px;line-height:40px;letter-spacing:-.6px;color:#c7dcfc;text-align:center;white-space:nowrap}
+
+.keywords__statement{left:475px;top:227px;width:969px;font-weight:700;font-size:46px;line-height:80px;letter-spacing:-.46px;color:rgba(235,235,235,.2);text-align:center;white-space:nowrap}
+.keywords__statement .is-focus{color:#fff}
+/* 굵기 전환 시 위치 고정: 글자마다 Bold 기준 폭을 고정(js/sections/keywords.js) */
+.keywords__statement .is-focus .ch{display:inline-block;text-align:center;white-space:pre}
+
+.keywords__diagram{left:0;top:0;width:1920px;height:1068px}
+.keywords__diagram > *{position:absolute}
+.kw-end{top:679px;font-weight:400;font-size:20px;line-height:45px;letter-spacing:.6px;color:#fff;white-space:pre}
+.kw-arrow{top:698.318px;width:40.5px;height:7.364px}
+.kw-circle{top:512px;width:383.646px;height:383.646px;display:flex;align-items:center;justify-content:center;padding:50px;text-align:center;color:#fff;font-family:var(--f-suit)}
+.kw-circle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kw-circle circle{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1}
+.kw-circle p{position:relative;width:100%;line-height:45px}
+.kw-circle strong{display:block;margin-bottom:-5px;font-weight:700;font-size:32px;letter-spacing:.96px}
+.kw-circle span{display:block;font-weight:400;font-size:18px;letter-spacing:.54px}

@@ -1,0 +1,15 @@
+/* 10 DRIVER INFORMATION — Figma 551:3188 (1920×1208)
+   Day / Night 이미지 비교 슬라이더: 이미지 크기·위치 고정, 노출 영역(clip)만 변경 */
+.driver{height:1208px;background:var(--c-black)}
+.driver__title{left:270px;top:254px;width:1380px;color:#fff}
+
+.compare{left:0;top:585px;width:1920px;height:361px;border-radius:10.8px;overflow:hidden;background:#05080e;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.compare__img{position:absolute;left:0;top:0;width:1920px;height:361px;pointer-events:none;-webkit-user-drag:none}
+.compare__day{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+/* 중앙 라인(3px) + 드래그 히트 영역 */
+.compare__handle{position:absolute;top:0;left:var(--pos);width:44px;height:361px;margin-left:-20.5px;cursor:ew-resize;touch-action:none;outline:none}
+.compare__divider{position:absolute;left:20.5px;top:0;width:3px;height:361px;background:rgba(194,207,214,.95)}
+.compare__handle:focus-visible .compare__divider{box-shadow:0 0 0 2px var(--c-primary)}
+.compare.is-dragging{cursor:ew-resize}
+
+.driver__gui-layer{left:0;top:585px;width:1920px;height:361px;pointer-events:none}
