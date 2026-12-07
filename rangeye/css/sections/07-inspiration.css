@@ -1,8 +1,11 @@
 /* 07 VISUAL INSPIRATION — Figma 600:1428 (1920×1068)
    타이틀·설명은 고정, 배경 이미지만 가로 슬라이드 */
-.inspiration{height:1068px;background:var(--c-black)}
+.inspiration-pin{position:relative;width:1920px;height:1068px;background:var(--c-black)}
+.inspiration{height:1068px;background:var(--c-black);position:sticky;top:0}
 .inspiration__viewport{left:0;top:0;width:1920px;height:1080px;overflow:hidden}
-.inspiration__track{display:flex;width:max-content;height:1080px;will-change:transform}
-.inspiration__track img{flex:none;width:1920px;height:1080px}
+.inspiration__track{position:relative;width:1920px;height:1080px}
+/* 슬라이드는 같은 자리에 겹쳐 두고, 전환 시 현재·다음 이미지만 함께 가로 이동 */
+.inspiration__track img{position:absolute;left:0;top:0;width:1920px;height:1080px;will-change:transform}
+.inspiration__track img:not(:first-child){visibility:hidden}
 .inspiration__title{left:270px;top:179px;width:1380px;color:#fff}
 .inspiration__lead{left:271px;top:438px;width:905px;font-weight:400;font-size:20px;line-height:39px;letter-spacing:-.6px;color:#fff;text-align:justify}
