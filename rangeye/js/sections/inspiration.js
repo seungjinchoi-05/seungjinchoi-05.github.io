@@ -1,11 +1,11 @@
 /* 07 VISUAL INSPIRATION
-   섹션 진입 시 자동 전환 시작 → 2.5초마다 다음 이미지가 오른쪽→왼쪽 가로 슬라이드
+   섹션 진입 시 자동 전환 시작 → 1.8초마다 다음 이미지가 오른쪽→왼쪽 가로 슬라이드
    마지막 이미지 뒤에는 첫 이미지 복제본으로 이어 붙여 끊김 없이 반복, 섹션을 벗어나면 정지 */
 window.RANGEYE.register('inspiration', function (section, R) {
   var track = section.querySelector('[data-insp-track]');
   var slides = Array.prototype.slice.call(track.children);
   var count = slides.length;
-  var INTERVAL = 2.5;    // 초
+  var INTERVAL = 1.8;    // 초
   var DURATION = 0.8;    // 전환 시간(초)
   var W = 1920;          // 캔버스 px (zoom 배율과 무관)
 
