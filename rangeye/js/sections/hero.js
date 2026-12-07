@@ -24,14 +24,15 @@ window.RANGEYE.register('hero', function (section, R) {
   gsap.set(all, { visibility: 'visible' });
   gsap.set(focus, { scale: startScale, transformOrigin: '220px 220px' });
   gsap.set(tag, { clipPath: 'inset(0% 100% 0% 0%)' });
-  gsap.set(titleLines, { yPercent: 110 });
-  gsap.set(subLines, { yPercent: 110 });
+  gsap.set(titleLines, { yPercent: 150 });
+  gsap.set(subLines, { yPercent: 150 });
 
-  var tl = gsap.timeline({ delay: 0.25 });
-  tl.to(focus, { scale: 1, duration: 1.05, ease: 'expo.out' })
-    .to(tag, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power3.out' }, '-=0.25')
-    .to(titleLines, { yPercent: 0, duration: 1, ease: 'power3.out', stagger: 0.12 }, '-=0.15')
-    .to(subLines, { yPercent: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 }, '-=0.55');
+  // 각 단계가 끝난 뒤 짧게 쉬고 다음 요소가 등장하도록 간격을 둠 (순서 인지)
+  var tl = gsap.timeline({ delay: 0.35 });
+  tl.to(focus, { scale: 1, duration: 1.4, ease: 'expo.out' })
+    .to(tag, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power2.inOut' }, '-=0.2')
+    .to(titleLines, { yPercent: 0, duration: 1.3, ease: 'power3.out', stagger: 0.18 }, '+=0.3')
+    .to(subLines, { yPercent: 0, duration: 1.15, ease: 'power3.out', stagger: 0.15 }, '-=0.35');
 
   return { timeline: tl };
 });
