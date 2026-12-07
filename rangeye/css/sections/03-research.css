@@ -17,13 +17,13 @@
 .research__lead{left:261px;top:487px;width:516.001px;font-family:var(--f-kr);font-weight:400;font-size:20px;line-height:40px;letter-spacing:-.8px;color:#fff}
 
 /* Pain Point Summary */
-.painpoint{left:270px;top:1323px;width:681px;height:348px;padding:50px;border-radius:80px;background:rgba(33,27,210,.6);display:flex;flex-direction:column;justify-content:center;gap:22px;font-family:var(--f-suit)}
+.painpoint{left:270px;top:883px;width:681px;height:348px;padding:50px;border-radius:80px;background:rgba(33,27,210,.6);display:flex;flex-direction:column;justify-content:center;gap:22px;font-family:var(--f-suit)}
 .painpoint h3{width:631px;font-weight:700;font-size:46px;line-height:40px;letter-spacing:.46px;color:#f2f7fc}
 .painpoint ul{list-style:disc;font-weight:700;font-size:24px;line-height:48px;letter-spacing:.24px;color:var(--c-gray)}
 .painpoint li{margin-inline-start:36px}
 
 /* Persona cards */
-.persona{left:1196px;width:454px;height:311px;padding:50px;border-radius:80px;background:rgba(28,25,119,.6);display:flex;flex-direction:column;justify-content:center;gap:8px;font-family:var(--f-suit)}
+.persona{left:1201px;width:444px;height:301px;padding:50px 45px;border-radius:80px;background:rgba(28,25,119,.6);display:flex;flex-direction:column;justify-content:center;gap:8px;font-family:var(--f-suit)}
 .persona__head{display:flex;flex-direction:column}
 .persona__row{display:flex;align-items:center;gap:9px;color:#f2f7fc}
 .persona__row strong{width:66px;font-weight:700;font-size:24px;line-height:40px;letter-spacing:.24px}

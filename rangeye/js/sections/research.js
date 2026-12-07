@@ -2,7 +2,8 @@
    ① 스크롤에 따라 점선 경로가 위(GATE-N) → 아래(하단 원형 지점)로 천천히 그려짐
    ② 경로가 각 지점에 닿는 순간 해당 지점의 원형 그래픽·위치 정보가 개별 등장
       (GATE-N → OBS-05 → OBS-02 → 하단 원형 그래픽: 중심 → 바깥 링 순)
-   ③ 사용자 카드 순차 등장 → 카드 확인 후 더 스크롤하면 Pain Point Summary가 아래→위로 */
+   ③ 사용자 카드 순차 등장
+   ④ 경로가 마지막 지점(하단 원형 그래픽)에 도달하는 순간 Pain Point Summary가 함께 아래→위로 */
 window.RANGEYE.register('research', function (section, R) {
   var route = section.querySelector('[data-route]');
   var reveal = route.querySelector('[data-route-reveal]');
@@ -59,18 +60,15 @@ window.RANGEYE.register('research', function (section, R) {
     tl.to(ring, { autoAlpha: 1, duration: 0.45, ease: 'power1.out' }, DRAW - 0.05 + i * 0.35);
   });
 
+  // 마지막 지점 도달 시 Pain Point Summary 함께 등장 (같은 타임라인 → 역스크롤 시 함께 역재생)
+  tl.fromTo(pain, { y: 160, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, DRAW - 0.05);
+
   // --- 사용자 카드 ---
   personas.forEach(function (card) {
     gsap.fromTo(card, { y: 90, autoAlpha: 0 }, {
       y: 0, autoAlpha: 1, ease: 'power2.out',
       scrollTrigger: { trigger: card, start: 'top 95%', end: function () { return '+=' + R.vh(0.38); }, scrub: 1 }
     });
-  });
-
-  // --- Pain Point Summary: 마지막 카드 등장이 끝난 뒤(겹치지 않게) 아래→위로 ---
-  gsap.fromTo(pain, { y: 160, autoAlpha: 0 }, {
-    y: 0, autoAlpha: 1, ease: 'power2.out',
-    scrollTrigger: { trigger: pain, start: 'top 64%', end: function () { return '+=' + R.vh(0.38); }, scrub: 1 }
   });
 
   return { routeTimeline: tl, routeStops: stops };
