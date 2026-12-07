@@ -18,3 +18,10 @@
 - Driver Information의 `[data-gui-layer]`(비교 뷰포트와 같은 좌표)에 버튼·게이지·숫자·영상 레이어를 올리고,
   `js/sections/`에 새 모듈을 추가해 `RANGEYE.register('이름', fn)`으로 등록한 뒤 `index.html`에 스크립트를 넣습니다.
 - 슬라이더 위치 변화는 `RANGEYE.sections.driver.api.onChange(fn)`으로 받을 수 있습니다.
+
+## 인터랙션 메모
+- Design Keywords는 `.keywords-pin` 안에서 sticky로 잠시 고정(스크롤 홀드 = 뷰포트 높이 × 2.1)되어
+  중앙 라인 → 굵기 전환 → 다이어그램 순서로 재생됩니다. 홀드 길이는 `js/sections/keywords.js`의 `HOLD`.
+- Visual Inspiration 이미지 추가: `index.html`의 `[data-insp-track]` 안에 `<img>`를 순서대로 넣으면 자동으로 반복에 포함됩니다.
+  전환 간격·시간은 `js/sections/inspiration.js`의 `INTERVAL`(2.5s), `DURATION`(0.8s).
+- Home 아이콘 드로잉은 `js/sections/type.js` (1.5s, 최초 진입 1회).

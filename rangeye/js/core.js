@@ -26,6 +26,9 @@
     /** 뷰포트 높이 비율 → px (스크롤 구간 길이 계산용) */
     vh: function (ratio) { return Math.round(window.innerHeight * ratio); },
 
+    /** 실제 화면 px → 캔버스 px */
+    toCanvas: function (screenPx) { return screenPx / this.scale; },
+
     /** 캔버스 px → 실제 화면 px */
     px: function (designPx) { return designPx * this.scale; },
 
@@ -38,6 +41,8 @@
         canvas.style.transform = 'scale(' + k + ')';
         canvas.style.marginBottom = (canvas.offsetHeight * (k - 1)) + 'px';
       }
+      // 배율 변경 알림 (스크롤 홀드 높이 등 재계산용)
+      document.dispatchEvent(new CustomEvent('rangeye:fit', { detail: { scale: k } }));
     }
   };
 

@@ -1,5 +1,5 @@
 /* 04 JOURNEY MAP — Figma 551:2081 (1920×1080)
-   인터랙션은 기존 웹사이트와 동일: 화면 진입 시 곡선이 왼쪽→오른쪽으로 그려지고 점이 순서대로 나타남 */
+   스크롤 연동: 그래프 라인이 왼쪽→오른쪽으로 그려지고, 라인이 지점에 닿으면 원형 그래픽 등장 */
 .journey{height:1080px;background:#fff}
 .journey__bg{left:0;top:585px;width:1919px;height:495px}
 .journey__title{left:857px;top:174px;width:797px;text-align:right;color:var(--c-ink)}
@@ -13,9 +13,4 @@
 .jtag{transform:translateX(-50%);font-weight:400;font-size:20px;line-height:31px;letter-spacing:.2px;color:#121212;text-align:center}
 .dot{width:24px;height:24px}
 
-/* 기존 모션 그대로 */
-.draw{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.6,.05,.3,1)}
-.is-in .draw{clip-path:inset(0 0 0 0)}
-.dot{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-.is-in .dot{transform:none}
-.no-js .draw,.no-js .dot{clip-path:none;transform:none}
+/* 모션은 js/sections/journey.js (스크롤 연동). JS 미동작 시 최종 상태 그대로 노출 */

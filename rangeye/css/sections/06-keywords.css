@@ -1,5 +1,6 @@
 /* 06 DESIGN KEYWORDS — Figma 551:2283 (1920×1068) */
-.keywords{height:1068px;background:var(--c-black)}
+.keywords-pin{position:relative;width:1920px;height:1068px;background:var(--c-black)}
+.keywords{height:1068px;background:var(--c-black);position:sticky;top:0}
 .keywords__line{left:946.667px;top:0;width:27px;height:136px}
 .keywords__label{left:882px;top:145px;width:155px;font-weight:700;font-size:20px;line-height:40px;letter-spacing:-.6px;color:#c7dcfc;text-align:center;white-space:nowrap}
 
