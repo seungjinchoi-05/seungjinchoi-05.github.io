@@ -1,0 +1,8 @@
+/* 02 PROJECT OVERVIEW — Figma 551:2075 (1920×1251), 인터랙션 없음 */
+.overview{height:1251px;background:#fff}
+/* 'Untitled-2 2' 차량 그림자: 레이어 블러 18.1 · 불투명도 30% · -2.79° 포함 렌더 */
+.overview__shadow{left:705.39px;top:933.29px;width:1675.5px;height:299.5px}
+.overview__body{left:262px;top:434px;width:720px;font-weight:400;font-size:20px;line-height:39px;letter-spacing:-.6px;color:var(--c-body);text-align:justify}
+.overview__title{left:262px;top:192px;color:var(--c-ink)}
+/* 'Untitled-2 1' 차량: -2.79° 회전 포함 렌더(바운딩 1673.75×971.61) */
+.overview__car{left:689px;top:243px;width:1673.746px;height:971.614px}

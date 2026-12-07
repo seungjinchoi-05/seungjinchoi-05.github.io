@@ -1,0 +1,13 @@
+/* 05 SERVICE DIRECTION — Figma 551:2096 (1920×1378) */
+.direction{height:1378px;background:#fff}
+.direction__strip{left:0;top:0;width:1920px;height:146px}
+/* Vector 938: x=960 중심, y=1127부터 아래로(섹션 하단에서 잘리고 Design Keywords 라인으로 연결) */
+.direction__line{left:946.667px;top:1127px;width:27px;height:251px}
+
+.dcard{width:447px;padding:20px;border-radius:10px;display:flex;flex-direction:column;gap:126px;font-family:var(--f-suit)}
+.dcard h3{font-weight:700;font-size:32px;line-height:40px;letter-spacing:.32px;color:#1b1b1c}
+.dcard strong{display:block;font-weight:800;font-size:20px;line-height:40px;letter-spacing:.2px;color:rgba(27,27,28,.9)}
+.dcard p{width:407px;font-weight:400;font-size:20px;line-height:36px;letter-spacing:-.4px;color:#272727;text-align:justify}
+
+.direction__lead{left:271px;top:572px;width:905px;font-weight:400;font-size:20px;line-height:39px;letter-spacing:-.6px;color:var(--c-body);text-align:justify}
+.direction__title{left:271px;top:313px;color:var(--c-ink)}

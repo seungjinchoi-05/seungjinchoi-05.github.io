@@ -1,0 +1,21 @@
+/* 04 JOURNEY MAP — Figma 551:2081 (1920×1080)
+   인터랙션은 기존 웹사이트와 동일: 화면 진입 시 곡선이 왼쪽→오른쪽으로 그려지고 점이 순서대로 나타남 */
+.journey{height:1080px;background:#fff}
+.journey__bg{left:0;top:585px;width:1919px;height:495px}
+.journey__title{left:857px;top:174px;width:797px;text-align:right;color:var(--c-ink)}
+.journey__lead{left:946px;top:316px;width:702px;font-weight:400;font-size:20px;line-height:40px;letter-spacing:-.6px;color:var(--c-body);text-align:right}
+
+.journey__line{left:474.5px;top:573.5px;width:1132.5px;height:220px}
+.journey__line img{position:absolute;left:0;top:-.39%;width:100%;height:100.8%}
+.journey__axis-label{left:270px;width:97px;height:31px;font-weight:700;font-size:20px;line-height:31px;letter-spacing:.2px;text-align:justify}
+.journey__axis{left:270px;top:684.5px;width:1379px;height:1px}
+
+.jtag{transform:translateX(-50%);font-weight:400;font-size:20px;line-height:31px;letter-spacing:.2px;color:#121212;text-align:center}
+.dot{width:24px;height:24px}
+
+/* 기존 모션 그대로 */
+.draw{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.6,.05,.3,1)}
+.is-in .draw{clip-path:inset(0 0 0 0)}
+.dot{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.is-in .dot{transform:none}
+.no-js .draw,.no-js .dot{clip-path:none;transform:none}

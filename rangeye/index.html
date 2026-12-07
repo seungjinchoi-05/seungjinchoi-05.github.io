@@ -1,187 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RANGEYE — 차량 UI/UX 프로젝트 | SEUNGJIN</title>
-<meta name="description" content="We watch, so they stay wild. 보호구역 순찰 차량의 클러스터·센터페시아를 설계한 차량 UI/UX 프로젝트 — 최승진">
-<meta property="og:type" content="article">
-<meta property="og:title" content="RANGEYE — 차량 UI/UX 프로젝트">
-<meta property="og:description" content="보호구역 순찰 차량의 클러스터·센터페시아를 설계한 차량 UI/UX 프로젝트 — 최승진">
-<meta property="og:url" content="https://seungjinchoi-05.github.io/rangeye/">
-<meta property="og:image" content="https://seungjinchoi-05.github.io/a/rangeye.webp">
-<link rel="canonical" href="https://seungjinchoi-05.github.io/rangeye/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RANGEYE — Wildlife Reserve Monitoring System</title>
+<meta name="description" content="RANGEYE는 보호구역 순찰 현장의 개체·환경·위험 정보를 한 화면에 통합해 순찰과 현장 대응을 지원하는 차량 GUI 서비스입니다.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=42dot+Sans:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
-<link rel="preload" as="image" href="img/imgD.webp">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/showcase.css">
-<style>
-/* 피그마 「인터렉션 보드」 RANGEYE 웹 쇼잉(598:1212)을 1920px 캔버스 그대로 HTML로 옮겼습니다.
-   텍스트·도형·아이콘은 코드, 사진·목업 화면만 이미지입니다. 화면 폭에 맞춰 캔버스 전체를 zoom 합니다. */
-body.show{background:#fff}
-.rg{width:1920px;margin:0 auto;overflow:hidden}
-.sec{position:relative;width:1920px;overflow:hidden}
-.sec>*,.sec .center>*,.scan__sensed>*,.type>*,.cmp>*{position:absolute;margin:0}
-.sec img{display:block;max-width:none}
-.center{display:flex;align-items:center;justify-content:center}
-.sec .center>div{position:relative}
-.sec .center>div>img,.sec>div>img{position:absolute}
-.scan__sensed{position:absolute;inset:0}
-
-.display{font:300 120px/.97 "Outfit",sans-serif;letter-spacing:-1.2px}
-.suit{font-family:"SUIT","Pretendard","Noto Sans KR",sans-serif}
-.body{font-size:20px;line-height:40px;letter-spacing:-.6px;color:#1b1b1b}
-.kr{font-family:"Noto Sans KR",sans-serif;line-height:normal}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;line-height:normal}
-.tick{background:rgba(191,246,52,.8)}
-
-/* HERO data tag */
-.tag{display:flex;flex-direction:column;gap:4px;padding:10px 14px;background:rgba(8,17,47,.72);border-left:3px solid rgba(191,246,52,.9);white-space:nowrap}
-.tag p{margin:0}
-
-/* User Research */
-.obs{display:flex;align-items:center;gap:8px;opacity:.8}
-.obs p{margin:0 0 4px;width:132px}
-.obs p:last-child{margin:0}
-.pain{left:270px;top:883px;width:681px;height:348px;box-sizing:border-box;padding:50px;border-radius:80px;background:rgba(33,27,210,.6);display:flex;flex-direction:column;justify-content:center;gap:22px}
-.pain h3{margin:0;font:700 46px/40px "SUIT",sans-serif;letter-spacing:.46px;color:#f2f7fc}
-.pain ul{margin:0;padding:0 0 0 36px;font:700 24px/48px "SUIT",sans-serif;letter-spacing:.24px;color:#5da4b7}
-.persona{left:calc(83.33% - 177px);width:454px;height:311px;box-sizing:border-box;padding:50px;border-radius:80px;background:rgba(28,25,119,.6);transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;gap:8px;font-family:"SUIT",sans-serif}
-.persona__row{display:flex;align-items:center;gap:9px;color:#f2f7fc}
-.persona__row strong{width:66px;font:700 24px/40px "SUIT",sans-serif;letter-spacing:.24px;white-space:nowrap}
-.persona__row span{font:600 16px/30px "SUIT",sans-serif;letter-spacing:-.16px}
-.persona__quote{margin:0;font:700 20px/32px "SUIT",sans-serif;letter-spacing:.2px;color:#5dca58;text-align:justify}
-.persona__pain{margin:0;font:400 16px/28px "SUIT",sans-serif;letter-spacing:.16px;color:#a6b8c9;text-align:justify}
-
-/* Journey Map */
-.jtag{transform:translateX(-50%);font-size:20px;line-height:31px;letter-spacing:.2px;color:#121212;text-align:center}
-.draw{position:absolute;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.6,.05,.3,1)}
-.is-in .draw{clip-path:inset(0 0 0 0)}
-.dot{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-.is-in .dot{transform:none}
-.is-in .dot:nth-of-type(n){transition-delay:calc(var(--i,0) * 1ms)}
-
-/* Service Concept */
-.concept{width:447px;box-sizing:border-box;padding:20px;transform:translateX(-50%);display:flex;flex-direction:column;gap:126px;font-family:"SUIT",sans-serif}
-.concept h3{margin:0;font:700 32px/40px "SUIT",sans-serif;letter-spacing:.32px;color:#1b1b1c}
-.concept strong{display:block;font:800 20px/40px "SUIT",sans-serif;letter-spacing:.2px;color:rgba(27,27,28,.7)}
-.concept p{margin:0;font:400 20px/36px "SUIT",sans-serif;letter-spacing:-.4px;color:#272727;text-align:justify}
-
-/* Design Keywords */
-.kw{top:calc(50% + 18px);height:305px;border-radius:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
-.kw span{font:700 32px/45px "SUIT",sans-serif;letter-spacing:.96px;color:#424346;opacity:.9}
-
-/* Seen / Sensed */
-.gl{background:rgba(93,164,183,.12)}
-.read{font-size:13px;line-height:1.4;color:#bff634;white-space:nowrap}
-.stem{width:1px;background:rgba(191,246,52,.6)}
-
-/* Visual Language */
-.swatch{border-radius:50%;box-sizing:border-box}
-.swl{top:calc(16.67% + 401.83px);font:400 26px/45px "SUIT",sans-serif;letter-spacing:.78px;white-space:nowrap}
-.hex{font:100 20px/45px "SUIT",sans-serif;letter-spacing:.6px;color:#424346;white-space:nowrap}
-.type{width:1379px;height:466px;background:#fff;transform:translateX(-50%)}
-.type p{left:690px;top:123px;width:1378px;transform:translateX(-50%);font:200 150px/normal "SUIT",sans-serif;letter-spacing:-1.5px;color:#121212;text-align:center}
-.vl{width:1px;height:311px;background:#b1b1b1}
-.ico{transition:transform .25s}
-
-/* Driver Information: 주간/야간 비교 */
-.cmp{width:1920px;height:361px;border-radius:10.8px;overflow:hidden;background:#05080e;--x:50%}
-.cmp__day{left:0;top:0;width:var(--x);height:100%;overflow:hidden}
-.cmp__day img{position:absolute}
-.cmp__bar{left:var(--x);top:0;width:3px;height:100%;margin-left:-1.5px;background:rgba(194,207,214,.95);pointer-events:none}
-.cmp__knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:rgba(5,8,14,.82);border:1px solid rgba(194,207,214,.6);font:500 14px/1 "JetBrains Mono",monospace;letter-spacing:2px;color:#e8eef2;white-space:nowrap;opacity:0;transition:opacity .25s}
-.cmp:hover .cmp__knob,.cmp:focus-within .cmp__knob{opacity:1}
-.cmp__range{inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
-.dot42{font:400 26px/normal "42dot Sans","SUIT",sans-serif;color:#fff;white-space:nowrap}
-.dot42 b{font-weight:700}
-
-/* 움직임 */
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(660px)}}
-.spin-slow{animation:spin 40s linear infinite}
-.pulse{animation:pulse 3.2s ease-in-out infinite}
-.slide{animation:slide 6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){
-  .spin-slow,.pulse,.slide{animation:none}
-  .draw,.dot{transition:none;clip-path:none;transform:none}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-deer.webp" as="image">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections/01-hero.css">
+<link rel="stylesheet" href="css/sections/02-overview.css">
+<link rel="stylesheet" href="css/sections/03-research.css">
+<link rel="stylesheet" href="css/sections/04-journey.css">
+<link rel="stylesheet" href="css/sections/05-direction.css">
+<link rel="stylesheet" href="css/sections/06-keywords.css">
+<link rel="stylesheet" href="css/sections/07-inspiration.css">
+<link rel="stylesheet" href="css/sections/08-color.css">
+<link rel="stylesheet" href="css/sections/09-type.css">
+<link rel="stylesheet" href="css/sections/10-driver.css">
 </head>
-<body class="show">
-<header class="gnb" id="gnb">
-  <div class="gnb__in">
-    <a class="gnb__brand" href="https://seungjinchoi-05.github.io/">SEUNGJIN</a>
-    <ul class="gnb__menu">
-      <li><a href="https://seungjinchoi-05.github.io/#about">ABOUT</a></li>
-      <li><a href="https://seungjinchoi-05.github.io/#projects">WORK</a></li>
-    </ul>
-  </div>
-</header>
+<body>
+<!-- 1920px 캔버스: 피그마 프레임(Frame 407, 1920×13332) 좌표를 그대로 사용하고 화면 폭에 맞춰 배율 조정 -->
+<main id="rangeye" class="canvas">
 
-<main class="rg" id="rg">
+<!-- ============ 01 HERO (551:1913) ============ -->
+<section class="sec hero" id="hero" data-section="hero" aria-label="RANGEYE">
+  <img class="hero__photo" src="assets/img/hero-deer.webp" width="1920" height="1080" alt="야간 순찰 차량 불빛이 비친 노루의 눈">
 
-<section class="sec" id="top" style="height:1080px;background:#08112f" aria-label="RANGEYE">
-  <img src="img/imgD.webp" alt="" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover" decoding="async" fetchpriority="high">
-  <img class="spin-slow" src="img/ellipse.svg" alt="" style="left:1265px;top:410px;width:220px;height:220px" loading="lazy" decoding="async">
-  <img class="pulse" src="img/ellipse1.webp" alt="" style="left:1215px;top:360px;width:320px;height:320px" loading="lazy" decoding="async">
-  <i class="tick" style="left:1375px;top:300px;width:1px;height:60px"></i>
-  <i class="tick" style="left:1375px;top:680px;width:1px;height:60px"></i>
-  <i class="tick" style="left:1155px;top:520px;width:60px;height:1px"></i>
-  <i class="tick" style="left:1535px;top:520px;width:60px;height:1px"></i>
-  <div class="tag" style="left:1605px;top:540px">
-    <p class="mono" style="font-size:15px;letter-spacing:.9px;color:#bff634">RD-014 · EYE CONTACT</p>
-    <p class="kr" style="font-size:17px;color:rgba(255,255,255,.92)">노루 · 거리 6 m · 안정</p>
+  <div class="hero__brand">
+    <img class="hero__logo" src="assets/img/logo-rangeye@3x.png" width="119" height="18" alt="RANGEYE">
+    <p class="hero__system mono">WILDLIFE RESERVE MONITORING SYSTEM</p>
   </div>
-  <h1 class="display" style="left:272px;top:300px;color:#fff;line-height:.96;white-space:nowrap">We watch,<br>so they<br>stay wild.</h1>
-  <p class="kr" style="left:272px;top:692px;font-weight:500;font-size:32px;color:#bff634;white-space:nowrap">야생은<br>지켜볼 때 지켜집니다.</p>
-  <p class="mono" style="left:409px;top:124px;font-size:13px;letter-spacing:3.9px;color:rgba(255,255,255,.55);white-space:nowrap">WILDLIFE RESERVE MONITORING SYSTEM</p>
-  <img src="img/image372.webp" alt="RANGEYE" style="left:272px;top:123px;width:119px;height:18px;object-fit:cover" loading="lazy" decoding="async">
+
+  <!-- 초점 그래픽: 사슴 눈 중심(1375, 520) -->
+  <div class="hero__focus" data-hero="focus" aria-hidden="true">
+    <img class="hero__focus-glow" src="assets/img/hero-focus-glow@2x.png" width="320" height="320" alt="">
+    <img class="hero__focus-ring" src="assets/svg/hero-focus-ring.svg" width="220" height="220" alt="">
+    <span class="hero__tick hero__tick--t"></span>
+    <span class="hero__tick hero__tick--b"></span>
+    <span class="hero__tick hero__tick--l"></span>
+    <span class="hero__tick hero__tick--r"></span>
+  </div>
+
+  <div class="hero__tag" data-hero="tag">
+    <p class="hero__tag-id mono">RD-014 · EYE CONTACT</p>
+    <p class="hero__tag-info">노루 · 거리 6 m · 안정</p>
+  </div>
+
+  <h1 class="hero__title display" data-hero="title">
+    <span class="line"><span>We watch,</span></span>
+    <span class="line"><span>so they</span></span>
+    <span class="line"><span>stay wild.</span></span>
+  </h1>
+  <p class="hero__sub" data-hero="sub">
+    <span class="line"><span>야생은</span></span>
+    <span class="line"><span>지켜볼 때 지켜집니다.</span></span>
+  </p>
 </section>
 
-<section class="sec" style="height:1251px;background:#fff" aria-labelledby="h-overview">
-  <div style="left:calc(33.33% + 83.53px);top:calc(66.67% + 117.47px);width:1639.22px;height:263.142px" class="center">
-    <div style="position:relative;transform:rotate(-2.79deg);width:1632.203px;height:183.911px;filter:blur(9.05px);opacity:.3;overflow:hidden">
-      <img src="img/untitled22.webp" alt="" style="left:-7.99%;top:-599.22%;width:117.27%;height:858.62%;max-width:none" loading="lazy" decoding="async">
-    </div>
+<!-- ============ 02 PROJECT OVERVIEW (551:2075) — 인터랙션 없음 ============ -->
+<section class="sec overview" id="overview" data-section="overview" aria-labelledby="h-overview">
+  <img class="overview__shadow" src="assets/img/overview-car-shadow@2x.webp" width="1676" height="300" alt="" loading="lazy" decoding="async">
+  <div class="overview__body suit">
+    <p>보호구역 순찰 현장에서는 개체·환경·위험 정보가 분산되어 상황 확인과 대응이 어렵습니다. </p>
+    <p>RANGEYE는 이 정보를 한 화면에 통합해 순찰과 현장 대응을 지원하는 차량 GUI 서비스입니다.</p>
   </div>
-  <p class="suit body" style="left:262px;top:calc(33.33% + 17px);width:720px;line-height:39px;text-align:justify">보호구역 순찰 현장에서는 개체·환경·위험 정보가 분산되어 상황 확인과 대응이 어렵습니다.<br>RANGEYE는 이 정보를 한 화면에 통합해 순찰과 현장 대응을 지원하는 차량 GUI 서비스입니다.</p>
-  <h2 class="display" id="h-overview" style="left:262px;top:192px;width:1030px;color:#191919">Project<br>Overview</h2>
-  <div style="left:calc(25% + 209px);top:243px;width:1673.746px;height:971.614px" class="center">
-    <div style="position:relative;transform:rotate(-2.79deg);width:1632.203px;height:893.225px;overflow:hidden">
-      <img src="img/untitled21.webp" alt="RANGEYE 순찰 차량" style="left:-7.99%;top:-43.97%;width:117.27%;height:176.79%;max-width:none" loading="lazy" decoding="async">
-    </div>
-  </div>
+  <h2 class="overview__title display" id="h-overview">Project <br>Overview</h2>
+  <img class="overview__car" src="assets/img/overview-car@2x.webp" width="1674" height="972" alt="보호구역 순찰 차량" loading="lazy" decoding="async">
 </section>
 
-<section class="sec" style="height:1821px;background:#fff" aria-labelledby="h-research">
-  <img src="img/imgC.webp" alt="" style="left:0;top:0;width:1920px;height:1872px;object-fit:cover" loading="lazy" decoding="async">
-  <img class="route" src="img/patrolRoute.svg" alt="" style="left:calc(33.33% + 141px);top:296px;width:980px;height:541px" loading="lazy" decoding="async">
-  <div class="obs" style="left:calc(66.67% - 73px);top:437px">
-    <img src="img/frame388.svg" alt="" width="32" height="32">
-    <div><p class="mono" style="font-size:14px;letter-spacing:.84px;color:#bff634">OBS-02</p><p class="kr" style="font-size:16px;color:rgba(255,255,255,.85)">수달 서식지 · 3개체</p></div>
+<!-- ============ 03 USER RESEARCH (529:1732) ============ -->
+<section class="sec research" id="research" data-section="research" aria-labelledby="h-research">
+  <img class="research__bg" src="assets/img/research-bg.webp" width="1920" height="1821" alt="" loading="lazy" decoding="async">
+
+  <!-- 순찰 경로: 피그마 벡터 원본(점선) + 진행 마스크 -->
+  <svg class="research__route" data-route width="980" height="541" viewBox="0 0 980 541" fill="none" aria-hidden="true">
+    <defs>
+      <mask id="routeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="541">
+        <path data-route-reveal d="M130.67 520.19 L132.90 515.65 L136.61 506.39 L139.28 496.78 L140.82 486.89 L141.21 476.90 L140.51 466.94 L138.86 457.07 L136.40 447.38 L133.33 437.86 L129.78 428.51 L125.93 419.27 L121.92 410.11 L117.88 400.95 L113.98 391.74 L110.41 382.40 L107.38 372.87 L105.19 363.11 L104.19 353.18 L104.74 343.20 L107.06 333.50 L111.11 324.35 L116.57 316.04 L123.22 308.45 L130.53 301.60 L138.38 295.39 L146.70 289.80 L155.39 284.81 L164.37 280.38 L173.58 276.44 L182.97 272.94 L192.50 269.82 L202.12 267.01 L211.81 264.47 L221.56 262.13 L231.34 259.95 L241.15 257.88 L250.97 255.88 L260.80 253.91 L270.62 251.90 L280.43 249.84 L290.22 247.66 L299.97 245.32 L309.66 242.78 L319.28 239.97 L328.81 236.85 L338.19 233.35 L347.41 229.41 L356.39 224.98 L365.08 219.99 L373.40 214.40 L381.25 208.18 L388.56 201.34 L395.51 193.94 L403.01 187.02 L411.10 180.78 L419.67 175.22 L428.63 170.30 L437.88 165.97 L447.36 162.15 L457.00 158.80 L466.78 155.83 L476.66 153.20 L486.60 150.84 L496.60 148.72 L506.64 146.78 L516.70 144.98 L526.78 143.28 L536.87 141.66 L546.97 140.06 L557.06 138.47 L567.15 136.84 L577.23 135.15 L587.29 133.36 L597.34 131.44 L607.34 129.36 L617.30 127.07 L627.21 124.54 L637.03 121.73 L646.76 118.59 L656.36 115.09 L665.80 111.18 L675.03 106.81 L684.01 101.94 L692.69 96.54 L700.91 90.86 L709.20 85.74 L717.81 81.16 L726.67 77.10 L735.74 73.51 L744.96 70.35 L754.30 67.56 L763.74 65.10 L773.24 62.90 L782.80 60.92 L792.38 59.12 L801.98 57.45 L811.61 55.86 L821.24 54.33 L830.88 52.82 L840.51 51.29 L850.14 49.72 L859.75 48.08 L869.34 46.34 L878.91 44.47 L888.46 42.46 L897.96 40.28 L907.42 37.92 L916.83 35.34 L926.17 32.55 L935.44 29.51 L944.62 26.23 L953.71 22.69 L958.22 20.81" stroke="#fff" stroke-width="14" stroke-linecap="butt" stroke-linejoin="round" fill="none"/>
+      </mask>
+    </defs>
+    <path d="M130.667 520.192C131.462 518.672 132.207 517.159 132.902 515.653M958.222 20.8076C956.716 21.447 955.211 22.0729 953.705 22.6858M136.608 506.393C137.706 503.157 138.588 499.953 139.275 496.778M140.817 486.886C141.141 483.527 141.263 480.2 141.207 476.905M140.511 466.935C140.11 463.617 139.549 460.331 138.856 457.074M136.404 447.379C135.473 444.179 134.438 441.008 133.326 437.863M129.784 428.508C128.541 425.405 127.248 422.328 125.933 419.273M121.917 410.109C120.557 407.037 119.203 403.986 117.883 400.955M113.985 391.737C112.711 388.606 111.508 385.495 110.409 382.4M107.379 372.865C106.476 369.597 105.731 366.346 105.187 363.11M104.187 353.175C104.093 349.839 104.261 346.515 104.736 343.202M107.055 333.502C108.093 330.448 109.433 327.4 111.111 324.354M116.57 316.036C117.57 314.729 118.638 313.422 119.778 312.115C120.902 310.863 122.048 309.641 123.216 308.448M130.525 301.604C133.063 299.423 135.683 297.355 138.38 295.391M146.697 289.803C149.527 288.047 152.427 286.386 155.389 284.812M164.372 280.378C167.39 278.994 170.463 277.684 173.584 276.441M182.973 272.941C186.108 271.847 189.284 270.808 192.495 269.817M202.116 267.011C205.321 266.126 208.555 265.28 211.811 264.466M221.558 262.129C224.804 261.381 228.068 260.658 231.343 259.951M241.152 257.884C244.421 257.209 247.697 256.545 250.975 255.883M260.802 253.905C264.081 253.244 267.357 252.579 270.625 251.904M280.434 249.838C283.71 249.131 286.973 248.407 290.219 247.659M299.967 245.323C303.223 244.508 306.456 243.662 309.661 242.777M319.283 239.971C322.494 238.98 325.669 237.941 328.805 236.847M338.193 233.348C341.314 232.104 344.387 230.795 347.406 229.411M356.388 224.977C359.351 223.402 362.251 221.741 365.081 219.986M373.397 214.398C376.094 212.434 378.715 210.365 381.252 208.184M388.561 201.34C389.73 200.148 390.876 198.926 392 197.673C393.143 196.399 394.313 195.156 395.509 193.945M403.009 187.017C405.61 184.825 408.308 182.749 411.097 180.779M419.671 175.218C422.578 173.486 425.566 171.848 428.629 170.297M437.878 165.965C440.974 164.623 444.135 163.355 447.355 162.153M457.004 158.796C460.216 157.755 463.477 156.769 466.783 155.831M476.658 153.199C479.938 152.377 483.255 151.595 486.604 150.845M496.602 148.721C499.923 148.049 503.269 147.404 506.638 146.78M516.701 144.981C520.045 144.403 523.406 143.839 526.781 143.285M536.872 141.658C540.23 141.124 543.596 140.594 546.968 140.063M557.061 138.47C560.425 137.935 563.789 137.395 567.151 136.843M577.231 135.152C580.593 134.573 583.949 133.979 587.295 133.364M597.335 131.444C600.686 130.776 604.023 130.083 607.342 129.358M617.304 127.07C620.629 126.266 623.931 125.424 627.206 124.54M637.032 121.729C640.308 120.736 643.552 119.693 646.759 118.594M656.359 115.092C659.549 113.852 662.697 112.549 665.797 111.176M675.032 106.805C678.081 105.263 681.077 103.642 684.014 101.938M692.687 96.5404C694.104 95.5949 695.504 94.6266 696.889 93.6345C698.214 92.6846 699.553 91.7604 700.906 90.8609M709.199 85.7386C712.017 84.1235 714.887 82.5998 717.806 81.1595M726.667 77.0966C729.646 75.8292 732.67 74.6354 735.737 73.5074M744.963 70.346C748.037 69.3648 751.151 68.4388 754.303 67.561M763.738 65.0956C766.874 64.3268 770.043 63.5966 773.244 62.8985M782.799 60.9212C785.964 60.2987 789.157 59.7001 792.377 59.1193M801.982 57.4464C805.167 56.9093 808.375 56.3833 811.605 55.8629M821.239 54.3317C824.432 53.8291 827.645 53.3264 830.877 52.8185M840.513 51.2911C843.706 50.7792 846.915 50.2572 850.138 49.7203M859.749 48.0779C862.934 47.5181 866.133 46.9393 869.343 46.3369M878.914 44.4726C882.085 43.8309 885.266 43.1621 888.456 42.4618M897.961 40.2829C901.108 39.5298 904.262 38.7422 907.422 37.9159M916.828 35.3425C919.938 34.4529 923.052 33.5221 926.17 32.5463M935.438 29.5126C938.497 28.4663 941.558 27.373 944.62 26.2292" stroke-width="2.5" stroke="#BFF634" mask="url(#routeMask)"/>
+  </svg>
+
+  <div class="research__point" data-route-point style="left:1207px;top:437px">
+    <img src="assets/svg/research-marker.svg" width="32" height="32" alt="">
+    <div><p class="mono">OBS-02</p><p>수달 서식지 · 3개체</p></div>
   </div>
-  <div class="obs" style="left:calc(83.33% - 137px);top:368px">
-    <img src="img/frame388.svg" alt="" width="32" height="32">
-    <div><p class="mono" style="font-size:14px;letter-spacing:.84px;color:#bff634">OBS-05</p><p class="kr" style="font-size:16px;color:rgba(255,255,255,.85)">산양 이동 경로</p></div>
+  <div class="research__point" data-route-point style="left:1463px;top:368px">
+    <img src="assets/svg/research-marker.svg" width="32" height="32" alt="">
+    <div><p class="mono">OBS-05</p><p>산양 이동 경로</p></div>
   </div>
-  <div class="obs" style="left:calc(100% - 191px);top:292px">
-    <img src="img/frame388.svg" alt="" width="32" height="32">
-    <div><p class="mono" style="font-size:14px;letter-spacing:.84px;color:#bff634">GATE-N</p><p class="kr" style="font-size:16px;color:rgba(255,255,255,.85)">순찰 종료 지점</p></div>
+  <div class="research__point" data-route-point style="left:1729px;top:292px">
+    <img src="assets/svg/research-marker.svg" width="32" height="32" alt="">
+    <div><p class="mono">GATE-N</p><p>순찰 종료 지점</p></div>
   </div>
-  <img src="img/ellipse2.svg" alt="" style="left:calc(33.33% + 180px);top:769.5px;width:180px;height:99px" loading="lazy" decoding="async">
-  <img src="img/ellipse3.webp" alt="" style="left:calc(25% + 230px);top:709px;width:400px;height:220px" loading="lazy" decoding="async">
-  <img src="img/ellipse4.webp" alt="" style="left:calc(16.67% + 250px);top:632px;width:680px;height:374px" loading="lazy" decoding="async">
-  <img src="img/ellipse5.webp" alt="" style="left:calc(8.33% + 230px);top:533px;width:1040px;height:572px" loading="lazy" decoding="async">
-  <img class="pulse" src="img/frame402.svg" alt="" style="left:calc(41.67% + 88px);top:797px;width:44px;height:44px" loading="lazy" decoding="async">
-  <div style="left:0;top:0;width:1920px;height:686px;background:linear-gradient(rgba(8,17,47,.75),rgba(255,255,255,0))"></div>
-  <h2 class="display" id="h-research" style="left:261px;top:222px;width:729px;color:#fff;line-height:.96">User<br>Research</h2>
-  <p class="kr" style="left:261px;top:487px;width:516px;font-size:20px;line-height:40px;letter-spacing:-.8px;color:#fff">보호구역 관리 인력과 야생동물 수의사의 업무 환경과 행동 패턴을 조사해 주요 니즈와 페르소나를 도출했습니다.</p>
-  <div class="pain">
+
+  <div class="research__rings" aria-hidden="true">
+    <img src="assets/svg/research-ring-180.svg" width="180" height="99" alt="" style="left:820px;top:769.5px">
+    <img src="assets/img/research-ring-400@2x.png" width="400" height="220" alt="" style="left:710px;top:709px" loading="lazy">
+    <img src="assets/img/research-ring-680@2x.png" width="680" height="374" alt="" style="left:570px;top:632px" loading="lazy">
+    <img src="assets/img/research-ring-1040@2x.png" width="1040" height="572" alt="" style="left:390px;top:533px" loading="lazy">
+    <img src="assets/svg/research-origin.svg" width="44" height="44" alt="" style="left:888px;top:797px">
+  </div>
+
+  <div class="research__fade" aria-hidden="true"></div>
+
+  <h2 class="research__title display" id="h-research">User <br>Rresearch</h2>
+  <p class="research__lead">보호구역 관리 인력과 야생동물 수의사의 업무 환경과 행동 패턴을 조사해 주요 니즈와 페르소나를 도출했습니다.</p>
+
+  <div class="painpoint" data-painpoint>
     <h3>Pain Point Summary</h3>
     <ul>
       <li>개체 위치·상태 정보가 분산돼 순찰 중 확인이 어려움</li>
@@ -189,179 +123,222 @@ body.show{background:#fff}
       <li>출동 전 정보 부족으로 현장 대응 준비가 지연됨</li>
     </ul>
   </div>
-  <div class="persona" style="top:calc(50% - 108px)">
+
+  <article class="persona" data-persona style="top:647px">
     <div class="persona__head">
       <div class="persona__row"><strong>이도윤</strong><span>29세 | 현장 순찰 담당자</span></div>
-      <p class="persona__quote" style="width:100%">순찰 경로와 개체·위험 정보를 한 화면에서 확인하고 신속하게 대응하고 싶습니다.</p>
-      <img src="img/vector119.svg" alt="" width="354.5" height="1" style="transform:rotate(-.16deg);margin-top:9px">
+      <p class="persona__quote">순찰 경로와 개체·위험 정보를 한 화면에서 확인하고 신속하게 대응하고 싶습니다.</p>
     </div>
+    <img class="persona__rule" src="assets/svg/persona-divider.svg" width="355" height="2" alt="">
     <p class="persona__pain">순찰 경로와 개체 정보가 분리되어 확인과 대응이 어려움</p>
-  </div>
-  <div class="persona" style="top:calc(50% + 223px)">
+  </article>
+  <article class="persona" data-persona style="top:978px">
     <div class="persona__head">
-      <div class="persona__row"><strong>박서진</strong><span>34세 | 보호구역 관리 지원</span></div>
+      <div class="persona__row"><strong>박서진</strong><span>34세 | 보호구역 관리 지원 </span></div>
       <p class="persona__quote" style="width:323px">운전 중에도 주변 개체의 위치와 상태를 실시간으로 한눈에 파악하고 싶습니다.</p>
-      <img src="img/vector119.svg" alt="" width="354.5" height="1" style="transform:rotate(-.16deg);margin-top:9px">
     </div>
+    <img class="persona__rule" src="assets/svg/persona-divider.svg" width="355" height="2" alt="">
     <p class="persona__pain">정보 분산으로 인한 운전 중 이상 상태 파악의 어려움</p>
-  </div>
-  <div class="persona" style="top:calc(50% + 554px)">
+  </article>
+  <article class="persona" data-persona data-persona-last style="top:1309px">
     <div class="persona__head">
       <div class="persona__row"><strong>김서준</strong><span>31세 | 야생동물 수의사</span></div>
-      <p class="persona__quote" style="width:100%">이상 개체의 위치와 상태를 현장에 도착하기 전에 정확하게 확인하고 싶습니다.</p>
-      <img src="img/vector119.svg" alt="" width="354.5" height="1" style="transform:rotate(-.16deg);margin-top:9px">
+      <p class="persona__quote">이상 개체의 위치와 상태를 현장에 도착하기 전에 정확하게 확인하고 싶습니다.</p>
     </div>
+    <img class="persona__rule" src="assets/svg/persona-divider.svg" width="355" height="2" alt="">
     <p class="persona__pain">출동 전 개체 위치 및 상태 파악의 어려움</p>
-  </div>
+  </article>
 </section>
 
-<section class="sec" style="height:1080px;background:#fff" aria-labelledby="h-journey">
-  <div style="left:calc(50% - 1px);bottom:0;width:1920px;height:495px;transform:translateX(-50%);opacity:.89;overflow:hidden">
-    <img src="img/imgC1.webp" alt="" style="left:0;top:.07%;width:100%;height:129.29%;max-width:none" loading="lazy" decoding="async">
-  </div>
-  <h2 class="display" id="h-journey" style="left:calc(41.67% + 854px);top:174px;width:797px;transform:translateX(-100%);text-align:right;color:#191919">Journey Map</h2>
-  <p class="suit body" style="left:calc(41.67% + 848px);top:calc(16.67% + 136px);width:702px;transform:translateX(-100%);text-align:right">현장 순찰의 단계별 경험과 감정 변화를 분석해 주요 Pain Point와 개선 지점을 도출했습니다.</p>
-  <div style="left:calc(8.33% + 314.5px);top:calc(50% + 33.5px);width:1132.5px;height:220px"><img class="draw" src="img/vector120.svg" alt="" style="left:0;top:-.39%;width:100%;height:100.8%"></div>
-  <p class="suit" style="left:270px;top:calc(50% + 16px);font-weight:700;font-size:20px;line-height:31px;letter-spacing:.2px;color:#94bd2c">GOOD</p>
-  <p class="suit" style="left:270px;top:calc(66.67% + 57px);font-weight:700;font-size:20px;line-height:31px;letter-spacing:.2px;color:#124898">BAD</p>
-  <img src="img/vector121.svg" alt="" style="left:270px;top:calc(50% + 144.5px);width:1379px;height:1px" loading="lazy" decoding="async">
-  <img class="dot" src="img/ellipse793.svg" alt="" style="left:calc(8.33% + 299px);top:calc(66.67% + 61px);width:24px;height:24px" loading="lazy" decoding="async"><img class="dot" src="img/ellipse793.svg" alt="" style="left:calc(41.67% + 70px);top:calc(66.67% + 61px);width:24px;height:24px" loading="lazy" decoding="async"><img class="dot" src="img/ellipse794.svg" alt="" style="left:calc(25% + 122px);top:calc(50% + 133px);width:24px;height:24px" loading="lazy" decoding="async"><img class="dot" src="img/ellipse795.svg" alt="" style="left:calc(33.33% + 93px);top:calc(50% + 47px);width:24px;height:24px" loading="lazy" decoding="async"><img class="dot" src="img/ellipse795.svg" alt="" style="left:calc(50% + 47px);top:calc(50% + 20px);width:24px;height:24px" loading="lazy" decoding="async"><img class="dot" src="img/ellipse793.svg" alt="" style="left:calc(58.33% + 24px);top:calc(66.67% + 5px);width:24px;height:24px" loading="lazy" decoding="async"><img class="dot" src="img/ellipse795.svg" alt="" style="left:calc(66.67% + 1px);top:calc(50% + 47px);width:24px;height:24px" loading="lazy" decoding="async"><img class="dot" src="img/ellipse794.svg" alt="" style="left:calc(83.33% - 182px);top:calc(50% + 133px);width:24px;height:24px" loading="lazy" decoding="async"><img class="dot" src="img/ellipse793.svg" alt="" style="left:calc(91.67% - 165px);top:calc(66.67% + 5px);width:24px;height:24px" loading="lazy" decoding="async">
-  <p class="suit jtag" style="left:calc(8.33% + 311px);top:calc(66.67% + 88px);width:54px">#긴장</p><p class="suit jtag" style="left:calc(16.67% + 294px);top:calc(66.67% - 18px);width:54px">#출발</p><p class="suit jtag" style="left:calc(33.33% + 105px);top:calc(50% + 16px);width:54px">#안심</p><p class="suit jtag" style="left:calc(33.33% + 242px);top:calc(66.67% + 88px);width:150px">#정보확인 어려움</p><p class="suit jtag" style="left:calc(58.33% + 36px);top:calc(66.67% + 37px);width:140px">#이상 징후 발견</p><p class="suit jtag" style="left:calc(91.67% - 153px);top:calc(66.67% + 30px);width:140px">#후속업무</p><p class="suit jtag" style="left:calc(66.67% + 13px);top:calc(50% + 8px);width:140px">#신속대응</p><p class="suit jtag" style="left:calc(50% + 59px);top:calc(33.33% + 165px);width:88px">#수집완료</p><p class="suit jtag" style="left:calc(75% - 10px);top:calc(66.67% - 18px);width:140px">#조치완료</p>
+<!-- ============ 04 JOURNEY MAP (551:2081) — 기존 인터랙션 유지 ============ -->
+<section class="sec journey" id="journey" data-section="journey" aria-labelledby="h-journey">
+  <img class="journey__bg" src="assets/img/journey-bg.webp" width="1919" height="495" alt="" loading="lazy" decoding="async">
+  <h2 class="journey__title display" id="h-journey">Journey Map</h2>
+  <p class="journey__lead suit">현장 순찰의 단계별 경험과 감정 변화를 분석해 주요 Pain Point와 개선 지점을 도출했습니다.</p>
+
+  <div class="journey__line"><img class="draw" src="assets/svg/journey-line.svg" width="1133" height="222" alt=""></div>
+  <p class="journey__axis-label suit" style="top:556px;color:#94bd2c">GOOD</p>
+  <p class="journey__axis-label suit" style="top:777px;color:#124898">BAD</p>
+  <img class="journey__axis" src="assets/svg/journey-axis.svg" width="1379" height="1" alt="">
+
+  <img class="dot" src="assets/svg/journey-dot-bad.svg" width="24" height="24" alt="" style="left:459px;top:781px">
+  <img class="dot" src="assets/svg/journey-dot-bad.svg" width="24" height="24" alt="" style="left:870px;top:781px">
+  <img class="dot" src="assets/svg/journey-dot-neutral.svg" width="24" height="24" alt="" style="left:602px;top:673px">
+  <img class="dot" src="assets/svg/journey-dot-good.svg" width="24" height="24" alt="" style="left:733px;top:587px">
+  <img class="dot" src="assets/svg/journey-dot-good.svg" width="24" height="24" alt="" style="left:1007px;top:560px">
+  <img class="dot" src="assets/svg/journey-dot-bad.svg" width="24" height="24" alt="" style="left:1144px;top:725px">
+  <img class="dot" src="assets/svg/journey-dot-good.svg" width="24" height="24" alt="" style="left:1281px;top:587px">
+  <img class="dot" src="assets/svg/journey-dot-neutral.svg" width="24" height="24" alt="" style="left:1418px;top:673px">
+  <img class="dot" src="assets/svg/journey-dot-bad.svg" width="24" height="24" alt="" style="left:1595px;top:725px">
+
+  <p class="jtag suit" style="left:471px;top:808px;width:54px">#긴장</p>
+  <p class="jtag suit" style="left:614px;top:702px;width:54px">#출발</p>
+  <p class="jtag suit" style="left:745px;top:556px;width:54px">#안심</p>
+  <p class="jtag suit" style="left:882px;top:808px;width:150px">#정보확인 어려움</p>
+  <p class="jtag suit" style="left:1156px;top:757px;width:140px">#이상 징후 발견</p>
+  <p class="jtag suit" style="left:1607px;top:750px;width:140px">#후속업무</p>
+  <p class="jtag suit" style="left:1293px;top:548px;width:140px">#신속대응</p>
+  <p class="jtag suit" style="left:1019px;top:525px;width:88px">#수집완료</p>
+  <p class="jtag suit" style="left:1430px;top:702px;width:140px">#조치완료</p>
 </section>
 
-<section class="sec" style="height:1777px;background:#fff" aria-labelledby="h-concept">
-  <div style="left:50%;top:0;width:1920px;height:146px;transform:translateX(-50%);opacity:.89;overflow:hidden">
-    <img src="img/imgC1.webp" alt="" style="left:0;top:-338.56%;width:100%;height:438.36%;max-width:none" loading="lazy" decoding="async">
-  </div>
-  <p class="suit" style="left:calc(50% + 1.5px);top:calc(83.33% + 17.17px);width:969px;transform:translateX(-50%);font-weight:500;font-size:46px;line-height:80px;letter-spacing:-.46px;color:#2b3648;text-align:center">이동부터 상태 확인과 현장 조치까지 하나의 흐름으로 연결하는 통합 관제 경험을 제공합니다.</p>
-  <div style="left:50%;top:calc(50% + 238.5px);width:0;height:316px;transform:translateX(-50%)"><img src="img/vector938.svg" alt="" style="left:-13.33px;top:0;width:26.667px;height:104.22%"></div>
-  <div class="concept" style="left:calc(50% + 1.5px);top:calc(33.33% + 229.67px);background:#d5e2eb">
-    <h3>INTEGRATED</h3>
-    <div><strong>정보 통합</strong><p style="width:407px;line-height:36px">야생동물의 위치·건강 상태와 보호구역의 환경정보를 한 화면에서 확인할 수 있도록 통합합니다.</p></div>
-  </div>
-  <div class="concept" style="left:calc(16.67% + 174.5px);top:calc(33.33% + 131.67px);background:#bcd6e6">
+<!-- ============ 05 SERVICE DIRECTION (551:2096) ============ -->
+<section class="sec direction" id="direction" data-section="direction" aria-labelledby="h-direction">
+  <img class="direction__strip" src="assets/img/direction-strip.webp" width="1920" height="146" alt="" loading="lazy" decoding="async">
+  <!-- 중앙 연결 라인 ① (Design Keywords 라인 ②로 이어짐) -->
+  <img class="direction__line" data-flow-line="1" src="assets/svg/direction-line.svg" width="27" height="251" alt="">
+
+  <article class="dcard" data-dcard style="left:271px;top:689px;background:#bcd6e6">
     <h3>MONITORING</h3>
-    <div><strong>상태 모니터링</strong><p style="width:407px;line-height:36px">순찰 중 개체의 위치와 상태, 주변 환경 변화를 지속적으로 확인할 수 있도록 제공합니다.</p></div>
-  </div>
-  <div class="concept" style="left:calc(83.33% - 172.5px);top:calc(50% + 32.5px);background:#bcd6e6">
+    <div><strong>상태 모니터링</strong><p style="width:407px">순찰 중 개체의 위치와 상태, 주변 환경 변화를 실시간으로 파악할 수 있도록 지원합니다.</p></div>
+  </article>
+  <article class="dcard" data-dcard style="left:738px;top:787px;background:#d5e2eb">
+    <h3>INTEGRATION</h3>
+    <div><strong>정보 통합</strong><p>야생동물의 위치·건강 상태와 보호구역의 환경 정보를 한 화면에 통합하여 제공합니다.</p></div>
+  </article>
+  <article class="dcard" data-dcard style="left:1203px;top:886px;background:#bcd6e6">
     <h3>RESPONSE</h3>
-    <div><strong>현장 대응</strong><p style="width:376px;line-height:40px">위험 상황을 파악하고 현장 대응을 지원합니다.</p></div>
+    <div><strong>현장 대응</strong><p style="width:402px">위험 상황과 이상 개체의 상태를 신속하게 파악하고 효율적인 현장 대응을 지원합니다.</p></div>
+  </article>
+
+  <p class="direction__lead suit">분산된 개체·환경·위험 정보를 통합하고, 순찰 중 모니터링부터 현장 대응까지 이어지는 서비스 방향성을 설정했습니다.</p>
+  <h2 class="direction__title display" id="h-direction">Service <br>Direction</h2>
+</section>
+
+<!-- ============ 06 DESIGN KEYWORDS (551:2283) ============ -->
+<section class="sec keywords" id="keywords" data-section="keywords" aria-labelledby="h-keywords">
+  <img class="keywords__line" data-flow-line="2" src="assets/svg/keyword-line.svg" width="27" height="136" alt="">
+  <h2 class="keywords__label suit" id="h-keywords">Design Keywords</h2>
+  <div class="keywords__statement suit" data-kw-statement>
+    <p>복잡한 순찰 환경 속에서</p>
+    <p class="is-focus" data-kw-focus>명확한 정보 전달과 직관적인 상황 인지를 통해</p>
+    <p>안정적인 순찰 경험을 제공합니다.</p>
   </div>
-  <p class="suit body" style="left:calc(29.17% - 289px);top:calc(16.67% + 275.83px);width:878px;line-height:39px;text-align:justify">분산된 개체·환경·위험 정보를 통합해, 순찰 중 모니터링부터 현장 대응까지 이어지는 서비스 콘셉트를 설정했습니다.</p>
-  <h2 class="display" id="h-concept" style="left:calc(37.5% - 449px);top:313px;width:1030px;color:#191919">Service<br>Concept</h2>
-</section>
 
-<section class="sec" style="height:1080px;background:#fff" aria-labelledby="h-keywords">
-  <p class="suit body" style="left:1650px;top:calc(33.33% + 89px);width:1380px;transform:translateX(-100%);text-align:right">정보 통합, 핵심 정보 강조, 상황 변화 대응을 위한 디자인 키워드를 선정했습니다.</p>
-  <h2 class="display" id="h-keywords" style="left:1650px;top:179px;width:1380px;transform:translateX(-100%);text-align:right;color:#191919">Design<br>Keywords</h2>
-  <div class="kw" style="left:calc(29.17% + 73.5px);width:305px;background:#d5e2eb"><span>Efficient</span></div>
-  <div class="kw" style="left:calc(70.83% - 117.5px);width:305px;background:#d5e2eb"><span>Intuitive</span></div>
-  <div class="kw" style="left:calc(45.83% + 58px);width:304px;background:#bcd6e6"><span>Immediate</span></div>
-  <p class="suit" style="left:calc(4.17% + 211px);top:calc(66.67% - 30px);width:97px;font-size:20px;line-height:45px;letter-spacing:.6px;color:#141414">USER</p>
-  <p class="suit" style="left:calc(95.83% - 212px);top:calc(66.67% - 30px);width:133px;transform:translateX(-100%);text-align:right;font-size:20px;line-height:45px;letter-spacing:.6px;color:#141414">RANGEYE</p>
-  <img src="img/vector933.svg" alt="" style="left:calc(12.5% + 173.5px);top:calc(66.67% - 11.68px);width:95.5px;height:7.364px;transform:translateX(-50%)" loading="lazy" decoding="async">
-  <img src="img/vector934.svg" alt="" style="left:calc(87.5% - 217.5px);top:calc(66.67% - 11.68px);width:95.5px;height:7.364px;transform:translateX(-50%) scaleX(-1)" loading="lazy" decoding="async">
-</section>
-
-<section class="sec scan" style="height:1080px;background:#08112f" aria-label="Seen and sensed">
-  <img src="img/imgE.webp" alt="야간 보호구역을 순찰하는 차량" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover" loading="lazy" decoding="async">
-  <div class="scan__sensed">
-    <div style="left:calc(50% + 60px);top:0;width:40px;height:1080px;background:linear-gradient(90deg,rgba(191,246,52,0),rgba(191,246,52,.35))"></div>
-    <div style="left:calc(50% + 98px);top:0;width:4px;height:1080px;background:#bff634"></div>
-    <div style="left:calc(50% + 100px);top:0;width:860px;height:1080px;background:rgba(5,31,41,.55)"></div>
-    <i class="gl" style="left:1080px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1140px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1200px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1260px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1320px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1380px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1440px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1500px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1560px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1620px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1680px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1740px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1800px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1860px;top:0;width:1px;height:1080px"></i><i class="gl" style="left:1060px;top:0px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:60px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:120px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:180px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:240px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:300px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:360px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:420px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:480px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:540px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:600px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:660px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:720px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:780px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:840px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:900px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:960px;width:860px;height:1px"></i><i class="gl" style="left:1060px;top:1020px;width:860px;height:1px"></i>
-    <p class="mono read" style="left:calc(58.33% - 8px);top:calc(50% + 64px)">RD-021<br>38.2°C</p><p class="mono read" style="left:calc(66.67% + 8px);top:calc(50% + 76px)">RD-022<br>38.3°C</p><p class="mono read" style="left:calc(91.67% - 152px);top:calc(50% + 80px)">RD-024<br>38.1°C</p><p class="mono read" style="left:calc(83.33% - 120px);top:calc(50% + 112px)">RD-023<br>38.4°C</p>
-    <i class="stem" style="left:calc(58.33% - 16px);top:calc(50% + 84px);height:94px"></i><i class="stem" style="left:66.67%;top:calc(50% + 96px);height:74px"></i><i class="stem" style="left:calc(91.67% - 160px);top:calc(50% + 100px);height:60px"></i><i class="stem" style="left:calc(83.33% - 128px);top:calc(50% + 132px);height:54px"></i>
-    <img class="pulse" src="img/ellipse6.svg" alt="" style="left:calc(91.67% - 186px);top:calc(66.67% - 13px);width:52px;height:52px" loading="lazy" decoding="async"><img class="pulse" src="img/ellipse6.svg" alt="" style="left:calc(66.67% - 26px);top:calc(66.67% - 10px);width:52px;height:52px" loading="lazy" decoding="async"><img class="pulse" src="img/ellipse6.svg" alt="" style="left:calc(58.33% - 42px);top:calc(66.67% - 2px);width:52px;height:52px" loading="lazy" decoding="async"><img class="pulse" src="img/ellipse6.svg" alt="" style="left:calc(83.33% - 154px);top:calc(66.67% + 6px);width:52px;height:52px" loading="lazy" decoding="async">
-    <img src="img/ellipse7.svg" alt="" style="left:calc(91.67% - 166px);top:calc(66.67% + 7px);width:12px;height:12px" loading="lazy" decoding="async"><img src="img/ellipse7.svg" alt="" style="left:calc(66.67% - 6px);top:calc(66.67% + 10px);width:12px;height:12px" loading="lazy" decoding="async"><img src="img/ellipse7.svg" alt="" style="left:calc(58.33% - 22px);top:calc(66.67% + 18px);width:12px;height:12px" loading="lazy" decoding="async"><img src="img/ellipse7.svg" alt="" style="left:calc(83.33% - 134px);top:calc(66.67% + 26px);width:12px;height:12px" loading="lazy" decoding="async">
-  </div>
-  <p class="mono" style="left:50%;top:calc(100% - 80px);font-weight:500;font-size:16px;letter-spacing:4.8px;color:rgba(255,255,255,.7)">SEEN</p>
-  <p class="mono" style="left:calc(58.33% - 34px);top:calc(100% - 80px);font-weight:500;font-size:16px;letter-spacing:4.8px;color:#bff634">SENSED</p>
-</section>
-
-<section class="sec" style="height:2821px;background:#fff" aria-labelledby="h-visual">
-  <img src="img/ellipse838.svg" alt="" style="left:calc(58.33% + 4px);top:calc(16.67% + 224.83px);width:398px;height:398px" loading="lazy" decoding="async">
-  <img src="img/ellipse834.svg" alt="" style="left:calc(8.33% + 237px);top:calc(16.67% + 272.83px);width:302px;height:302px" loading="lazy" decoding="async">
-  <div class="swatch" style="left:calc(41.67% + 112px);top:calc(16.67% + 272.83px);width:302px;height:302px;background:#5da4b7"></div>
-  <div class="swatch" style="left:calc(25% + 134px);top:calc(16.67% + 224.83px);width:398px;height:398px;background:rgba(254,254,254,.8);border:1px solid #e5e5e3;-webkit-backdrop-filter:blur(7.75px);backdrop-filter:blur(7.75px)"></div>
-  <p class="swl" style="left:calc(16.67% + 181px);color:#424346">Primary</p>
-  <p class="swl" style="left:calc(33.33% + 136px);color:#424346">White</p>
-  <p class="swl" style="left:calc(50% + 72px);color:#e8e8e8">Gray</p>
-  <p class="swl" style="left:calc(66.67% + 14px);color:#d6d6d6">Dark</p>
-  <img src="img/vector935.svg" alt="" style="left:calc(16.67% + 225.33px);top:calc(33.33% + 104.67px);width:5.333px;height:44.667px;transform:scaleY(-1)" loading="lazy" decoding="async">
-  <img src="img/vector935.svg" alt="" style="left:calc(50% + 100.33px);top:calc(33.33% + 104.67px);width:5.333px;height:44.667px;transform:scaleY(-1)" loading="lazy" decoding="async">
-  <img src="img/vector936.svg" alt="" style="left:calc(33.33% + 169.33px);top:calc(16.67% + 180.16px);width:5.333px;height:44.667px" loading="lazy" decoding="async">
-  <img src="img/vector936.svg" alt="" style="left:calc(75% - 115.67px);top:calc(16.67% + 180.16px);width:5.333px;height:44.667px" loading="lazy" decoding="async">
-  <p class="hex" style="left:calc(16.67% + 185px);top:calc(33.33% + 146.67px)">#BFF634</p>
-  <p class="hex" style="left:calc(50% + 60px);top:calc(33.33% + 146.67px)">#5DA4B7</p>
-  <p class="hex" style="left:calc(33.33% + 129px);top:calc(16.67% + 132.83px)">#FEFEFE</p>
-  <p class="hex" style="left:calc(66.67% + 9px);top:calc(16.67% + 132.83px)">#08112F</p>
-  <div class="type" style="left:calc(50% + .5px);top:calc(33.33% + 442.67px)">
-    <p>Noto Sans KR</p>
-    <img src="img/vector937.svg" alt="" style="left:329px;top:351.5px;width:700px;height:1px" loading="lazy" decoding="async">
-    <img class="slide" src="img/ellipse844.svg" alt="" style="left:349px;top:343px;width:18px;height:18px" loading="lazy" decoding="async">
-  </div>
-  <img src="img/group3001.webp" alt="홈 아이콘 그리드" style="left:calc(33.33% + 192px);top:calc(66.67% + 119.33px);width:250px;height:250px;object-fit:cover" loading="lazy" decoding="async">
-  <img src="img/vector123.svg" alt="" style="left:calc(33.33% + 190px);top:calc(66.67% + 151.83px);width:254px;height:1px" loading="lazy" decoding="async">
-  <img src="img/vector123.svg" alt="" style="left:calc(33.33% + 190px);top:calc(66.67% + 337.83px);width:254px;height:1px" loading="lazy" decoding="async">
-  <i class="vl" style="left:calc(50% + 87px);top:calc(66.67% + 91.33px)"></i>
-  <i class="vl" style="left:calc(41.67% + 64px);top:calc(66.67% + 91.33px)"></i>
-  <img class="ico" src="img/ic_air.svg" alt="대기질" style="left:calc(8.33% + 283px);top:calc(83.33% + 19.02px);width:89.276px;height:61.57px;" loading="lazy" decoding="async"><img class="ico" src="img/ic_rain.svg" alt="강수량" style="left:calc(16.67% + 267.24px);top:calc(83.33% + 5.17px);width:70.805px;height:89.276px;" loading="lazy" decoding="async"><img class="ico" src="img/union1.svg" alt="" style="left:calc(25% + 234px);top:calc(83.33% + 12.17px);width:87.942px;height:75.021px;" loading="lazy" decoding="async"><img class="ico" src="img/union2.svg" alt="" style="left:calc(41.67% + 48px);top:calc(83.33% + 20.56px);width:89.276px;height:58.491px;" loading="lazy" decoding="async"><img class="ico" src="img/vector911.svg" alt="" style="left:calc(50% + 30.85px);top:calc(83.33% + 9.18px);width:71.81px;height:76.486px;" loading="lazy" decoding="async"><img class="ico" src="img/ic_clock.svg" alt="시계" style="left:calc(58.33% - 2px);top:calc(83.33% + 5.17px);width:89.276px;height:89.276px;" loading="lazy" decoding="async"><img class="ico" src="img/union5.svg" alt="" style="left:calc(66.67% - 19.5px);top:calc(83.33% + 8.25px);width:73.874px;height:84.327px;" loading="lazy" decoding="async"><img class="ico" src="img/ic_radio.svg" alt="무전" style="left:calc(75% - 25.85px);top:calc(83.33% + 8.03px);width:36.943px;height:89.274px;transform:rotate(-33deg)" loading="lazy" decoding="async"><img class="ico" src="img/ic_map.svg" alt="생태지도" style="left:calc(8.33% + 283px);top:calc(83.33% + 158.78px);width:89.276px;height:80.041px;" loading="lazy" decoding="async"><img class="ico" src="img/ic_animal.svg" alt="개체 관리" style="left:calc(16.67% + 258px);top:calc(83.33% + 154.17px);width:89.278px;height:89.277px;" loading="lazy" decoding="async"><img class="ico" src="img/ic_risk.svg" alt="위험관리" style="left:calc(33.33% + 77.62px);top:calc(83.33% + 158.78px);width:79.926px;height:80.151px;" loading="lazy" decoding="async"><img class="ico" src="img/ic_patrol.svg" alt="순찰관리" style="left:calc(41.67% + 57.24px);top:calc(83.33% + 154.17px);width:70.803px;height:89.279px;" loading="lazy" decoding="async"><img class="ico" src="img/ic_rescue.svg" alt="긴급구조" style="left:calc(50% + 28px);top:calc(83.33% + 157.25px);width:80.001px;height:84.659px;" loading="lazy" decoding="async"><img class="ico" src="img/union3.svg" alt="" style="left:calc(58.33% + 7.23px);top:calc(83.33% + 154.17px);width:70.798px;height:89.286px;" loading="lazy" decoding="async"><img class="ico" src="img/union4.svg" alt="" style="left:calc(66.67% - 22.38px);top:calc(83.33% + 158.78px);width:81.58px;height:80.081px;" loading="lazy" decoding="async"><img class="ico" src="img/union.svg" alt="" style="left:calc(75% - 47.38px);top:calc(83.33% + 166.22px);width:80.034px;height:64.908px;transform:scaleY(-1)" loading="lazy" decoding="async">
-  <p class="suit body" style="left:270px;top:449px;width:1380px">디자인 키워드를 바탕으로 컬러, 타이포그래피, 아이콘을 설정했습니다.</p>
-  <h2 class="display" id="h-visual" style="left:270px;top:179px;width:1380px;color:#191919">Visual<br>Language</h2>
-</section>
-
-<section class="sec" style="height:1208px;background:#04060c" aria-labelledby="h-driver">
-  <h2 class="display" id="h-driver" style="left:270px;top:calc(16.67% + 52.67px);width:1380px;color:#fff">Driver<br>Information</h2>
-  <div class="cmp" id="cmp" style="left:0;top:calc(33.33% + 182.33px)" role="group" aria-label="주간·야간 화면 비교">
-    <img src="img/slot357.webp" alt="야간 모드 클러스터·센터페시아 화면" style="left:0;top:0;width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async">
-    <div class="cmp__day"><img src="img/slot358.webp" alt="주간 모드 클러스터·센터페시아 화면" style="left:0;top:0;width:1923px;height:361.4px;max-width:none" loading="lazy" decoding="async"></div>
-    <div class="cmp__bar"><span class="cmp__knob" aria-hidden="true">DAY&nbsp;&nbsp;|&nbsp;&nbsp;NIGHT</span></div>
-    <input class="cmp__range" id="cmpRange" type="range" min="0" max="100" value="50" step="0.1" aria-label="주간·야간 비교 위치">
+  <div class="keywords__diagram" data-kw-diagram>
+    <p class="kw-end suit" data-kw-step style="left:270px;width:97px">      USER</p>
+    <img class="kw-arrow" data-kw-step data-kw-arrow="left" src="assets/svg/keyword-arrow-left.svg" width="41" height="8" alt="" style="left:382.5px">
+    <div class="kw-circle" data-kw-step style="left:423px">
+      <svg viewBox="0 0 383.646 383.646" aria-hidden="true"><circle cx="191.823" cy="191.823" r="191.323"/></svg>
+      <p><strong>Efficient</strong><span>효율적인</span></p>
+    </div>
+    <div class="kw-circle" data-kw-step style="left:768.088px">
+      <svg viewBox="0 0 383.646 383.646" aria-hidden="true"><circle cx="191.823" cy="191.823" r="191.323"/></svg>
+      <p><strong>Immediate</strong><span>즉각적인</span></p>
+    </div>
+    <div class="kw-circle" data-kw-step style="left:1113.178px">
+      <svg viewBox="0 0 383.646 383.646" aria-hidden="true"><circle cx="191.823" cy="191.823" r="191.323"/></svg>
+      <p><strong>Intuitive</strong><span>직관적인</span></p>
+    </div>
+    <img class="kw-arrow" data-kw-step data-kw-arrow="right" src="assets/svg/keyword-arrow-right.svg" width="41" height="8" alt="" style="left:1496.5px">
+    <p class="kw-end suit" data-kw-step style="left:1550px;width:100px">RANGEYE</p>
   </div>
 </section>
 
-<section class="sec" style="height:1208px;background:#04060c" aria-label="HOME 화면 상세">
-  <div style="left:270px;top:calc(16.67% + 188.67px);width:2884px;height:574px;background:#0a0c12;border:3.667px solid #dbe0eb;border-radius:44px;box-sizing:border-box"></div>
-  <img src="img/slotZoom357.webp" alt="HOME 화면 — 야생동물 접근 경고" style="left:291px;top:calc(16.67% + 209.67px);width:2842px;height:532px;object-fit:cover;border-radius:19.8px" loading="lazy" decoding="async">
-  <p class="dot42" style="left:270px;top:calc(16.67% + 41.67px)">HOME—<b>야생동물 접근 시 종과 거리를 경고</b></p>
-  <p class="dot42" style="left:calc(91.67% - 136px);top:calc(16.67% + 41.67px)">01</p>
-  <p class="suit" style="left:270px;top:calc(16.67% + 87.67px);width:851px;font-size:18px;line-height:32px;letter-spacing:-.36px;color:rgba(255,255,255,.75)">속도·배터리·RPM을 중심으로 구성하고, 야생동물 감지와 위험 알림을 함께 표시해 주행 중에도 빠르게 확인할 수 있습니다.</p>
+<!-- ============ 07 VISUAL INSPIRATION (600:1428) ============ -->
+<section class="sec inspiration" id="inspiration" data-section="inspiration" aria-labelledby="h-inspiration">
+  <div class="inspiration__viewport" aria-hidden="true">
+    <div class="inspiration__track" data-insp-track>
+      <img src="assets/img/inspiration-1.webp" width="1920" height="1080" alt="" decoding="async" loading="lazy">
+      <img src="assets/img/inspiration-2.webp" width="1920" height="1080" alt="" decoding="async" loading="lazy">
+      <img src="assets/img/inspiration-3.webp" width="1920" height="1080" alt="" decoding="async" loading="lazy">
+      <img src="assets/img/inspiration-4.webp" width="1920" height="1080" alt="" decoding="async" loading="lazy">
+    </div>
+  </div>
+  <h2 class="inspiration__title display" id="h-inspiration">Visual <br>Inspiration</h2>
+  <p class="inspiration__lead suit">자연환경의 색채와 명암 변화에서 영감을 얻어 다양한 순찰 환경에 적합한 시각적 방향성을 설정했습니다.</p>
 </section>
+
+<!-- ============ 08 VISUAL LANGUAGE — COLOR (551:2316) ============ -->
+<section class="sec color" id="color" data-section="color" aria-labelledby="h-color">
+  <div class="color__lead suit">
+    <p>디자인 키워드를 바탕으로 컬러, 타이포그래피, 아이콘을 구성하여 </p>
+    <p>순찰 환경에 적합한 시각적 일관성과 정보 가독성을 확보했습니다.</p>
+  </div>
+  <h2 class="color__title display" id="h-color">Visual <br>Language</h2>
+
+  <div class="color__chart" data-color-chart>
+    <span class="swatch swatch--dark" style="left:1095px;top:652px;width:398px;height:398px"></span>
+    <span class="swatch swatch--primary" style="left:368px;top:700px;width:302px;height:302px"></span>
+    <span class="swatch swatch--gray" style="left:883px;top:700px;width:302px;height:302px"></span>
+    <span class="swatch swatch--white" style="left:585px;top:652px;width:398px;height:398px"></span>
+
+    <p class="swatch-name suit" style="left:472px;color:#424346">Primary</p>
+    <p class="swatch-name suit" style="left:747px;color:#424346">White</p>
+    <p class="swatch-name suit" style="left:1003px;color:#e8e8e8">Gray</p>
+    <p class="swatch-name suit" style="left:1265px;color:#d6d6d6">Dark</p>
+
+    <!-- 연결선 → HEX (순서: Primary, White, Gray, Dark) -->
+    <img class="pin pin--down" data-color-pin src="assets/svg/color-pin-down.svg" width="6" height="45" alt="" style="left:516.333px;top:1002px">
+    <p class="hex suit" data-color-hex style="left:476px;top:1044px">#BFF634</p>
+    <img class="pin pin--up" data-color-pin src="assets/svg/color-pin-up.svg" width="6" height="45" alt="" style="left:780.333px;top:607.333px">
+    <p class="hex suit" data-color-hex style="left:740px;top:560px">#FEFEFE</p>
+    <img class="pin pin--down" data-color-pin src="assets/svg/color-pin-down.svg" width="6" height="45" alt="" style="left:1031.333px;top:1002px">
+    <p class="hex suit" data-color-hex style="left:991px;top:1044px">#5DA4B7</p>
+    <img class="pin pin--up" data-color-pin src="assets/svg/color-pin-up.svg" width="6" height="45" alt="" style="left:1295.333px;top:607.333px">
+    <p class="hex suit" data-color-hex style="left:1260px;top:560px">#08112F</p>
+  </div>
+</section>
+
+<!-- ============ 09 VISUAL LANGUAGE — ICONOGRAPHY & TYPOGRAPHY (631:719 + 631:767) ============ -->
+<section class="sec type" id="type" data-section="type" aria-label="Iconography &amp; Typography">
+  <!-- 왼쪽: 아이콘 영역 1개만 sticky 고정 -->
+  <div class="type__icons">
+    <div class="type__icons-inner">
+      <img class="type__grid" src="assets/img/icon-grid@2x.png" width="567" height="567" alt="" loading="lazy">
+      <img class="type__key" src="assets/img/icon-home@2x.png" width="458" height="458" alt="홈 아이콘 가이드라인" loading="lazy">
+      <img class="type__icon" src="assets/img/icon-cloud@3x.png" alt="날씨" loading="lazy" style="left:270px;top:848.363px;width:66.897px;height:47.187px">
+      <img class="type__icon" src="assets/img/icon-mountain@3x.png" alt="지형" loading="lazy" style="left:403.211px;top:835.001px;width:58.128px;height:61.719px">
+      <img class="type__icon" src="assets/img/icon-seat@3x.png" alt="차량 좌석" loading="lazy" style="left:527.651px;top:835.001px;width:54.119px;height:61.552px">
+      <img class="type__icon" src="assets/img/icon-route@3x.png" alt="경로" loading="lazy" style="left:647.916px;top:835.835px;width:61.636px;height:60.467px">
+      <img class="type__icon" src="assets/img/icon-warning@3x.png" alt="경고" loading="lazy" style="left:775.698px;top:835.001px;width:61.302px;height:61.636px">
+    </div>
+  </div>
+  <!-- 오른쪽: 타이포그래피 패널이 실제로 위로 스크롤 -->
+  <div class="type__panels">
+    <div class="type__panel type__panel--en" lang="en">
+      <p class="type__specimen"><b>We watch, <br>so they stay wild.</b><br>RANGEYE monitors wildlife<br>and environmental changes,<br>integrating patrol information<br>for rapid field response.</p>
+      <div class="type__spec" style="left:117px;width:188px"><b>Headline</b><span>Urbanist SemiBold</span></div>
+      <div class="type__spec" style="left:350px;width:152px"><b>Body</b><span>Urbanist Regular</span></div>
+    </div>
+    <div class="type__panel type__panel--ko">
+      <p class="type__specimen"><b>야생은 지켜볼 때<br>지켜집니다.</b><br>RANGEYE는 야생동물과<br>자연환경의 변화를 감지하고<br>순찰 정보를 통합하여<br>신속한 현장 대응을 지원합니다.</p>
+      <div class="type__spec" style="left:117px;width:188px"><b>Headline</b><span>Noto Sans KR Bold</span></div>
+      <div class="type__spec" style="left:350px;width:152px"><b>Body</b><span>Noto Sans KR Regular</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 DRIVER INFORMATION (551:3188) ============ -->
+<section class="sec driver" id="driver" data-section="driver" aria-labelledby="h-driver">
+  <h2 class="driver__title display" id="h-driver">Driver <br>Information</h2>
+  <!-- Day / Night 비교: 두 이미지는 고정, 노출 영역(clip)만 변경 -->
+  <div class="compare" data-compare style="--pos:50%">
+    <img class="compare__img compare__img--night" src="assets/img/driver-night@2x.webp" width="1920" height="361" alt="Night Mode 운전자 정보 화면" loading="lazy" decoding="async">
+    <div class="compare__day">
+      <img class="compare__img" src="assets/img/driver-day@2x.webp" width="1920" height="361" alt="Day Mode 운전자 정보 화면" loading="lazy" decoding="async">
+    </div>
+    <div class="compare__handle" data-compare-handle role="slider" tabindex="0" aria-label="Day / Night 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <span class="compare__divider"></span>
+    </div>
+  </div>
+  <!-- 추후 GUI 기능 인터랙션(버튼·게이지·숫자·영상) 레이어를 여기에 추가 -->
+  <div class="driver__gui-layer" data-gui-layer hidden></div>
+</section>
+
 </main>
 
-<footer class="show__foot"><a href="https://seungjinchoi-05.github.io/#projects">← ALL PROJECTS</a><span>© 2026 CHOI SEUNGJIN</span></footer>
-
-<script>
-(function(){
-  var rg = document.getElementById('rg');
-  // 1920 캔버스를 화면 폭에 맞춤 (zoom 미지원 브라우저는 transform으로 대체)
-  var hasZoom = 'zoom' in document.body.style && CSS.supports('zoom','0.5');
-  function fit(){
-    var k = Math.min(1, document.documentElement.clientWidth / 1920);
-    if (hasZoom){ rg.style.zoom = k; }
-    else {
-      rg.style.transformOrigin = '0 0'; rg.style.transform = 'scale(' + k + ')';
-      rg.style.marginBottom = (rg.scrollHeight * (k - 1)) + 'px';
-      rg.style.marginLeft = k < 1 ? '0' : 'auto';
-    }
-  }
-  addEventListener('resize', fit); fit();
-
-  // 여정 지도: 화면에 들어오면 곡선이 그려지고 점이 차례로 나타남
-  document.querySelectorAll('.dot').forEach(function(d, i){ d.style.transitionDelay = (300 + i * 120) + 'ms'; });
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, {threshold:.35});
-    document.querySelectorAll('.draw').forEach(function(d){ io.observe(d.closest('.sec')); });
-  } else document.querySelectorAll('.sec').forEach(function(s){ s.classList.add('is-in'); });
-
-  // 주간/야간 비교 슬라이더
-  var cmp = document.getElementById('cmp'), range = document.getElementById('cmpRange');
-  function setX(){ cmp.style.setProperty('--x', range.value + '%'); }
-  range.addEventListener('input', setX); setX();
-})();
-</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/core.js" defer></script>
+<script src="js/sections/hero.js" defer></script>
+<script src="js/sections/research.js" defer></script>
+<script src="js/sections/journey.js" defer></script>
+<script src="js/sections/direction.js" defer></script>
+<script src="js/sections/keywords.js" defer></script>
+<script src="js/sections/inspiration.js" defer></script>
+<script src="js/sections/color.js" defer></script>
+<script src="js/sections/driver.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

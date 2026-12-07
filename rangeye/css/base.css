@@ -1,0 +1,56 @@
+/* =========================================================
+   RANGEYE — base
+   피그마 1920px 프레임 좌표계를 그대로 사용하는 캔버스 구조.
+   js/core.js 가 .canvas 를 화면 폭에 맞춰 배율(zoom) 조정합니다.
+   ========================================================= */
+
+/* ---------- Fonts (로컬 woff2) ---------- */
+@font-face{font-family:"SUIT";src:url("../assets/fonts/SUIT-Variable.woff2") format("woff2-variations"),url("../assets/fonts/SUIT-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Outfit";src:url("../assets/fonts/outfit-latin-300-normal.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Urbanist";src:url("../assets/fonts/urbanist-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Urbanist";src:url("../assets/fonts/urbanist-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+/* ---------- Tokens ---------- */
+:root{
+  --c-primary:#bff634;
+  --c-gray:#5da4b7;
+  --c-white:#fefefe;
+  --c-dark:#08112f;
+  --c-ink:#191919;
+  --c-body:#1b1b1b;
+  --c-black:#04060c;
+  --f-display:"Outfit",sans-serif;
+  --f-suit:"SUIT",sans-serif;
+  --f-kr:"Noto Sans KR",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --f-en:"Urbanist",sans-serif;
+}
+
+/* ---------- Reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:var(--c-black);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:var(--f-kr);color:#fff}
+img,svg{display:block}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:inherit;font-size:inherit}
+
+/* ---------- Canvas ---------- */
+.canvas{position:relative;width:1920px;margin:0;transform-origin:0 0}
+.sec{position:relative;width:1920px;overflow:hidden}
+.sec > *{position:absolute}
+.sec img{max-width:none}
+
+/* ---------- Shared type ---------- */
+.display{font-family:var(--f-display);font-weight:300;font-size:120px;line-height:.97;letter-spacing:-1.2px;white-space:nowrap}
+.suit{font-family:var(--f-suit)}
+.mono{font-family:var(--f-mono)}
+
+/* 줄 단위 마스크 등장(히어로) — 하강부(y, g 등)가 잘리지 않도록 여유를 둠 */
+.line{display:block;overflow:hidden;padding:.12em 0 .3em;margin:-.12em 0 -.3em}
+.line > span{display:block}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
+}

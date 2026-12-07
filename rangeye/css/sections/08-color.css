@@ -1,0 +1,18 @@
+/* 08 VISUAL LANGUAGE · COLOR — Figma 551:2316 (1920×1218) */
+.color{height:1218px;background:#fff}
+.color__lead{left:970px;top:277px;width:555px;font-weight:400;font-size:20px;line-height:40px;letter-spacing:-.6px;color:var(--c-body)}
+.color__lead p{white-space:nowrap}
+.color__title{left:270px;top:126px;width:1380px;color:var(--c-ink)}
+
+.color__chart{left:0;top:0;width:1920px;height:1218px}
+.color__chart > *{position:absolute}
+/* 원형 그래픽은 처음부터 표시 (겹침: Dark → Primary → Gray → White, 배경 블러 포함) */
+.swatch{border-radius:50%}
+.swatch--dark{background:#08112f}
+.swatch--primary{background:#bff634}
+.swatch--gray{background:#5da4b7;-webkit-backdrop-filter:blur(11.85px);backdrop-filter:blur(11.85px)}
+.swatch--white{background:rgba(254,254,254,.8);box-shadow:inset 0 0 0 1px #e5e5e3;-webkit-backdrop-filter:blur(7.75px);backdrop-filter:blur(7.75px)}
+
+.swatch-name{top:829px;font-weight:400;font-size:26px;line-height:45px;letter-spacing:.78px;white-space:nowrap}
+.pin{width:6px;height:45px}
+.hex{font-weight:200;font-size:20px;line-height:45px;letter-spacing:.6px;color:#424346;white-space:nowrap}

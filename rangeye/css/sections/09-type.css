@@ -1,0 +1,22 @@
+/* 09 VISUAL LANGUAGE · ICONOGRAPHY & TYPOGRAPHY — Figma 631:719 + 631:767 (각 1920×1080)
+   좌(970) 아이콘 영역 1개만 sticky, 우(950) 타이포그래피 패널 2개가 세로로 이어져 스크롤 */
+.type{height:2160px;display:grid;grid-template-columns:970px 950px;overflow:visible}
+.type > *{position:relative}
+.type__icons{background:#f7f7f7}
+.type__icons-inner{position:sticky;top:0;width:970px;height:1080px}
+.type__icons-inner > *{position:absolute}
+.type__grid{left:270px;top:180px;width:567px;height:567px}
+.type__key{left:324.338px;top:234.338px;width:458.325px;height:458.325px}
+
+.type__panels{background:var(--c-dark)}
+.type__panel{position:relative;width:950px;height:1080px;color:#fff;overflow:hidden}
+.type__panel > *{position:absolute}
+.type__specimen{left:117px;top:155px;width:863px;font-size:62px;line-height:1.68;letter-spacing:-.62px;white-space:nowrap}
+.type__panel--en .type__specimen{font-family:var(--f-en);font-weight:400}
+.type__panel--en .type__specimen b{font-weight:700}
+.type__panel--ko .type__specimen{font-family:var(--f-kr);font-weight:400}
+.type__panel--ko .type__specimen b{font-weight:700}
+.type__spec{top:848px;font-family:var(--f-suit);font-size:16px;line-height:24px;letter-spacing:-.48px}
+.type__spec b{display:block;font-weight:700}
+.type__spec span{display:block;font-weight:400;white-space:nowrap}
+.type__panel--ko .type__spec{font-family:var(--f-kr)}
