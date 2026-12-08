@@ -47,3 +47,17 @@
 .fg:has(.wl-card:hover) .wl-card.is-default:not(:hover) .wl-name{font-weight:500}
 /* 03 Ecology — 감시초소 카드 활성 전환 */
 .fg [data-eco-wp]{transition:background-color .5s ease,border-color .5s ease,opacity .5s ease}
+
+/* ---------- 텍스트 잘림 해제 (Figma 원본에서도 컨테이너 밖으로 넘쳐 잘리던 텍스트) — 폰트·카드 크기 유지 ---------- */
+/* 04 상단 정보 바: 내용 높이 112 > 패딩 안쪽 102 → 세로 패딩만 24 → 18 (가운데 정렬 위치 동일) */
+.fg [data-n="654:2540"]{padding-top:18px !important;padding-bottom:18px !important}
+/* 02 긴급연락망 '관제센터' 카드: 설명 '상황 보고 및 대응 요청' 을 카드 폭 안에서 두 줄로 줄바꿈 */
+.fg [data-n="613:1799"]{flex:1 1 0 !important;min-width:0;width:auto !important;height:auto !important}
+.fg [data-n="613:1801"]{white-space:normal !important;width:auto !important;height:auto !important}
+/* 03 TERRAIN OVERVIEW: 두 줄로 줄바꿈, 아래 영역은 남는 공간(space-between)만큼 줄어듦 */
+.fg [data-n="613:2329"]{white-space:normal !important;height:auto !important;text-align:left}
+.fg [data-n="613:2330"]{flex:1 1 0 !important;min-height:0;height:auto !important}
+/* 03 '현재 구간 · 동부 능선': 필요한 줄 수만큼 높이 */
+.fg [data-n="613:2334"],.fg [data-n="613:2332"],.fg [data-n="613:2331"]{height:auto !important}
+/* 04 메모 본문: 카드 안에 남는 높이가 한 줄뿐 → 한 줄 + 말줄임표(글자가 반쯤 잘리지 않도록) */
+.fg [data-n="654:2953"]{height:auto !important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}

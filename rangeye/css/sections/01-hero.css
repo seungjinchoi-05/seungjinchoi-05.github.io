@@ -21,7 +21,7 @@
 .hero__tag-id{font-weight:500;font-size:15px;line-height:20px;letter-spacing:.9px;color:var(--c-primary)}
 .hero__tag-info{font-family:var(--f-kr);font-weight:400;font-size:17px;line-height:20px;color:rgba(255,255,255,.92)}
 
-.hero__title{left:272px;top:300px;line-height:.96;color:#fff;display:flex;flex-direction:column}
+.hero__title{left:272px;top:300px;line-height:.96;color:#fff;display:flex;flex-direction:column;font-weight:700}
 .hero__sub{left:272px;top:692px;display:flex;flex-direction:column;font-family:var(--f-kr);font-weight:500;font-size:32px;line-height:46px;color:var(--c-primary);white-space:nowrap}
 
 /* JS 인트로 준비 상태(깜빡임 방지) */
