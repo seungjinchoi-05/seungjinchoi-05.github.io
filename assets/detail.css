@@ -34,12 +34,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .dp-p--30{line-height:1.5}
 .dp-hero-title{font:500 calc(var(--fs) * var(--u))/1 var(--pre);letter-spacing:.01em;color:#fff;white-space:nowrap}
 
-/* 히어로 좌상단 WORK 복귀 */
-.dp-back{position:absolute;z-index:5;left:calc(180 * var(--u));top:0;display:flex;align-items:center;justify-content:center;gap:10px;width:max(150px,calc(283 * var(--u)));height:max(52px,calc(87 * var(--u)));background:#0f0f0f;color:#e5e5e5;font:500 max(12px,calc(16 * var(--u)))/1 var(--pre);letter-spacing:.14em;transition:background .3s var(--ease),color .3s var(--ease)}
-.dp-back svg{width:max(14px,calc(20 * var(--u)));height:auto;transition:transform .3s var(--ease)}
-.dp-back:hover,.dp-back:focus-visible{background:#fff;color:#000}
-.dp-back:hover svg{transform:translateX(-4px)}
-
 /* 맨 위로 */
 .dp-top{position:fixed;z-index:30;right:max(16px,calc(105 * var(--u)));bottom:max(16px,calc(60 * var(--u)));display:grid;place-items:center;width:max(44px,calc(64 * var(--u)));height:max(44px,calc(64 * var(--u)));border:1px solid #000;border-radius:50%;background:#fff;color:#000;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s var(--ease),visibility .3s,background .2s,color .2s}
 .dp-top.is-on{opacity:1;visibility:visible;transform:none}
@@ -64,7 +58,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
   .dp-h3{font-size:clamp(18px,2.4vw,22px);margin-top:20px}
   .dp-p{font-size:clamp(15px,1.9vw,17px);line-height:1.75;max-width:720px}
   .dp-hero-title{white-space:normal;text-shadow:0 2px 28px rgba(0,0,0,.55)}
-  .dp-back{left:7vw}
 }
 @media (max-width:640px){
   .dp-canvas{padding:68px 22px}
