@@ -1,0 +1,35 @@
+/* 02–05 센터페시아 / 05 클러스터 — Figma 레이어를 HTML/CSS/SVG 로 변환(좌표: 화면 프레임 기준 px)
+   .fg 는 5760×1080 오버레이 안에서 센터페시아 프레임(3360×1080) 위치(x 2400)에 놓임 */
+@font-face{font-family:"Urbanist";src:url("../../assets/fonts/urbanist-latin-300-normal.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Urbanist";src:url("../../assets/fonts/urbanist-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Urbanist";src:url("../../assets/fonts/urbanist-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Urbanist";src:url("../../assets/fonts/urbanist-arrows-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+2190-21FF}
+.fg{left:2400px;top:0;width:3360px;height:1080px;overflow:hidden;-webkit-font-smoothing:antialiased}
+.fg div,.fg p,.fg svg,.fg img,.fg video{position:absolute;box-sizing:border-box;margin:0}
+.fg svg{display:block;overflow:visible}
+.fg .fg-bg{left:0;top:0;width:3360px;height:1080px;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.fg p{font-synthesis:none;text-rendering:geometricPrecision;word-break:keep-all}
+.fg-link,.hm-card{cursor:pointer}
+.fg-link:focus-visible,.hm-card:focus-visible{outline:none}
+
+/* 02 Home — 카드 호버: 레퍼런스 좌측 카드(Figma 613:1657 PATROL ZONE)의 그린톤으로 전환 */
+.hm-card{--hm-bg:rgba(9,55,86,.74);--hm-bw:1px;--hm-bc:rgba(255,255,255,.1);--hm-lab:rgba(242,245,240,.55);--hm-val:#f2f5f0;--hm-arr:#F2F5F0;
+  background:var(--hm-bg);border:var(--hm-bw) solid var(--hm-bc);transition:background-color .45s ease,border-color .45s ease}
+.hm-card .hm-lab{color:var(--hm-lab);transition:color .45s ease}
+.hm-card .hm-val{color:var(--hm-val);transition:color .45s ease}
+.hm-card .hm-arr path{stroke:var(--hm-arr);transition:stroke .45s ease}
+.hm-card.is-default,.hm-card:hover,.hm-card:focus-visible{--hm-bg:rgba(5,58,14,.59);--hm-bw:1.5px;--hm-bc:rgba(191,246,52,.45);--hm-lab:rgba(242,245,240,.8);--hm-val:#bff634;--hm-arr:#BFF634}
+/* 다른 카드에 호버하는 동안 기본 활성 카드는 블루톤 */
+.fg:has(.hm-card:hover) .hm-card.is-default:not(:hover){--hm-bg:rgba(9,55,86,.74);--hm-bw:1px;--hm-bc:rgba(255,255,255,.1);--hm-lab:rgba(242,245,240,.55);--hm-val:#f2f5f0;--hm-arr:#F2F5F0}
+
+/* 04 Patrol — 구간 카드 활성 상태(원본 4번 카드 스타일 재사용) */
+.pt-row{border-radius:12px;background:rgba(6,73,17,0);transition:background-color .6s ease}
+.pt-row.is-on{background:#064911}
+.pt-badge{background:rgba(255,255,255,.1);transition:background-color .6s ease}
+.pt-row.is-on .pt-badge{background:#bff634}
+.pt-num{color:#f2f5f0;transition:color .6s ease}
+.pt-row.is-on .pt-num{color:#0a1214}
+.pt-btn,.fg-link{cursor:pointer}
+
+/* Figma 음수 간격(auto layout itemSpacing < 0) — CSS gap 은 음수 불가 → 형제 마진으로 대응 */
+.fg [data-n="613:2753"]>*+*,.fg [data-n="613:2764"]>*+*,.fg [data-n="613:2775"]>*+*,.fg [data-n="613:2786"]>*+*{margin-top:-6px}

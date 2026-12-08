@@ -46,3 +46,5 @@
 /* 큰 숫자(속도·평균 활동량): 원본 GUI 숫자 폭에 맞춘 굵기·자간 */
 .live-num--big{font-weight:700;transform:scaleX(1.187);transform-origin:0 50%}
 .live-num--speed{text-align:center;transform:scaleX(1.226);transform-origin:50% 50%}
+/* 05 Wildlife Management 섹션 배경 — 요청 값 그대로, GUI 내부에는 적용하지 않음 */
+.gui__bg05{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(180deg,#04060C 0%,#0F0E10 100%);opacity:0;visibility:hidden;pointer-events:none}

@@ -61,7 +61,7 @@
 .cl-limit > p{flex:none;font-family:"Urbanist",sans-serif;font-size:36px;text-align:center}
 .cl-limit-label{left:1077px;top:412px;width:256px;height:36px;text-align:center;font-size:32px;color:#e6eaee}
 .cl-speed{left:1077px;top:481px;width:243px;height:134px;text-align:center;font-family:"Aldrich",sans-serif;font-size:178px;line-height:normal}
-.cl-speed-unit{left:1103px;top:623px;width:190px;height:36px;text-align:center;font-size:32px;color:#e6eaee}
+.cl-speed-unit{left:1103px;top:623px;width:190px;height:36px;text-align:center;font-family:"Aldrich",sans-serif;font-size:32px;color:#e6eaee}
 .cl-pill{left:1120px;top:726px;width:156px;height:46px;box-sizing:border-box;border:1px solid #fff;border-radius:500px;padding:10px;display:flex;align-items:center;justify-content:center}
 .cl-pill > p{flex:none;font-size:24px;text-align:center}
 
@@ -83,3 +83,19 @@
 .cl-info-k{margin-top:.5px !important}
 /* 곰 발바닥 아이콘: Figma 이미지 필터 exposure +0.27 (원본 #A4A3A4 → 렌더 #D6D5D6, 측정 배율 1.305) */
 .cl-card--wild .cl-card__icon{filter:brightness(1.305)}
+
+/* ---------- 인터랙션 상태 (js/sections/gui-live.js) ----------
+   JS 가 .cl 에 .is-live 를 붙인 뒤에만 카드가 숨겨진 상태에서 시작 → 스크립트 없이도 Figma 정지 상태 그대로 노출 */
+.cl.is-live .cl-card{opacity:0;transition:opacity .9s ease}
+.cl.is-live .cl-card.is-in{opacity:1}
+.cl-gauge path{transition:none}
+
+/* 05 Wildlife 클러스터 — 배경 = 야간 주행 영상(1280×720, cover → 2400×1350, y −135) */
+/* Figma image 329 필터 exposure −0.2 를 영상에 동일 적용 (paw 아이콘 exposure +0.27 = 1.305 측정 비율 기준 환산) */
+video.cl-bg{object-fit:cover;background:#000;filter:brightness(.78)}
+/* 감지 박스 — Figma 613:2629 배경의 DEER(녹색)·WILD BOAR(적색) 박스: 3px 선, 박스 좌상단 위 2줄 라벨 */
+.cl-det{left:0;top:0;width:0;height:0;box-sizing:border-box;border:3px solid var(--det);opacity:0;transition:opacity .5s ease;will-change:transform}
+.cl-det.is-in{opacity:1}
+.cl-det--deer{--det:#43cb00;--det-t:#2cd800}
+.cl-det--boar{--det:#c30000;--det-t:#c30000}
+.cl-det__lab{position:absolute;left:0;bottom:calc(100% + 6px);margin:0;font-family:"JetBrains Mono",monospace;font-size:34px;line-height:34px;letter-spacing:1px;color:var(--det-t);white-space:nowrap}
