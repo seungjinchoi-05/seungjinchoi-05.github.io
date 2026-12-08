@@ -66,3 +66,5 @@
 .fg [data-n="654:2953"]{height:auto !important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
 /* 05 Wildlife 센터페시아 배경: 어두운 오버레이 대신 클러스터와 같은 야간 주행 영상(같은 재생 위치·속도로 동기화) */
 .fg .wl-bgv{left:0;top:0;width:3360px;height:1080px;object-fit:cover;background:#000;filter:brightness(.78);pointer-events:none}
+/* 03 암반 능선 카드: TERRAIN OVERVIEW · '현재 구간 · 동부 능선' 텍스트 제거 (나머지 배치 유지) */
+.fg [data-n="613:2329"],.fg [data-n="613:2334"]{visibility:hidden !important}

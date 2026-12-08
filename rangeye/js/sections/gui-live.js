@@ -256,6 +256,7 @@ window.RANGEYE.register('gui-live', function (section, R) {
       cards.forEach(function (c, i) { c.classList.toggle('is-on', i === k); c.classList.toggle('is-off', i !== k); });
     }
     return {
+      gateT: GAP * (cards.length - 1) + 1.4,
       reset: function () { last = -1; set(0); },
       tick: function (t) { set(Math.floor(t / GAP) % cards.length); return false; }
     };
@@ -338,6 +339,7 @@ window.RANGEYE.register('gui-live', function (section, R) {
     var WP_GAP = 0.45, NAV0 = 0.4 + WP_GAP * 3 + 0.7, LEG = 2.6, HOLD = 0.7;
     var END = NAV0 + 4 * (LEG + HOLD);
     return {
+      gateT: END + 0.4,
       reset: function () {
         WP.forEach(function (els) { els.forEach(function (e) { e.style.opacity = 0; }); });
         lastK = null; setCard(-1);
@@ -401,6 +403,7 @@ window.RANGEYE.register('gui-live', function (section, R) {
     }
     var GO = 0.6, DUR = 12;
     return {
+      gateT: GO + DUR + 0.4,
       reset: function () { ang = route.angle(0); setS(0); setRow(-1); },
       tick: function (t, dt) {
         clock(dt);
@@ -514,6 +517,7 @@ window.RANGEYE.register('gui-live', function (section, R) {
       return k < span ? hi - k : lo + (k - span);
     }
     return {
+      gateT: LIST0 + LIST_GAP * cards.length,
       reset: function () { lastCard = -2; setCard(-1); this.tick(0); },
       tick: function (t) {
         var r = ease((t - DRAW0) / DRAW), tm = Math.max(0, t - DRAW0 - DRAW);
@@ -560,6 +564,17 @@ window.RANGEYE.register('gui-live', function (section, R) {
   if (!R.reducedMotion) { seq01.reset(); eco && eco.reset(); patrol && patrol.reset(); graph && graph.reset(); }
 
   var visible = false, step = g.getActive(), leftAt = {};
+  /* 02~05: 해당 화면 인터랙션이 한 바퀴 끝나기 전에는 다음 화면 전환 지점 아래로 스크롤 금지.
+     한 번 다 본 화면은 다시 막지 않음. 값 = 다음 전환이 시작되는 타임라인 시간(gui.js) */
+  var NOGATE = /[?&]nogate=1/.test(location.search);   // 검수용: 대기 없이 바로 스크롤
+  var GATE = { home: [home, 3.8], ecology: [eco, 5.5], patrol: [patrol, 7.2], wildlife: [graph, 10] }, seen = {};
+  function gate() {
+    var gs = GATE[step], s = gs && gs[0];
+    if (!g.setGate || NOGATE) return;
+    if (!s || seen[step] || !visible || R.reducedMotion) return g.setGate(null);
+    if (s.state === 'done' || (s.state === 'run' && s.t >= s.gateT)) { seen[step] = true; return g.setGate(null); }
+    g.setGate(gs[1]);
+  }
   function activate(name) {
     (SEQ[name] || []).forEach(function (s) {
       var away = leftAt[name] != null ? performance.now() - leftAt[name] : Infinity;
@@ -586,6 +601,7 @@ window.RANGEYE.register('gui-live', function (section, R) {
     requestAnimationFrame(frame);
     var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
+    gate();
     if (!visible || R.reducedMotion) return;
     all.forEach(function (s) {
       if (s.state !== 'run') return;
