@@ -23,5 +23,5 @@
 ## 구조
 - `assets/site.css` — 공통 토큰과 GNB (홈·웹 쇼잉 공용)
 - `assets/showcase.css` — 웹 쇼잉 페이지 레이아웃
-- `assets/detail.css`·`assets/detail.js` — 프로젝트 상세(`shape-color/`, `realism/`) 공통: 1920 좌표 배치(`.at` + `--x/--y/--w`), 1200px 미만 세로 흐름, WORK 복귀(뒤로가기로 스크롤·LIST/GRID 복원), 호버 변형(`.morph`)
+- `assets/detail.css`·`assets/detail.js` — 프로젝트 상세(`shape-color/`, `realism/`) 공통: 1920 좌표 배치(`.at` + `--x/--y/--w`), 1200px 미만 세로 흐름, 호버 변형(`.morph`)
 - `assets/home/` — 표지 조리개 SVG(피그마에서 내보낸 원본), 섹션 조리개 링 `ring-*.svg`·`grid-node.svg`·`orbit-plus.svg`·`link-arrow.svg`(피그마 노드 수치 기준), 프로필 사진, 카드 커버 원
