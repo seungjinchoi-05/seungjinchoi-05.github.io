@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Starbucks UI/UX Renewal — 웹 퍼블리싱 | SEUNGJIN</title>
+<meta name="description" content="주문부터 결제까지, 하나의 흐름으로. 복잡함은 줄이고, 주문은 더 쉽게 — 스타벅스 앱 UI/UX 리뉴얼 프로젝트 (최승진)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Starbucks UI/UX Renewal — UI/UX 앱 리뉴얼">
+<meta property="og:description" content="주문부터 결제까지, 하나의 흐름으로. 복잡함은 줄이고, 주문은 더 쉽게">
+<meta property="og:url" content="https://seungjinchoi-05.github.io/starbucks/project/">
+<meta property="og:image" content="https://seungjinchoi-05.github.io/starbucks/img/hero-bg.webp">
+<link rel="canonical" href="https://seungjinchoi-05.github.io/starbucks/project/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Philosopher:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preload" as="image" href="../img/hero-bg.webp">
+<link rel="stylesheet" href="style.css?v=20261208">
+</head>
+<body>
+<a class="home" href="https://seungjinchoi-05.github.io/">SEUNGJIN</a>
+
+<main>
+<!-- 01 Hero (395:3873) -->
+<section class="sec hero" aria-labelledby="hero-t">
+  <div class="st" style="--h:1080">
+    <img class="a bg" src="../img/hero-bg.webp" alt="스타벅스 매장에서 아이스 음료에 에스프레소를 붓는 바리스타" style="--w:1920;--hh:1080" width="1920" height="1080">
+    <div class="a shade" style="--w:1920;--hh:1080" aria-hidden="true"></div>
+    <p class="a subj f" style="--x:120;--y:68"><span>Subject.</span><span>UI/UX DESIGN</span></p>
+    <p class="a f pf" style="--x:1553;--y:59">Prof.</p>
+    <p class="a f pf" style="--x:1661;--y:59">정다영 교수님</p>
+    <p class="a f pf" style="--x:1553;--y:92">Student ID.</p>
+    <p class="a f pf" style="--x:1661;--y:92">22561116 최승진</p>
+    <h1 class="a big rx f" id="hero-t" style="--x:815;--y:399">주문부터 결제까지, 하나의 흐름으로<br>복잡함은 줄이고, 주문은 더 쉽게</h1>
+    <p class="a lab f" style="--x:1110;--y:819">UI/UX DESIGN App Renewal Project:</p>
+    <img class="a logo" src="../img/hero-logo.webp" alt="STARBUCKS" style="--x:1097;--y:851;--w:621;--hh:73" width="621" height="73">
+  </div>
+</section>
+
+<!-- 02 Overview (395:3941) -->
+<section class="sec sec--g ov" aria-labelledby="ov-t">
+  <div class="st" style="--h:538">
+    <p class="a eb cx f" style="--x:960.5;--y:173">Overview</p>
+    <h2 class="a h2 cx c f nw" id="ov-t" style="--x:960.5;--y:235;line-height:1.2">일관된 인터페이스를 통한 주문 경험 개선</h2>
+    <p class="a ld c f" style="--x:453;--y:299;--w:1011;--lh:32">스타벅스 앱은 사이렌오더 기반의 O2O 서비스를 제공하지만, 복잡한 주문 흐름으로 사용성이 저하되고 있습니다.<br class="dk"> 주문 플로우를 분석하여 UI Kit와 컴포넌트 시스템을 재정의하고 일관된 인터페이스를 구축하고자 합니다.</p>
+  </div>
+</section>
+
+<!-- 03 서비스 설계 원칙 (395:3946) -->
+<section class="sec pr" aria-labelledby="pr-t">
+  <div class="st" style="--h:1035">
+    <p class="a eb cx f" style="--x:960;--y:135">User Pain Points</p>
+    <h2 class="a h2 cx c f nw" id="pr-t" style="--x:959.5;--y:199;line-height:1.2">스타벅스만의 독보적인 O2O 서비스 설계 원칙</h2>
+    <p class="a ld c f" style="--x:553;--y:260;--w:813">분석 전 스타벅스만의 핵심 가치와 설계 방향을 파악하였습니다.</p>
+    <article class="bx sp" style="--x:278;--y:355;--w:440;--hh:452">
+      <div class="a box" style="--y:31;--w:440;--hh:421"></div>
+      <p class="a pill pill--g f" style="--x:123;--w:193;--hh:50">서비스 특징</p>
+      <h3 class="a f" style="--x:64.5;--y:92;--w:311">통합 O2O 기반<br>고객 경험 강화 서비스</h3>
+      <img class="a" src="../img/pp-icon1.webp" alt="" style="--x:141;--y:175;--w:158;--hh:158" width="158" height="158">
+      <p class="a ds f" style="--x:49.5;--y:359;--w:341">리워드·결제·주문을 통합해 온·오프라인을 연결하고, 통합된 사용자 경험을 제공</p>
+    </article>
+    <article class="bx" style="--x:740;--y:355;--w:440;--hh:452">
+      <div class="a box" style="--y:31;--w:440;--hh:421"></div>
+      <p class="a pill pill--g f" style="--x:123;--w:193;--hh:50">핵심 기능 및 기술</p>
+      <h3 class="a f" style="--x:89;--y:92;--w:262">효율적인 주문과 개인화를 구현한 핵심 기능</h3>
+      <img class="a" src="../img/pp-icon2.webp" alt="" style="--x:165;--y:182;--w:110;--hh:150" width="110" height="150">
+      <p class="a ds f" style="--x:52.5;--y:359;--w:335">사이렌 오더를 통해 주문 기능을 제공하고, AI 기반 추천과 리워드 시스템을 지원</p>
+    </article>
+    <article class="bx" style="--x:1202;--y:355;--w:440;--hh:452">
+      <div class="a box" style="--y:31;--w:440;--hh:421"></div>
+      <p class="a pill pill--g f" style="--x:123;--w:193;--hh:50">UX/UI</p>
+      <h3 class="a f" style="--x:102;--y:92;--w:236">사용자 인지와 트렌드를 반영한 UX 설계</h3>
+      <img class="a" src="../img/pp-icon3.webp" alt="" style="--x:155;--y:179;--w:129;--hh:147" width="129" height="147">
+      <p class="a ds f" style="--x:57;--y:359;--w:326">기능 접근성을 높이며, 정보를 그룹화해 탐색 효율을 개선하고 사용자 경험을 강화</p>
+    </article>
+    <img class="a dk" src="../svg/cue-1.svg" alt="" style="--x:937;--y:910;--w:46;--hh:23">
+    <img class="a dk" src="../svg/cue-2.svg" alt="" style="--x:937;--y:936;--w:47;--hh:26">
+    <img class="a dk" src="../svg/cue-3.svg" alt="" style="--x:937;--y:965;--w:47;--hh:25">
+  </div>
+</section>
+
+<!-- 04 리뷰로 본 Pain Points (395:4007) -->
+<section class="sec sec--g rv" aria-labelledby="rv-t">
+  <div class="st" style="--h:1080">
+    <p class="a eb cx f" style="--x:960;--y:205;--ebc:#5b946c">User Pain Points</p>
+    <h2 class="a h2 cx c f nw" id="rv-t" style="--x:959.5;--y:264">그렇다면<br>사용자가 마주한 진짜 스타벅스 앱은?</h2>
+    <p class="a ld c f" style="--x:553;--y:399;--w:813;--lh:29">앱스토어와 구글플레이의 750여 개 리뷰를 통해 스타벅스의 서비스 설계 원칙이 사용자에게 어떻게 전달되고 있는지 분석하였습니다. 분석 결과 고도화된 O2O 전략에도 불구하고, 실제 사용자는 복잡한 주문 단계와 피드백 부재로 인해 설계 의도와는 상반된 불편함을 겪고 있음을 확인하였습니다.</p>
+    <div class="scr sp">
+      <div class="a rows" style="--x:-5;--y:671" aria-label="사용자 리뷰">
+        <p class="f w2">"평소처럼 주문하기 눌러도<br>왜 자꾸 장바구니를 거치게 하나요?"</p>
+        <p class="f">"바로 주문 안 되고 과정이 더 늘어났어요"</p>
+        <p class="f">"주문 취소 알림이 안 와서 답답해요"</p>
+        <p class="f">"이유 없이 늦는데 알 수 있는 게 없네요"</p>
+        <p class="f">"직접 앱 열어서 확인해야 하니 불친절함"</p>
+      </div>
+    </div>
+    <div class="scr">
+      <div class="a rows" style="--x:-105;--y:793" aria-label="사용자 리뷰">
+        <p class="f">"매번 위치 추적 켜라는 팝업 성가셔요"</p>
+        <p class="f">"자주 가는 매장 바로 뜨면 좋겠어요"</p>
+        <p class="f">"배달 요청사항 선택 옵션이 없네요"</p>
+        <p class="f">"위젯에 쓸데없는 공백이 너무 많아요"</p>
+        <p class="f">"화면 활용도가 떨어지는 UI 구성"</p>
+        <p class="f">"취소 확인하는 데도 한참 걸리는 동선"</p>
+      </div>
+    </div>
+    <div class="grp tags">
+      <p class="a tag f" style="--x:277;--y:624;--w:311;--hh:54">주문 단계의 과도한 복잡성</p>
+      <p class="a tag tag--flip f" style="--x:1061;--y:624;--w:291;--hh:54">핵심 기능 접근의 번거로움</p>
+      <p class="a tag tag--flip f" style="--x:596;--y:751;--w:309;--hh:54">실시간 정보 전달 체계의 부재</p>
+      <p class="a tag f" style="--x:1340;--y:751;--w:296;--hh:54">시각적 공간 활용의 비효율성</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 User Needs & Wants (395:4067) -->
+<section class="sec nd" aria-labelledby="nd-t">
+  <div class="st" style="--h:1080">
+    <p class="a eb f" style="--x:840;--y:189">User Needs &amp; Wants</p>
+    <h2 class="a h2 c f" id="nd-t" style="--x:554;--y:248;--w:813">사용자가 원하는 스타벅스 앱은 무엇일까?</h2>
+    <p class="a ld c f" style="--x:554;--y:313;--w:813">사용자의 후기 분석 결과를 토대로 사용자의 니즈와 원츠를 도출 했습니다</p>
+    <div class="grp cols sp">
+      <article class="bx" style="--x:280;--y:418;--w:442;--hh:474">
+        <div class="a top" style="--y:31;--w:440;--hh:108"></div>
+        <p class="a pill pill--g f" style="--x:124;--w:193;--hh:50">Pain Point 1</p>
+        <h3 class="a f" style="--x:64;--y:76;--w:311">주문 흐름 복잡 + 홈 진입 어려움</h3>
+        <img class="a" src="../svg/needs-arrow.svg" alt="" style="--x:216.3;--y:132;--w:6;--hh:61">
+        <div class="a bot" style="--x:2;--y:192;--w:440;--hh:282"></div>
+        <div class="a nw-txt f" style="--x:60;--y:232;--w:324"><b class="g">User Needs</b><ul><li>주요 기능(주문)에 빠르게 접근하고<br class="dk"> 간결하게 완료할 수 있는 흐름 필요</li></ul><b>User Wants</b><ul><li>앱 실행 후 바로 주문으로 이동하고<br class="dk"> 불필요한 단계 없이 주문하고 싶다</li></ul></div>
+      </article>
+      <article class="bx" style="--x:738;--y:418;--w:442;--hh:474">
+        <div class="a top" style="--y:31;--w:440;--hh:108"></div>
+        <p class="a pill pill--g f" style="--x:124;--w:193;--hh:50">Pain Point 2</p>
+        <h3 class="a f" style="--x:28;--y:76;--w:373">옵션 구조 혼란 + 추천 메뉴 활용도 낮음</h3>
+        <img class="a" src="../svg/needs-arrow.svg" alt="" style="--x:219.3;--y:132;--w:6;--hh:61">
+        <div class="a bot" style="--x:2;--y:192;--w:440;--hh:282"></div>
+        <div class="a nw-txt f" style="--x:65;--y:232;--w:313"><b>User Needs</b><ul><li>정보와 선택 상태를 직관적으로<br class="dk"> 파악할 수 있는 구조 필요</li></ul><b>User Wants</b><ul><li>선택한 옵션과 추천 메뉴를 한눈에<br class="dk"> 보고 쉽게 선택하고 싶다</li></ul></div>
+      </article>
+      <article class="bx" style="--x:1200;--y:418;--w:442;--hh:474">
+        <div class="a top" style="--y:31;--w:440;--hh:108"></div>
+        <p class="a pill pill--g f" style="--x:124;--w:193;--hh:50">Pain Point 3</p>
+        <h3 class="a f" style="--x:67;--y:76;--w:311">주문 상태 및 피드백 부족</h3>
+        <img class="a" src="../svg/needs-arrow.svg" alt="" style="--x:218.3;--y:132;--w:6;--hh:61">
+        <div class="a bot" style="--x:2;--y:192;--w:440;--hh:282"></div>
+        <div class="a nw-txt f" style="--x:44;--y:232;--w:357"><b>User Needs</b><ul><li>주문 진행 상황을 명확하게 확인할 수 있는 정보 제공 필요</li></ul><b>User Wants</b><ul><li>지금 주문이 어디까지 진행됐는지<br class="dk"> 실시간으로 알고 싶다</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Problem Analysis (395:3973) -->
+<section class="sec sec--g pa" aria-labelledby="pa-t">
+  <div class="st" style="--h:5091">
+    <p class="a eb cx f" style="--x:960;--y:135;--ebc:#5b946c">Problem Analysis</p>
+    <h2 class="a h2 cx c f nw" id="pa-t" style="--x:960;--y:194">기존 서비스 화면 구조 분석</h2>
+    <p class="a ld c f" style="--x:553;--y:269;--w:813">주요 사용자 흐름과 화면 구성을 분석하여 사용 과정에서의 문제점을 도출하였습니다.</p>
+
+    <div class="grp blk">
+      <p class="a pill pill--o f" style="--x:424;--y:379;--w:98;--hh:32">Home</p>
+      <div class="bx" style="--x:280;--y:434;--w:664;--hh:947">
+        <img class="a" src="../img/pa-home.webp" alt="기존 스타벅스 앱 홈 화면" style="--w:385;--hh:780" width="385" height="780" loading="lazy">
+        <div class="a dim" style="--y:1;--w:387;--hh:780"></div>
+        <img class="a crop" src="../img/pa-crop-home1.webp" alt="홈 상단의 프로모션 카드 영역 확대" style="--x:130;--y:281;--w:534;--hh:280" width="534" height="280" loading="lazy">
+        <img class="a crop" src="../img/pa-crop-home2.webp" alt="화면 하단의 추천 음료 영역 확대" style="--x:130;--y:571;--w:534;--hh:376" width="534" height="376" loading="lazy">
+      </div>
+      <p class="a t j f" style="--x:970;--y:717;--w:375">프로모션 중심 화면 구성, 반복적인 카드 구조로 인해 주문 기능 접근이 어렵고, 정보 우선순위가 불명확합니다.</p>
+      <p class="a t j f" style="--x:970;--y:1007;--w:405;--fs:26">사용자 맞춤 추천 콘텐츠가 화면 하단에 배치되어 있어 활용도가 낮습니다.</p>
+    </div>
+
+    <div class="grp blk">
+      <p class="a pill pill--o f" style="--x:1424;--y:1376;--w:98;--hh:32">Menu</p>
+      <div class="bx" style="--x:970;--y:1442;--w:695;--hh:780">
+        <img class="a" src="../img/pa-menu.webp" alt="기존 메뉴(Order) 화면" style="--x:310;--w:385;--hh:780" width="385" height="780" loading="lazy">
+        <div class="a dim" style="--x:310;--w:385;--hh:780"></div>
+        <img class="a crop" src="../img/pa-crop-menu.webp" alt="전체 메뉴 탭과 카테고리 필터 확대" style="--y:212;--w:618;--hh:174" width="618" height="174" loading="lazy">
+      </div>
+      <p class="a t r rx f" style="--x:948;--y:1654;--w:327">카테고리 및 필터 구조가 부족하여 메뉴 탐색이 비효율적입니다.</p>
+    </div>
+
+    <div class="grp blk">
+      <div class="bx" style="--x:281;--y:2222;--w:937;--hh:780">
+        <img class="a" src="../img/pa-option.webp" alt="기존 음료 상세와 옵션 선택 화면" style="--w:772;--hh:780" width="772" height="780" loading="lazy">
+        <div class="a dim" style="--x:1;--w:385;--hh:780"></div>
+        <div class="a dim" style="--x:386;--w:385;--hh:780"></div>
+        <img class="a crop" src="../img/pa-crop-opt1.webp" alt="HOT/ICED와 원두 선택 영역 확대" style="--x:91;--y:98;--w:422;--hh:250" width="422" height="250" loading="lazy">
+        <img class="a crop" src="../img/pa-crop-opt2.webp" alt="컵 선택과 퍼스널 옵션 영역 확대" style="--x:523;--y:98;--w:414;--hh:616" width="414" height="616" loading="lazy">
+      </div>
+      <p class="a t f" style="--x:1240;--y:2324;--w:332">옵션이 분산되어 있어 선택 상태를 한눈에 파악하기 어렵습니다.</p>
+    </div>
+
+    <div class="grp blk">
+      <p class="a pill pill--o f" style="--x:1206;--y:3124;--w:98;--hh:32">Order</p>
+      <div class="bx" style="--x:870;--y:3193;--w:770;--hh:780">
+        <img class="a" src="../img/pa-cart.webp" alt="기존 장바구니 화면" style="--w:385;--hh:780" width="385" height="780" loading="lazy">
+        <img class="a" src="../img/pa-pay.webp" alt="기존 결제하기 화면" style="--x:385;--w:385;--hh:780" width="385" height="780" loading="lazy">
+      </div>
+      <p class="a t r rx f" style="--x:848;--y:3235;--w:322">불필요한 단계로 인해 주문 흐름의 효율성이 낮고, 진행 상태에 대한 피드백이 부족합니다.</p>
+    </div>
+
+    <div class="grp blk">
+      <div class="bx" style="--x:282;--y:3953;--w:668;--hh:780">
+        <img class="a" src="../img/pa-status.webp" alt="기존 홈 화면의 주문 상태 영역" style="--w:385;--hh:780" width="385" height="780" loading="lazy">
+        <div class="a dim" style="--w:385;--hh:780"></div>
+        <img class="a crop" src="../img/pa-crop-status.webp" alt="주문 진행 알림 영역 확대" style="--x:64;--y:498;--w:604;--hh:189" width="604" height="189" loading="lazy">
+      </div>
+      <p class="a t j f" style="--x:972;--y:4454;--w:379">실시간 주문 상태 영역이 눈에 띄지 않아 주문 진행 상황을 파악하기 어렵습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Project Goal (395:4093) -->
+<section class="sec sec--g gl" aria-labelledby="gl-t">
+  <div class="vee" style="--vt:22;--va:219;--vc:#fafafa" aria-hidden="true"></div>
+  <div class="st" style="--h:1188">
+    <img class="a dk" src="../svg/drop-dark.svg" alt="" style="--x:952;--y:231;--w:16;--hh:95">
+    <p class="a eb cx f" style="--x:960;--y:345;--ebc:#598c78">Project Goal</p>
+    <h2 class="a h2 c f" id="gl-t" style="--x:322;--y:414;--w:1276;--h2c:var(--deep)">사용자의 시간을 아끼는 빠른 주문 경험, 헤매지 않고 바로 주문하는 앱</h2>
+    <p class="a ld c f" style="--x:528;--y:489;--w:902;--lh:32;--ldc:rgba(32,32,32,.8)">사용자 리뷰와 서비스 분석을 기반으로 핵심 문제를 정의하고, 해결하기 위한 개선 방향을 수립하였습니다.</p>
+    <div class="a cmp-wrap sp" style="--x:280;--y:605;--w:1360;--hh:460;display:flex;flex-direction:column;gap:calc(20 * var(--S))">
+      <p class="cmp-head f" style="width:calc(736 * var(--S));margin:0 auto"><span>As-is</span><span>To-be</span></p>
+      <div style="display:flex;flex-direction:column;gap:calc(50 * var(--S))">
+        <p class="cmp cmp--a" style="height:calc(102 * var(--S))"><span class="as f">불필요한 단계로 인해 주문 흐름이 단절됨</span><span class="to f">단순한 흐름으로 빠르게 이어지는 주문 경험</span></p>
+        <p class="cmp" style="height:calc(102 * var(--S))"><span class="as f">옵션이 분산되어 선택 상태가 보이지 않음</span><span class="to f">선택 상태가 명확하게 보이는 직관적인 UI</span></p>
+        <p class="cmp" style="height:calc(102 * var(--S))"><span class="as f">진행 상태와 피드백 부족으로 불안 발생</span><span class="to f">실시간 상태 확인이 가능한 명확한 피드백 제공</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Persona (395:4185) -->
+<section class="sec ps" aria-labelledby="ps-t">
+  <div class="st" style="--h:1971">
+    <p class="a eb cx f" style="--x:959.5;--y:116;--ebc:#598c78">Persona</p>
+    <h2 class="a h2 c f" id="ps-t" style="--x:322;--y:177;--w:1276">가상 인물 설정을 통한 문제 정의</h2>
+    <p class="a ld c f" style="--x:509;--y:252;--w:902;--lh:32;--ldc:rgba(32,32,32,.8)">핵심 타겟의 행동 패턴 분석을 바탕으로 사용자 경험 저해 요소를 정의하였습니다.</p>
+
+    <div class="grp">
+      <img class="a ph" src="../img/persona-1.webp" alt="페르소나 1 박도윤" style="--x:278;--y:433;--w:242;--hh:242" width="242" height="242" loading="lazy">
+      <p class="a bub f" style="--x:570;--y:412;--w:1068;--hh:86"><span>단 5분의 출근길, <em>멈춤 없는 빠른 주문과 명확한 알림이</em> 필요합니다.</span></p>
+      <span class="a q f dk" style="--x:632;--y:396;--w:80;--hh:94" aria-hidden="true">“</span>
+      <span class="a q q--r f dk" style="--x:1490;--y:398;--w:80;--hh:94" aria-hidden="true">“</span>
+      <div class="a card" style="--x:570;--y:526;--w:384;--hh:218">
+        <dl class="a info f" style="--x:32;--y:25;--w:332">
+          <dt>이름</dt><dd>박도윤</dd><dt>나이</dt><dd>32세</dd><dt>성별</dt><dd>남</dd>
+          <dt>직업 및 소속</dt><dd>대기업 전략기획팀 대리</dd><dt>기기 사용 수준</dt><dd>상</dd><dt>특징</dt><dd>최신 기기 및 생산성 앱 사용 능숙</dd>
+        </dl>
+      </div>
+      <div class="a card" style="--x:982;--y:526;--w:662;--hh:218">
+        <ul class="a tags2" style="--x:19;--y:19;display:flex;gap:calc(10 * var(--S))">
+          <li class="chip f" style="width:calc(128 * var(--S));height:calc(36 * var(--S))">#효율중시</li>
+          <li class="chip f" style="width:calc(159 * var(--S));height:calc(36 * var(--S))">#계획형직장인</li>
+          <li class="chip f" style="width:calc(159 * var(--S));height:calc(36 * var(--S))">#실시간가시성</li>
+          <li class="chip f" style="width:calc(144 * var(--S));height:calc(36 * var(--S))">#심리스경험</li>
+        </ul>
+        <p class="a story f" style="--x:22;--y:83;--w:625">바쁜 출근길, 박도윤씨는 빠른 주문을 원하지만 <b>광고 중심의 화면과 복잡한 주문 흐름</b>으로 인해 원하는 기능에 즉시 접근하기 어렵다. <b>반복적인 확인 절차와 부족한 실시간 피드백</b>은 주문 효율을 낮추고 대기 과정의 불안감을 높인다.</p>
+      </div>
+      <div class="a card" style="--x:280;--y:772;--w:1360;--hh:243">
+        <p class="a lbl f" style="--x:52;--y:33">Pain Point</p>
+        <ol class="a lst" style="--x:52;--y:90">
+          <li class="f"><i>1</i>기능보다 프로모션 배너가 강조되어 핵심 기능 접근이 번거로움</li>
+          <li class="f"><i>2</i>‘주문하기'를 눌러도 장바구니를 다시 거쳐야 하는 과도하게 복잡한 단계</li>
+          <li class="f"><i>3</i>앱을 계속 다시 열어 진행상황을 확인해야하는 번거로움</li>
+        </ol>
+        <img class="a dk" src="../svg/persona-div.svg" alt="" style="--x:682;--y:24;--w:2;--hh:200">
+        <p class="a lbl f" style="--x:735;--y:33">Needs</p>
+        <ol class="a lst lst--n" style="--x:735;--y:90">
+          <li class="f"><i>1</i>프로모션보다 주문 기능이 강조된 가시성 높은 메인 화면</li>
+          <li class="f"><i>2</i>단계를 최소화하여 빠르게 이어지는 주문 흐름</li>
+          <li class="f"><i>3</i>지금 주문이 어디까지 진행됐는지 실시간으로 알려주는 명확한 피드백</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="grp">
+      <img class="a ph" src="../img/persona-2.webp" alt="페르소나 2 김민서" style="--x:281;--y:1225;--w:242;--hh:242" width="242" height="242" loading="lazy">
+      <p class="a bub f" style="--x:570;--y:1204;--w:1068;--hh:86"><span><em class="d">복잡한 선택도 쉽고 정확하게,</em> 나만의 취향이 가득한 한 잔이 필요합니다.</span></p>
+      <span class="a q f dk" style="--x:603;--y:1188;--w:80;--hh:94" aria-hidden="true">“</span>
+      <span class="a q q--r f dk" style="--x:1526;--y:1190;--w:80;--hh:94" aria-hidden="true">“</span>
+      <div class="a card" style="--x:570;--y:1318;--w:384;--hh:218">
+        <dl class="a info f" style="--x:26;--y:25;--w:332">
+          <dt>이름</dt><dd>김민서</dd><dt>나이</dt><dd>24세</dd><dt>성별</dt><dd>여</dd>
+          <dt>직업 및 소속</dt><dd>예술대학 디자인과 재학생</dd><dt>기기 사용 수준</dt><dd>중(직관적 구조 지향)</dd><dt>특징</dt><dd>커스텀 옵션과 메뉴 탐색 선호</dd>
+        </dl>
+      </div>
+      <div class="a card" style="--x:982;--y:1318;--w:662;--hh:218">
+        <ul class="a tags2" style="--x:19;--y:19;display:flex;gap:calc(10 * var(--S))">
+          <li class="chip f" style="width:calc(128 * var(--S));height:calc(36 * var(--S))">#취향존중</li>
+          <li class="chip f" style="width:calc(159 * var(--S));height:calc(36 * var(--S))">#탐색의즐거움</li>
+          <li class="chip f" style="width:calc(130 * var(--S));height:calc(36 * var(--S))">#직관성UI</li>
+          <li class="chip f" style="width:calc(175 * var(--S));height:calc(36 * var(--S))">#커스텀메뉴선호</li>
+        </ul>
+        <p class="a story f" style="--x:25;--y:83;--w:619">강의 사이, 김민서씨는 친구들과 마실 음료를 고르려 하지만 <b>부족한 필터 구조</b>로 원하는 메뉴에 즉시 접근하기 어렵다. <b>분산된 퍼스널 옵션과 하단에 배치된 개인화 추천</b>은 탐색 효율을 낮추고 메뉴 선택 과정의 피로감을 높인다.</p>
+      </div>
+      <div class="a card" style="--x:280;--y:1561;--w:1360;--hh:243">
+        <p class="a lbl f" style="--x:52;--y:36">Pain Point</p>
+        <ol class="a lst" style="--x:52;--y:93">
+          <li class="f"><i>1</i>부족한 필터 구조로 원하는 메뉴 탐색이 어려움</li>
+          <li class="f"><i>2</i>퍼스널 옵션이 분산되어 선택 과정이 복잡함</li>
+          <li class="f"><i>3</i>개인화 추천 노출 부족으로 메뉴 선택 피로 증가</li>
+        </ol>
+        <img class="a dk" src="../svg/persona-div.svg" alt="" style="--x:682;--y:24;--w:2;--hh:200">
+        <p class="a lbl f" style="--x:735;--y:36">Needs</p>
+        <ol class="a lst lst--n" style="--x:735;--y:93">
+          <li class="f"><i>1</i>원하는 메뉴를 빠르게 찾을 수 있는 탐색 구조 필요</li>
+          <li class="f"><i>2</i>옵션 변경 사항을 한눈에 확인할 수 있는 UI</li>
+          <li class="f"><i>3</i>개인화된 메뉴 추천 제공</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Solution (395:4315) -->
+<section class="sec so" aria-labelledby="so-t">
+  <div class="vee" style="--vt:6;--va:207;--vc:var(--green)" aria-hidden="true"></div>
+  <div class="st" style="--h:1381">
+    <img class="a dk" src="../svg/drop-light.svg" alt="" style="--x:951;--y:193;--w:16;--hh:95">
+    <p class="a eb cx f" style="--x:960;--y:332;--ebc:#5b946c">Solution</p>
+    <h2 class="a h2 c f" id="so-t" style="--x:325;--y:396;--w:1276;--h2c:#fff">사용성 향상을 위해 개선한 5가지 핵심 기능</h2>
+    <p class="a ld c f" style="--x:531;--y:471;--w:916;--lh:32;--ldc:#fff">복잡한 주문 흐름과 낮은 접근성, 부족한 피드백 문제를 해결하기 위해 빠르고 끊김 없는 주문 구조로 개선하였습니다.</p>
+    <div class="grp cols">
+      <article class="bx" style="--x:140;--y:583;--w:311;--hh:637">
+        <p class="a dash f" style="--w:311;--hh:182">주문 기능보다 프로모션이<br>강조되어 핵심 기능 접근이 어려움</p>
+        <img class="a" src="../svg/sol-conn.svg" alt="" style="--x:150;--y:182;--w:10;--hh:149">
+        <img class="a" src="../svg/sol-ring.svg" alt="" style="--y:326;--w:311;--hh:311">
+        <img class="a" src="../svg/sol-check.svg" alt="" style="--x:143;--y:398;--w:25;--hh:22">
+        <h3 class="a cx f" style="--x:155;--y:440">Quick Order 추가</h3>
+        <p class="a ds f" style="--x:67;--y:489;--w:177">최근 주문·즐겨찾기 기반 빠른 주문</p>
+      </article>
+      <article class="bx" style="--x:472;--y:583;--w:311;--hh:637">
+        <p class="a dash f" style="--w:311;--hh:182;padding-left:calc(39 * var(--S));padding-right:calc(39 * var(--S))">옵션이 분산되어 선택 상태를 한눈에 확인하기 어려움</p>
+        <img class="a" src="../svg/sol-conn.svg" alt="" style="--x:150;--y:182;--w:10;--hh:149">
+        <img class="a" src="../svg/sol-ring.svg" alt="" style="--y:326;--w:311;--hh:311">
+        <img class="a" src="../svg/sol-check.svg" alt="" style="--x:143;--y:398;--w:25;--hh:22">
+        <h3 class="a cx f" style="--x:155.5;--y:440">원스텝 주문 플로우</h3>
+        <p class="a ds cx f nw" style="--x:155;--y:489">상품 선택부터 결제까지<br>화면 이동 최소화</p>
+      </article>
+      <article class="bx" style="--x:804;--y:583;--w:311;--hh:637">
+        <p class="a dash f" style="--w:311;--hh:182;padding-left:calc(31 * var(--S));padding-right:calc(31 * var(--S))">주문하기 이후 장바구니를 다시 거치는 불필요한 단계 존재</p>
+        <img class="a" src="../svg/sol-conn.svg" alt="" style="--x:150;--y:182;--w:10;--hh:149">
+        <img class="a" src="../svg/sol-ring.svg" alt="" style="--y:326;--w:311;--hh:311">
+        <img class="a" src="../svg/sol-check.svg" alt="" style="--x:143;--y:398;--w:25;--hh:22">
+        <h3 class="a cx f" style="--x:155.5;--y:440">개인화 추천 강화</h3>
+        <p class="a ds cx f nw" style="--x:155.5;--y:489">최근 주문, 추천 메뉴, 인기 메뉴<br>제공으로 탐색 시간 감소</p>
+      </article>
+      <article class="bx" style="--x:1136;--y:583;--w:311;--hh:637">
+        <p class="a dash f" style="--w:311;--hh:182">주문 진행 상황과 피드백 부족으로<br>대기 불안 발생</p>
+        <img class="a" src="../svg/sol-conn.svg" alt="" style="--x:150;--y:182;--w:10;--hh:149">
+        <img class="a" src="../svg/sol-ring.svg" alt="" style="--y:326;--w:311;--hh:311">
+        <img class="a" src="../svg/sol-check.svg" alt="" style="--x:143;--y:398;--w:25;--hh:22">
+        <h3 class="a cx f" style="--x:155.5;--y:440">옵션 구조 개선</h3>
+        <p class="a ds cx f nw" style="--x:155;--y:489">선택한 옵션을 한 화면에서<br>확인 가능하도록 구성</p>
+      </article>
+      <article class="bx" style="--x:1468;--y:583;--w:311;--hh:637">
+        <p class="a dash f" style="--w:311;--hh:182">추천 콘텐츠 노출 위치가 낮고<br>메뉴 탐색 시간이 길어짐</p>
+        <img class="a" src="../svg/sol-conn.svg" alt="" style="--x:151;--y:182;--w:10;--hh:149">
+        <img class="a" src="../svg/sol-ring.svg" alt="" style="--y:326;--w:311;--hh:311">
+        <img class="a" src="../svg/sol-check.svg" alt="" style="--x:144;--y:398;--w:25;--hh:22">
+        <h3 class="a cx f" style="--x:156;--y:440">실시간 주문 상태 제공</h3>
+        <p class="a ds cx f nw" style="--x:156;--y:489">주문 접수, 준비 중,<br>완료 상태를 실시간 제공</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Information Architecture (395:4741) -->
+<section class="sec sec--g ia" aria-labelledby="ia-t">
+  <div class="st" style="--h:1080">
+    <p class="a eb f" style="--x:806;--y:144;--ebc:#5b946c">Information Architecture</p>
+    <h2 class="a h2 cx c f nw" id="ia-t" style="--x:960;--y:208">사용자에 위한 즉시 주문형 IA</h2>
+    <p class="a ld c f" style="--x:554;--y:283;--w:813;--lh:29">불필요한 탐색 과정을 줄이고 최근 주문·즐겨찾기 중심의 즉시 주문형 IA로 재설계했습니다.</p>
+    <div class="scr sp">
+      <div class="bx" style="--x:289;--y:359;--w:1342;--hh:518;--smin:.5px" role="img" aria-label="정보 구조도: 홈에서 빠른주문·최근주문·즐겨찾기 메뉴·추천 메뉴·자주 가는 매장, 그리고 페이·오더·매장·마이페이지로 이어지는 1 Depth 메뉴">
+        <div class="a" style="--x:170;--y:216;--w:1002;--hh:1;background:repeating-linear-gradient(to right,#dcf4e3 0 calc(2 * var(--S)),transparent calc(2 * var(--S)) calc(4 * var(--S)))"></div>
+        <div class="a" style="--x:84.5;--y:52;--w:1;--hh:229;background:repeating-linear-gradient(#dcf4e3 0 calc(2 * var(--S)),transparent calc(2 * var(--S)) calc(4 * var(--S)))"></div>
+        <div class="a" style="--x:377.5;--y:214;--w:1;--hh:67;background:repeating-linear-gradient(#dcf4e3 0 calc(2 * var(--S)),transparent calc(2 * var(--S)) calc(4 * var(--S)))"></div>
+        <div class="a" style="--x:669.5;--y:214;--w:1;--hh:67;background:repeating-linear-gradient(#dcf4e3 0 calc(2 * var(--S)),transparent calc(2 * var(--S)) calc(4 * var(--S)))"></div>
+        <div class="a" style="--x:961.5;--y:214;--w:1;--hh:67;background:repeating-linear-gradient(#dcf4e3 0 calc(2 * var(--S)),transparent calc(2 * var(--S)) calc(4 * var(--S)))"></div>
+        <div class="a" style="--x:1253.5;--y:214;--w:1;--hh:67;background:repeating-linear-gradient(#dcf4e3 0 calc(2 * var(--S)),transparent calc(2 * var(--S)) calc(4 * var(--S)))"></div>
+        <div class="a box leg" style="--x:1229;--w:121;--hh:85"></div>
+        <ul class="a leg" style="--x:1238;--y:11;--w:103;gap:calc(7 * var(--S))"><li class="node node--1 f">GNB</li><li class="node node--2 f">1 Depth</li></ul>
+        <ul class="a" style="--y:11;--w:170;gap:calc(42 * var(--S))">
+          <li class="node node--1 f">스플래시</li><li class="node node--1 f">로그인&amp;회원가입</li><li class="node node--1 f">홈</li>
+          <li><ul style="gap:calc(15 * var(--S))"><li class="node node--2 f">빠른주문</li><li class="node node--2 f">최근주문</li><li class="node node--2 f">즐겨찾기 메뉴</li><li class="node node--2 f">추천 메뉴</li><li class="node node--2 f">자주 가는 매장</li></ul></li>
+        </ul>
+        <ul class="a" style="--x:293;--y:191;--w:170;gap:calc(42 * var(--S))"><li class="node node--1 f">페이</li><li><ul style="gap:calc(15 * var(--S))"><li class="node node--2 f">결제하기</li><li class="node node--2 f">스타벅스 카드</li><li class="node node--2 f">쿠폰 / 별 사용</li><li class="node node--2 f">결제내역</li></ul></li></ul>
+        <ul class="a" style="--x:586;--y:191;--w:170;gap:calc(42 * var(--S))"><li class="node node--1 f">오더</li><li><ul style="gap:calc(15 * var(--S))"><li class="node node--2 f">메뉴선택</li><li class="node node--2 f">커스텀 옵션</li><li class="node node--2 f">매장선택</li><li class="node node--2 f">주문하기</li></ul></li></ul>
+        <ul class="a" style="--x:879;--y:191;--w:170;gap:calc(42 * var(--S))"><li class="node node--1 f">매장</li><li><ul style="gap:calc(15 * var(--S))"><li class="node node--2 f">가까운 매장</li><li class="node node--2 f">자주 가는 매장</li><li class="node node--2 f">매장검색</li><li class="node node--2 f">픽업 가능 매장</li></ul></li></ul>
+        <ul class="a" style="--x:1172;--y:191;--w:170;gap:calc(42 * var(--S))"><li class="node node--1 f">마이페이지</li><li><ul style="gap:calc(15 * var(--S))"><li class="node node--2 f">주문내역</li><li class="node node--2 f">나만의 메뉴</li><li class="node node--2 f">즐겨찾는 매장</li><li class="node node--2 f">설정</li></ul></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Bench Marking (395:4369) -->
+<section class="sec bm" aria-labelledby="bm-t">
+  <div class="st" style="--h:2071">
+    <p class="a eb cx f" style="--x:960;--y:166;--ebc:#598c78">Bench Marking</p>
+    <h2 class="a h2 cx c f nw" id="bm-t" style="--x:958.5;--y:230;line-height:1.2">유사 경쟁사를 분석하여 구체적인 방안을 제시</h2>
+    <p class="a ld c f" style="--x:503;--y:295;--w:902;--lh:32;--ldc:rgba(32,32,32,.8)">유사 카페 브랜드 앱의 UX/UI와 주문 흐름을 분석하여, 스타벅스 리뉴얼에 적합한 방향성을 고민해보았습니다.</p>
+
+    <div class="scr sp">
+    <div class="bx" style="--x:114;--y:392;--w:830;--hh:693;--smin:.5px" role="table" aria-label="UX Feature Analysis">
+      <div class="a card" style="--w:830;--hh:693"></div>
+      <p class="a tab f" style="--x:46;--y:1.5">UX Feature Analysis</p>
+      <div class="a vln" style="--x:169;--y:64;--hh:628"></div>
+      <div class="a rln" style="--x:12;--y:183;--w:794"></div>
+      <div class="a hl" style="--x:663;--y:197;--w:143;--hh:486"></div>
+      <p class="a t f" style="--x:12;--y:210;--w:145">브랜드 감성 중심 UI</p>
+      <p class="a t t19 f" style="--x:1;--y:289.6;--w:167">초고속 간편 주문<br>(Quick)</p>
+      <p class="a t f" style="--x:12;--y:375.2;--w:145">맞춤형 추천/큐레이션</p>
+      <p class="a t f" style="--x:12;--y:457.8;--w:145">이벤트 &amp; 혜택 직관성</p>
+      <p class="a t f" style="--x:12;--y:540.4;--w:145">오더 커스텀 편의성</p>
+      <p class="a t f" style="--x:12;--y:623;--w:145">단골 매장 최적화 UI</p>
+      <img class="a logo" src="../img/bm-twosome.webp" alt="" style="--x:213;--y:88;--w:50;--hh:50">
+      <img class="a logo" src="../img/bm-mega.webp" alt="" style="--x:337;--y:88;--w:50;--hh:50">
+      <img class="a logo" src="../img/bm-paul.webp" alt="" style="--x:461;--y:88;--w:50;--hh:50">
+      <img class="a logo" src="../img/bm-uji.webp" alt="" style="--x:585;--y:88;--w:50;--hh:50">
+      <img class="a" src="../img/bm-sb.webp" alt="" style="--x:708;--y:88;--w:52;--hh:52;border-radius:50%">
+      <p class="a t f" style="--x:166;--y:145;--w:145">투썸 플레이스</p>
+      <p class="a t f" style="--x:290;--y:145;--w:145">메가커피</p>
+      <p class="a t f" style="--x:414;--y:145;--w:145">풀바셋</p>
+      <p class="a t f" style="--x:538;--y:145;--w:145">우지커피</p>
+      <p class="a t sb f" style="--x:662;--y:145;--w:145">스타벅스 리뉴얼</p>
+      <!-- 투썸 -->
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:229;--y:216;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:231.2;--y:296.1;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:231.2;--y:383.7;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:229;--y:465;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:231.2;--y:548.9;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:231.2;--y:631.5;--w:15;--hh:15">
+      <!-- 메가 -->
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:355.2;--y:217.5;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:353;--y:295;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:355.2;--y:383.7;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:353;--y:465;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:355.2;--y:548.9;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:353;--y:630;--w:18;--hh:18">
+      <!-- 풀바셋 -->
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:477;--y:216;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:479.2;--y:296.1;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:479.2;--y:383.7;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:479.2;--y:466.3;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:477;--y:547;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:477;--y:630;--w:18;--hh:18">
+      <!-- 우지 -->
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:603.2;--y:217.5;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:601;--y:295;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:603.2;--y:383.7;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:603.2;--y:466.3;--w:15;--hh:15">
+      <img class="a" src="../svg/bm-dot.svg" alt="있음" style="--x:601;--y:547;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-x.svg" alt="없음" style="--x:603.2;--y:631.5;--w:15;--hh:15">
+      <!-- 스타벅스 리뉴얼 -->
+      <img class="a" src="../svg/bm-dot-g.svg" alt="있음" style="--x:725;--y:216;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-dot-g.svg" alt="있음" style="--x:725;--y:295;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-dot-g.svg" alt="있음" style="--x:725;--y:382;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-dot-g.svg" alt="있음" style="--x:725;--y:465;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-dot-g.svg" alt="있음" style="--x:725;--y:547;--w:18;--hh:18">
+      <img class="a" src="../svg/bm-dot-g.svg" alt="있음" style="--x:725;--y:630;--w:18;--hh:18">
+      <p class="a t sm f" style="--x:662;--y:235;--w:145">(감성 고도화)</p>
+      <p class="a t sm f" style="--x:662;--y:316;--w:145">(원터치 오더)</p>
+      <p class="a t sm f" style="--x:662;--y:399;--w:145">(개인화 최적화)</p>
+      <p class="a t sm f" style="--x:662;--y:480;--w:145">(대시보드 통합)</p>
+      <p class="a t sm f" style="--x:662;--y:563;--w:145">(비주얼 옵션)</p>
+      <p class="a t sm f" style="--x:662;--y:648;--w:145">(홈 화면 자동 매칭)</p>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx tb" style="--x:964;--y:392;--w:830;--hh:693;--smin:.5px" role="table" aria-label="Benchmark Analysis">
+      <div class="a card" style="--w:830;--hh:693"></div>
+      <p class="a tab cx f" style="--x:153;--y:0.5">Benchmark Analysis</p>
+      <div class="a vln" style="--x:169;--y:66;--hh:628"></div>
+      <div class="a hl" style="--x:173;--y:592;--w:633;--hh:91"></div>
+      <div class="a rln" style="--x:12;--y:185;--w:794"></div>
+      <div class="a rln" style="--x:12;--y:294;--w:794"></div>
+      <div class="a rln" style="--x:12;--y:393;--w:794"></div>
+      <div class="a rln" style="--x:12;--y:492;--w:794"></div>
+      <div class="a rln" style="--x:12;--y:585;--w:794"></div>
+      <figure class="a" style="--x:180;--y:90;--w:145;display:flex;flex-direction:column;align-items:center;gap:calc(7 * var(--S))"><img class="logo" src="../img/bm-twosome.webp" alt="" style="width:calc(50 * var(--S));height:calc(50 * var(--S))"><figcaption class="t f" style="width:100%">투썸 플레이스</figcaption></figure>
+      <figure class="a" style="--x:346;--y:90;--w:145;display:flex;flex-direction:column;align-items:center;gap:calc(7 * var(--S))"><img class="logo" src="../img/bm-mega.webp" alt="" style="width:calc(50 * var(--S));height:calc(50 * var(--S))"><figcaption class="t f" style="width:100%">메가커피</figcaption></figure>
+      <figure class="a" style="--x:513;--y:90;--w:145;display:flex;flex-direction:column;align-items:center;gap:calc(7 * var(--S))"><img class="logo" src="../img/bm-paul.webp" alt="" style="width:calc(50 * var(--S));height:calc(50 * var(--S))"><figcaption class="t f" style="width:100%">풀바셋</figcaption></figure>
+      <figure class="a" style="--x:674;--y:90;--w:145;display:flex;flex-direction:column;align-items:center;gap:calc(7 * var(--S))"><img class="logo" src="../img/bm-uji.webp" alt="" style="width:calc(50 * var(--S));height:calc(50 * var(--S))"><figcaption class="t f" style="width:100%">우지커피</figcaption></figure>
+      <p class="a t k f" style="--x:89.5;--y:225;--w:167">서비스 특징</p>
+      <p class="a t t2 f" style="--x:252.5;--y:218;--w:167">디저트 중심<br>프리미엄 카페</p>
+      <p class="a t t2 f" style="--x:418.5;--y:218;--w:167">빠른 주문 중심<br>저가 커피</p>
+      <p class="a t t2 f" style="--x:585.5;--y:218;--w:167">스페셜티<br>커피 중심</p>
+      <p class="a t t2 f" style="--x:746.5;--y:218;--w:167">감성 중심<br>브랜딩</p>
+      <p class="a t k f" style="--x:89.5;--y:320">강점</p>
+      <p class="a t t2 f" style="--x:252.5;--y:320">브랜드 인지도<br>높음</p>
+      <p class="a t t2 f" style="--x:418.5;--y:320">직관적 주문<br>플로우</p>
+      <p class="a t f" style="--x:585.5;--y:320">메뉴 집중도 우수</p>
+      <p class="a t f" style="--x:746.5;--y:320">감성적 UI</p>
+      <p class="a t k f" style="--x:89.5;--y:429">약점</p>
+      <p class="a t t2 f" style="--x:252.5;--y:422">프로모션<br>비중 높음</p>
+      <p class="a t f" style="--x:418.5;--y:429">개인화 부족</p>
+      <p class="a t f" style="--x:585.5;--y:429">주문 단계 존재</p>
+      <p class="a t t2 f" style="--x:746.5;--y:422">주문 효율성<br>낮음</p>
+      <p class="a t k f" style="--x:89.5;--y:524">UI 특징</p>
+      <p class="a t f" style="--x:252.5;--y:524">카드형 메뉴</p>
+      <p class="a t f" style="--x:418.5;--y:524">심플 리스트</p>
+      <p class="a t f" style="--x:585.5;--y:524">미니멀 UI</p>
+      <p class="a t f" style="--x:746.5;--y:524">비주얼 중심</p>
+      <p class="a t k pt f" style="--x:89.5;--y:622">벤치마킹 포인트</p>
+      <p class="a t pt f" style="--x:252.5;--y:622">콘텐츠 구조화</p>
+      <p class="a t pt f" style="--x:418.5;--y:622">빠른 주문 경험</p>
+      <p class="a t pt f" style="--x:585.5;--y:622">메뉴 집중 설계</p>
+      <p class="a t pt f" style="--x:746.5;--y:622">브랜딩 표현</p>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx pm" style="--x:120;--y:1127;--w:1679;--hh:835;--smin:.4px" role="img" aria-label="포지셔닝 맵: 가로축 브랜드 경험–주문 효율성, 세로축 탐색 중심–즉시 실행 중심. 기존 스타벅스(As-is)는 탐색 중심에 가깝고, 리뉴얼(To-be)은 즉시 실행·주문 효율성 쪽으로 이동">
+      <div class="a card" style="--w:1679;--hh:835;background:#fff;border:1px solid var(--line);border-radius:calc(12 * var(--S))"></div>
+      <p class="a tab cx f" style="--x:159;--y:0;--w:238;background:rgba(0,88,64,.9);display:flex;align-items:center;justify-content:center;height:calc(44 * var(--S));border-radius:0 0 calc(12 * var(--S)) calc(12 * var(--S));color:#fafafa;font-weight:700;--fs:16">Positioning Map</p>
+      <div class="a gv" style="--x:386;--y:134;--hh:589"></div>
+      <div class="a gv" style="--x:613;--y:134;--hh:589"></div>
+      <div class="a gv" style="--x:1067;--y:134;--hh:589"></div>
+      <div class="a gv" style="--x:1294;--y:134;--hh:589"></div>
+      <div class="a gl" style="--x:185;--y:245;--w:1308"></div>
+      <div class="a gl" style="--x:185;--y:339;--w:1308"></div>
+      <div class="a gl" style="--x:185;--y:529;--w:1308"></div>
+      <div class="a gl" style="--x:185;--y:623;--w:1308"></div>
+      <img class="a" src="../svg/pm-axis-v.svg" alt="" style="--x:836;--y:158.9;--w:9;--hh:552">
+      <img class="a" src="../svg/pm-axis-h.svg" alt="" style="--x:191;--y:428;--w:1293;--hh:11">
+      <p class="a ax f" style="--x:13;--y:416;--w:156">브랜드 경험</p>
+      <p class="a ax ax--on f" style="--x:1509;--y:416;--w:156">주문 효율성</p>
+      <p class="a ax ax--on f" style="--x:756;--y:82;--w:156">즉시 실행 중심</p>
+      <p class="a ax f" style="--x:756;--y:742;--w:156">탐색 중심</p>
+      <img class="a logo" src="../img/pm-paul.webp" alt="풀바셋" style="--x:1085;--y:355;--w:60;--hh:60">
+      <img class="a logo" src="../img/pm-mega.webp" alt="메가커피" style="--x:903;--y:198;--w:60;--hh:60">
+      <img class="a logo" src="../img/pm-twosome.webp" alt="투썸 플레이스" style="--x:531;--y:604;--w:60;--hh:60">
+      <img class="a logo" src="../img/pm-uji.webp" alt="우지커피" style="--x:627;--y:499;--w:60;--hh:60">
+      <img class="a" src="../svg/pm-glow.svg" alt="" style="--x:1137.4;--y:127.4;--w:260;--hh:260">
+      <img class="a" src="../img/bm-sb-lg.webp" alt="스타벅스 리뉴얼 (To-be)" style="--x:1207;--y:197;--w:120;--hh:120;border-radius:50%">
+      <img class="a" src="../img/pm-sb-asis.webp" alt="기존 스타벅스 (As-is)" style="--x:730;--y:457;--w:70;--hh:70;border-radius:50%">
+      <img class="a" src="../svg/pm-arrow.svg" alt="" style="--x:792;--y:283;--w:416;--hh:186">
+      <p class="a st2 f" style="--x:1195;--y:317;--w:145">To-be</p>
+      <p class="a st2 f" style="--x:693;--y:529;--w:145">As-is</p>
+      <div class="a grid" style="--x:185;--y:133;--w:1308;--hh:590"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Insight (395:4048) -->
+<section class="sec in" aria-labelledby="in-t">
+  <div class="vee" style="--vt:22;--va:205;--vc:var(--green)" aria-hidden="true"></div>
+  <div class="st" style="--h:1080">
+    <img class="a dk" src="../svg/drop-light.svg" alt="" style="--x:957;--y:232;--w:16;--hh:95">
+    <p class="a eb cx f" style="--x:960;--y:368">Insight</p>
+    <h2 class="a h2 c f" id="in-t" style="--x:400;--y:432;--w:1080;--h2c:#fafafa">복잡한 선택의 과정을 비워내고 본질에 집중하여, 단 한 번의 터치로 일상에 스며드는 가장 직관적인 즉시 주문 경험을 설계합니다.</h2>
+    <div class="a dl dk" style="--x:565.5;--y:698;--w:806"></div>
+    <div class="grp kws">
+      <div class="grp">
+        <p class="a kw f" style="--x:281;--y:661;--w:311;--hh:71">#Intuitive</p>
+        <p class="a ds f" style="--x:281;--y:762;--w:315">사용자가 고민 없이 다음 행동을 인지할 수 있도록 시각적 위계를 명확히 합니다.</p>
+      </div>
+      <div class="grp">
+        <p class="a kw f" style="--x:809;--y:661;--w:311;--hh:71">#Seamless</p>
+        <p class="a ds f" style="--x:813;--y:762;--w:303">퀵오더부터 장바구니, 주문 진행까지 하나의 흐름으로 매끄럽게 연결합니다.</p>
+      </div>
+      <div class="grp">
+        <p class="a kw f" style="--x:1328;--y:661;--w:311;--hh:71">#Efficient</p>
+        <p class="a ds f" style="--x:1328;--y:762;--w:311">장식을 배제하고 여백과 레이아웃으로 주문 시간을 최소화합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 Design System (395:3886) -->
+<section class="sec ds-sec" aria-labelledby="ds-t">
+  <div class="st" style="--h:1767">
+    <p class="a eb f" style="--x:875;--y:143;--ebc:#598c78">Design System</p>
+    <h2 class="a h2 cx c f nw" id="ds-t" style="--x:961;--y:211">문제 정의 기반의 디자인 시스템</h2>
+    <p class="a ld c f" style="--x:685;--y:282;--w:551;--lh:30;--ldc:#474747">브랜드 컬러를 살린 정갈한 카페 감성의<br class="dk"> 미니멀 톤앤매너를 바탕으로, 깔끔한 이미지를 활용합니다</p>
+
+    <p class="a lab f sp" style="--x:121;--y:450;--w:114;--hh:32">Typography</p>
+    <div class="grp specs">
+      <p class="a spec f" style="--x:121;--y:499;--w:892;--fs:64;font-weight:800"><span>복잡한 선택의 과정을</span><small>Pretendard ExtraBold</small></p>
+      <p class="a spec f" style="--x:121;--y:610;--w:893;--fs:48;font-weight:700"><span>비워내고 본질에 집중하여,</span><small>Pretendard Bold</small></p>
+      <p class="a spec f" style="--x:121;--y:697;--w:889;--fs:36;font-weight:600"><span>일상에 스며드는 가장 직관적인</span><small>Pretendard SemiBold</small></p>
+      <p class="a spec f" style="--x:121;--y:766;--w:891;--fs:32;font-weight:500"><span>즉시 주문 경험을</span><small>Pretendard Medium</small></p>
+      <p class="a spec f" style="--x:121;--y:829;--w:891;--fs:24;font-weight:400"><span>설계합니다</span><small>Pretendard Regular</small></p>
+    </div>
+
+    <div class="scr sp">
+    <div class="bx" style="--x:971;--y:450;--w:828;--hh:422;--smin:.42px" role="img" aria-label="컬러 팔레트: Primary #2B774D, Sub 1 #0EBE64, Sub 1 #E6F3EE, Sub 2 #FFFFF7, #2E2827, #3C3934, #381C17, #CCCCCC">
+      <p class="a lab f" style="--w:114;--hh:32">Color Palette</p>
+      <div class="a sw" style="--y:43;--w:197;--hh:180;background:#005840"></div>
+      <div class="a sw" style="--x:210;--y:43;--w:198;--hh:180;background:#2eba72"></div>
+      <div class="a sw sw--b" style="--x:420;--y:43;--w:198;--hh:180;background:#e6f3ee"></div>
+      <div class="a sw sw--b" style="--x:631;--y:43;--w:197;--hh:180;background:#fffff7"></div>
+      <div class="a sw" style="--y:242;--w:198;--hh:180;background:#2e2827"></div>
+      <div class="a sw" style="--x:210;--y:242;--w:197;--hh:180;background:#3c3934"></div>
+      <div class="a sw" style="--x:421;--y:242;--w:197;--hh:180;background:#381c17"></div>
+      <div class="a sw" style="--x:631;--y:242;--w:197;--hh:180;background:#ccc"></div>
+      <p class="a swl f" style="--x:16;--y:160">Primary</p><p class="a swl f" style="--x:16;--y:189">#2B774D</p>
+      <p class="a swl f" style="--x:224;--y:160">Sub 1</p><p class="a swl f" style="--x:224;--y:189">#0EBE64</p>
+      <p class="a swl swl--g f" style="--x:434;--y:160">Sub 1</p><p class="a swl swl--g f" style="--x:434;--y:189">#E6F3EE</p>
+      <p class="a swl swl--k f" style="--x:643;--y:160">Sub 2</p><p class="a swl swl--k f" style="--x:643;--y:189"># FFFFF7</p>
+      <p class="a swl f" style="--x:14;--y:384">#2E2827</p>
+      <p class="a swl f" style="--x:226;--y:384">#3C3934</p>
+      <p class="a swl f" style="--x:434;--y:384">#381C17</p>
+      <p class="a swl f" style="--x:643;--y:384"># CCCCCC</p>
+    </div>
+    </div>
+
+    <p class="a lab f sp" style="--x:122;--y:1020;--w:260;--hh:32">Mood Board_Modern Minimalist Cafe</p>
+    <div class="grp moods">
+      <img class="a" src="../img/ds-1.webp" alt="무드보드: 커피와 올리브 톤 컬러칩" style="--x:121;--y:1086;--w:358;--hh:537" width="358" height="537" loading="lazy">
+      <img class="a" src="../img/ds-2.webp" alt="무드보드: 그린·테라코타 소재 샘플" style="--x:479;--y:1086;--w:358;--hh:537" width="358" height="537" loading="lazy">
+      <img class="a" src="../img/ds-3.webp" alt="무드보드: 숲과 나무 질감" style="--x:837;--y:1086;--w:302;--hh:537" width="302" height="537" loading="lazy">
+      <img class="a" src="../img/ds-4.webp" alt="무드보드: 그린 패션 콜라주" style="--x:1134;--y:1086;--w:312;--hh:538" width="312" height="538" loading="lazy">
+      <img class="a" src="../img/ds-5.webp" alt="무드보드: 그린 테이블 세팅" style="--x:1441;--y:1086;--w:358;--hh:537" width="358" height="537" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 14 UI kit (395:4605) -->
+<section class="sec uk" aria-labelledby="uk-t">
+  <div class="st" style="--h:1449">
+    <h2 class="a eb cx f" id="uk-t" style="--x:960;--y:141">UI kit</h2>
+
+    <div class="scr sp">
+    <div class="bx" style="--x:119;--y:228;--w:792;--hh:335" role="img" aria-label="하단 탭 아이콘: 홈, 페이, 오더, 샵, 기타 — 선택·기본 상태">
+      <div class="a pnl" style="--w:792;--hh:335"></div>
+      <img class="a" src="../img/nav-home-a.webp" alt="" style="--x:65;--y:61;--w:82;--hh:84">
+      <img class="a" src="../img/nav-pay-a.webp" alt="" style="--x:209;--y:76;--w:84;--hh:54">
+      <img class="a" src="../img/nav-order-a.webp" alt="" style="--x:360;--y:61;--w:72;--hh:84">
+      <img class="a" src="../img/nav-shop-a.webp" alt="" style="--x:509;--y:61;--w:64;--hh:84">
+      <img class="a" src="../svg/nav-other-a.svg" alt="" style="--x:644;--y:61;--w:84;--hh:84">
+      <img class="a" src="../img/nav-home-d.webp" alt="" style="--x:65;--y:196;--w:82;--hh:84">
+      <img class="a" src="../img/nav-pay-d.webp" alt="" style="--x:209;--y:211;--w:84;--hh:54">
+      <img class="a" src="../img/nav-order-d.webp" alt="" style="--x:360;--y:196;--w:72;--hh:84">
+      <img class="a" src="../img/nav-shop-d.webp" alt="" style="--x:509;--y:196;--w:64;--hh:84">
+      <img class="a" src="../svg/nav-other-d.svg" alt="" style="--x:644;--y:196;--w:84;--hh:84">
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:950;--y:228;--w:382;--hh:178">
+      <div class="a pnl" style="--w:382;--hh:178"></div>
+      <span class="a ukb ukb--w f" style="--x:34;--y:28;--w:153;--hh:54"><img src="../svg/uk-bag.svg" alt="">담기</span>
+      <span class="a ukb ukb--g f" style="--x:195;--y:28;--w:153;--hh:54">주문하기</span>
+      <span class="a ukb ukb--wp f" style="--x:34;--y:97;--w:153;--hh:54"><img src="../svg/uk-bag.svg" alt="">담기</span>
+      <span class="a ukb ukb--gp f" style="--x:195;--y:97;--w:153;--hh:54">주문하기</span>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:1348;--y:228;--w:452;--hh:502" role="img" aria-label="주문 상태 단계: 주문 접수 → 준비 중 → 준비 완료">
+      <div class="a pnl" style="--w:452;--hh:502"></div>
+      <div class="a" style="--x:44;--y:60;--w:363;--hh:114">
+        <figure class="a stp on f" style="--w:88"><img src="../img/uk-st-1-on.webp" alt="">주문 접수</figure>
+        <img class="a" src="../svg/uk-dash-green.svg" alt="" style="--x:88;--y:41.3;--w:52;--hh:6">
+        <figure class="a stp f" style="--x:138;--w:88"><img src="../img/uk-st-2-off.webp" alt="">준비 중</figure>
+        <img class="a" src="../svg/uk-dash-gray.svg" alt="" style="--x:225;--y:41.3;--w:52;--hh:6">
+        <figure class="a stp f" style="--x:275;--w:88"><img src="../img/uk-st-3-off.webp" alt="">준비 완료</figure>
+      </div>
+      <div class="a" style="--x:44;--y:194;--w:363;--hh:114">
+        <figure class="a stp mid f" style="--w:88"><img src="../img/uk-st-1-off.webp" alt="">주문 접수</figure>
+        <img class="a" src="../svg/uk-dash-green.svg" alt="" style="--x:88;--y:41.3;--w:52;--hh:6">
+        <figure class="a stp on f" style="--x:138;--w:88"><img src="../img/uk-st-2-on.webp" alt="">준비 중</figure>
+        <img class="a" src="../svg/uk-dash-gray.svg" alt="" style="--x:225;--y:41.3;--w:52;--hh:6">
+        <figure class="a stp f" style="--x:275;--w:88"><img src="../img/uk-st-3-off.webp" alt="">준비 완료</figure>
+      </div>
+      <div class="a" style="--x:44;--y:328;--w:363;--hh:114">
+        <figure class="a stp mid f" style="--w:88"><img src="../img/uk-st-1-off.webp" alt="">주문 접수</figure>
+        <img class="a" src="../svg/uk-dash-gray.svg" alt="" style="--x:88;--y:41.3;--w:52;--hh:6">
+        <figure class="a stp f" style="--x:138;--w:88"><img src="../img/uk-st-2-off.webp" alt="">준비 중</figure>
+        <img class="a" src="../svg/uk-dash-green.svg" alt="" style="--x:225;--y:41.3;--w:52;--hh:6">
+        <figure class="a stp on f" style="--x:275;--w:88"><img src="../img/uk-st-3-on.webp" alt="">준비 완료</figure>
+      </div>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:955;--y:424;--w:324;--hh:192">
+      <div class="a pnl" style="--w:324;--hh:192"></div>
+      <span class="a chp chp--w f" style="--x:26;--y:29;--w:62">해주세요</span>
+      <span class="a chp chp--gm f" style="--x:26;--y:59;--w:62">해주세요</span>
+      <span class="a chp chp--w f" style="--x:93;--y:29;--w:62">안 할래요</span>
+      <span class="a chp chp--gm f" style="--x:93;--y:59;--w:62">안 할래요</span>
+      <span class="a chp chp--w f" style="--x:174;--y:28;--w:44">받음</span>
+      <span class="a chp chp--gm f" style="--x:174;--y:58;--w:44">받음</span>
+      <span class="a chp chp--w f" style="--x:221;--y:28;--w:62">안 받음</span>
+      <span class="a chp chp--gm f" style="--x:221;--y:58;--w:62">안 받음</span>
+      <span class="a chp chp--w f" style="--x:28;--y:107;--w:47">없음</span>
+      <span class="a chp chp--w f" style="--x:85;--y:107;--w:47">적게</span>
+      <span class="a chp chp--w f" style="--x:142;--y:107;--w:47">보통</span>
+      <span class="a chp chp--w f" style="--x:199;--y:107;--w:47">많이</span>
+      <span class="a chp chp--g f" style="--x:28;--y:141;--w:47">없음</span>
+      <span class="a chp chp--g f" style="--x:85;--y:141;--w:47">적게</span>
+      <span class="a chp chp--g f" style="--x:142;--y:141;--w:47">보통</span>
+      <span class="a chp chp--g f" style="--x:199;--y:141;--w:47">많이</span>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:122;--y:600;--w:420;--hh:203">
+      <div class="a pnl" style="--w:420;--hh:203"></div>
+      <div class="a mdl" style="--x:19;--y:23;--w:382;--hh:158"><p class="f">장바구니에 희재님의 상품을 추가했어요.</p><div><span class="f">장바구니 이동</span><span class="f">다른 상품 담기</span></div></div>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:587;--y:637;--w:741;--hh:177">
+      <div class="a pnl" style="--w:741;--hh:177"></div>
+      <p class="a bean f" style="--x:99;--y:31;--w:105;--hh:53"><b class="f">SLGMATURE</b><small>기본</small></p>
+      <p class="a bean on f" style="--x:100;--y:110;--w:105;--hh:53"><b class="f">SLGMATURE</b><small>기본</small></p>
+      <p class="a bean f" style="--x:243;--y:31;--w:105;--hh:53"><b class="f">BLONDE</b><small>블론드</small></p>
+      <p class="a bean on f" style="--x:243;--y:110;--w:105;--hh:53"><b class="f">BLONDE</b><small>블론드</small></p>
+      <p class="a bean f" style="--x:387;--y:31;--w:105;--hh:53"><b class="f">DECAF</b><small>디카페인</small></p>
+      <span class="a plus f" style="--x:415;--y:24;--w:50">+300</span>
+      <p class="a bean on f" style="--x:386;--y:110;--w:105;--hh:53"><b class="f">DECAF</b><small>디카페인</small></p>
+      <span class="a plus on f" style="--x:414;--y:103;--w:50">+300</span>
+      <p class="a bean f" style="--x:529;--y:31;--w:105;--hh:53"><b class="f">1/2 DECAF</b><small>하프</small></p>
+      <span class="a plus f" style="--x:557;--y:25;--w:50">+300</span>
+      <p class="a bean on f" style="--x:529;--y:110;--w:105;--hh:53"><b class="f">1/2 DECAF</b><small>하프</small></p>
+      <span class="a plus on f" style="--x:557;--y:104;--w:50">+300</span>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:602;--y:840;--w:726;--hh:184">
+      <div class="a pnl" style="--w:726;--hh:184"></div>
+      <div class="a cart" style="--x:36.7;--y:35;--w:306.2;--hh:117"><img class="food" src="../img/f-latte.webp" alt=""><p><b>아이스 카페 라떼</b><small>Iced Caffe Latte</small><em>Iced ㅣ Tall l 일회용컵 l 바닐라 시럽 5</em></p></div>
+      <div class="a cart" style="--x:367;--y:33;--w:306.2;--hh:117;padding-top:calc(4 * var(--S))"><img class="food" src="../img/f-greytea.webp" alt=""><p><b>아이스 얼 그레이 티</b><small>Iced Earl Grey tea</small><em>Iced ㅣ Tall l 일회용컵</em></p></div>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:122;--y:850;--w:448;--hh:184">
+      <div class="a pnl" style="--w:448;--hh:184"></div>
+      <span class="a pay f" style="--x:41;--y:27;--w:361">10,800원 결제하기</span>
+      <span class="a pay pay--p f" style="--x:41;--y:103;--w:361">10,800원 결제하기</span>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:1376;--y:753;--w:425;--hh:382">
+      <div class="a pnl" style="--w:425;--hh:382"></div>
+      <div class="a rank" style="--x:42;--y:63"><i>1</i><img class="food" src="../img/f-latte-r.webp" alt=""><p style="width:calc(105 * var(--S))"><b>아이스 카페 라떼</b><small>Iced Caffe Latte</small><em>4,500원</em></p></div>
+      <div class="a rank" style="--x:43;--y:154"><i>2</i><img class="food" src="../img/f-blonde.webp" alt=""><p style="width:calc(192 * var(--S))"><b>아이스 블론드 카페 아메리카노</b><small>Iced Blonde Caffe Americano</small><em>4,700원</em></p></div>
+      <div class="a rank" style="--x:43;--y:245"><i class="r3">3</i><img class="food" src="../img/f-cake-r.webp" alt=""><p style="width:calc(149 * var(--S))"><b>생크림 롤 케이크</b><small>Fresh Cream Crepe Rolls</small><em>4,500원</em></p></div>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:122;--y:1062;--w:800;--hh:223">
+      <div class="a pnl" style="--w:800;--hh:223"></div>
+      <div class="a mine" style="--x:29;--y:27;--w:174;--hh:169"></div>
+      <div class="a mine" style="--x:213;--y:27;--w:174;--hh:169"></div>
+      <div class="a mine" style="--x:397;--y:27;--w:174;--hh:169"></div>
+      <div class="a mine" style="--x:581;--y:27;--w:174;--hh:169"></div>
+      <img class="a food" src="../img/f-americano.webp" alt="" style="--x:82;--y:39;--w:68;--hh:68">
+      <img class="a food" src="../img/f-cake.webp" alt="" style="--x:266;--y:39;--w:68;--hh:68">
+      <img class="a food" src="../img/f-greytea2.webp" alt="" style="--x:450;--y:39;--w:68;--hh:68">
+      <img class="a food" src="../img/f-vanilla.webp" alt="" style="--x:634;--y:39;--w:68;--hh:68">
+      <p class="a mine-t f" style="--x:44;--y:122">아이스 카페 아메리카노</p>
+      <p class="a mine-t f" style="--x:248;--y:122">생크림 롤 케이크</p>
+      <p class="a mine-t f" style="--x:419;--y:122">아이스 얼 그레이 티</p>
+      <p class="a mine-t f" style="--x:595;--y:122;color:#2e2827;font-weight:500">프렌치 바닐라 콜드브루</p>
+      <p class="a mine-o f" style="--x:46;--y:147;--w:140">Iced ㅣ Tall l 일회용컵 l 바닐라 시럽 4</p>
+      <p class="a mine-o f" style="--x:234;--y:152;--w:134">Iced ㅣ Tall l 일회용 O</p>
+      <p class="a mine-o f" style="--x:419;--y:152;--w:134">Iced ㅣ Tall l 일회용컵</p>
+      <p class="a mine-o f" style="--x:595;--y:147;--w:146">Iced ㅣ Venti l 일회용컵 l 카라멜 시럽 1</p>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:934;--y:1058;--w:422;--hh:74">
+      <div class="a pnl" style="--w:422;--hh:74"></div>
+      <img class="a" src="../svg/uk-minus.svg" alt="" style="--x:28;--y:19.5;--w:35;--hh:35">
+      <p class="a qty f" style="--x:89;--y:22.5">1</p>
+      <span class="a" style="--x:124;--y:19.5;--w:35;--hh:35;border:.5px solid #949494;border-radius:50%;background:#fff;display:grid;place-items:center"><img src="../svg/uk-plus.svg" alt="" style="width:calc(22 * var(--S));height:calc(22 * var(--S))"></span>
+      <p class="a qty f" style="--x:305;--y:22.5">4,500원</p>
+    </div>
+    </div>
+
+    <div class="scr">
+    <div class="bx" style="--x:949;--y:1139;--w:582;--hh:155">
+      <div class="a pnl" style="--x:10;--y:10;--w:562;--hh:135"></div>
+      <span class="a cat cat--on w f" style="--x:88;--y:37;--w:76">NEW</span>
+      <span class="a cat cat--on f" style="--x:184;--y:37;--w:76">콜드 폼</span>
+      <span class="a cat cat--on f" style="--x:279;--y:37;--w:76">커피</span>
+      <span class="a cat cat--on f" style="--x:374;--y:37;--w:120">프라푸치노</span>
+      <span class="a cat cat--off n f" style="--x:88;--y:84;--w:76">NEW</span>
+      <span class="a cat cat--off l f" style="--x:184;--y:84;--w:76">콜드 폼</span>
+      <span class="a cat cat--off f" style="--x:279;--y:84;--w:76">커피</span>
+      <span class="a cat cat--off f" style="--x:374;--y:84;--w:120">프라푸치노</span>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 Brand photo (395:4739) -->
+<section class="sec ph-full" aria-label="브랜드 무드 사진">
+  <img src="../img/photo-moments.webp" alt="스타벅스 머그와 디저트가 놓인 테이블, 사이렌 로고 쇼핑백을 건네는 손" width="1920" height="1080" loading="lazy">
+</section>
+
+<!-- 16 Service (395:4539) — 위: 홈·주문 상태 / 아래 초록 면: 메뉴·상세·장바구니·결제 -->
+<section class="sec sv svA" aria-labelledby="sv-t">
+  <div class="st" style="--h:3877">
+    <img class="a dk" src="../img/deco-a.webp" alt="" style="--x:1337;--w:583;--hh:934" loading="lazy">
+    <img class="a dk" src="../img/deco-b.webp" alt="" style="--y:2310;--w:494;--hh:793" loading="lazy">
+    <img class="a dk" src="../img/deco-c.webp" alt="" style="--x:1371;--y:3127;--w:549;--hh:793" loading="lazy">
+    <p class="a eb cx f" style="--x:960;--y:185">Service</p>
+    <h2 class="a h2 cx c f nw" id="sv-t" style="--x:959;--y:249">탐색은 줄이고, 주문은 쉽게</h2>
+    <p class="a ld c f" style="--x:538;--y:318;--w:857;--lh:29;--ldc:#474747">복잡한 주문 흐름과 낮은 접근성을 개선하여, 사용자가 빠르게 탐색하고 주문할 수 있도록 재설계하였습니다.</p>
+
+    <p class="a pg f sp" style="--x:783;--y:440;--w:98;--hh:32">Home</p>
+    <div class="grp"><p class="a chip f" style="--x:125;--y:881">Quick Order</p><p class="a t f" style="--x:125;--y:931;--w:367">최근 구매 메뉴를 빠르게 재주문할 수 있도록 구성하였습니다. 탐색 과정을 줄여 주문 효율을 개선하였습니다.</p></div>
+    <div class="grp"><p class="a chip f" style="--x:1180;--y:1148">나만의 메뉴</p><p class="a t f" style="--x:1180;--y:1198;--w:286">사용자 취향을 반영한 개인화 서비스를 제공합니다.</p></div>
+    <div class="grp"><p class="a chip f" style="--x:125;--y:1499">실시간 인기 메뉴</p><p class="a t f" style="--x:125;--y:1549;--w:346">인기 메뉴를 순위 형태로 제공하여 메뉴 선택 과정을 개선하였습니다.</p></div>
+    <div class="grp"><p class="a chip f" style="--x:1190;--y:1958">이벤트 프로모션</p><p class="a t f" style="--x:1190;--y:2008;--w:334">배너를 하나의 영역으로 통합하여 콘텐츠 구조를 개선하였습니다.</p></div>
+    <img class="a dk" src="../svg/sv-v6.svg" alt="" style="--x:255.3;--y:894.3;--w:290;--hh:6">
+    <img class="a dk" src="../svg/sv-v7.svg" alt="" style="--x:1108;--y:1161.3;--w:75;--hh:6">
+    <img class="a dk" src="../svg/sv-v8.svg" alt="" style="--x:272.3;--y:1512.3;--w:286;--hh:6">
+    <img class="a dk" src="../svg/sv-v9.svg" alt="" style="--x:1088;--y:1971.3;--w:105;--hh:6">
+    <div class="scr">
+    <div class="bx" style="--x:535;--y:490;--w:619;--hh:1936" role="img" aria-label="리뉴얼한 홈 화면 전체: Quick Order, 나만의 메뉴, 실시간 인기 메뉴, 이벤트 배너, 주문 상태 바">
+      <img class="a" src="../img/sv-home-mock.webp" alt="" style="--x:10;--w:573;--hh:1159" loading="lazy">
+      <img class="a" src="../img/sv-home-mock2.webp" alt="" style="--x:10;--y:1030;--w:573;--hh:894" loading="lazy">
+      <img class="a sv bl" src="../img/sv-home-screen.webp" alt="" style="--x:42;--y:368;--w:511;--hh:1534;border-radius:0 0 calc(57 * var(--S)) calc(57 * var(--S))" loading="lazy">
+      <img class="a" src="../img/sv-home-bar.webp" alt="" style="--y:1718;--w:619;--hh:218;border:1px solid rgba(191,191,191,.6);border-radius:calc(50 * var(--S)) calc(50 * var(--S)) calc(57 * var(--S)) calc(57 * var(--S))" loading="lazy">
+    </div>
+    </div>
+
+    <p class="a pg f sp" style="--x:1129;--y:2491;--w:98;--hh:32">Order</p>
+    <img class="a dk" src="../svg/sv-v10.svg" alt="" style="--x:382.6;--y:2262;--w:206;--hh:457">
+    <div class="grp"><p class="a chip f" style="--x:585;--y:2701">실시간 주문 상태 확인</p><p class="a t f" style="--x:585;--y:2751;--w:357;letter-spacing:0">주문 단계, 대기 순서를 직관적으로 사용자에게 제공하여 주문 상태 확인 기능을 개선하였습니다.</p></div>
+    <img class="a" src="../img/sv-status.webp" alt="주문 상태 화면: 주문 접수 · 준비 중 · 준비 완료 단계와 주문 내역" style="--x:962;--y:2541;--w:433;--hh:876" width="433" height="876" loading="lazy">
+
+    <img class="a dk" src="../img/sv-order.webp" alt="리뉴얼한 메뉴(Order) 화면" style="--x:530;--y:3524;--w:511;--hh:1034" width="511" height="1034" loading="lazy">
+    <img class="a dk" src="../svg/sv-v94.svg" alt="" style="--x:1040.5;--y:3726.5;--w:116;--hh:923">
+  </div>
+</section>
+<section class="sec sv sv2" aria-label="Service — 메뉴 · 상세 · 장바구니 · 결제">
+  <img class="dk" src="../img/svc-texture.webp" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover" loading="lazy">
+  <div class="st" style="--h:2767">
+    <img class="a mb" src="../img/sv-order.webp" alt="리뉴얼한 메뉴(Order) 화면" style="--w:511;--hh:1034" width="511" height="1034" loading="lazy">
+    <div class="grp"><p class="a chip f" style="--x:1171;--y:398">직관적인 카테고리</p><p class="a t f" style="--x:1171;--y:448;--w:400">메뉴 카테고리와 필터를 상단에 배치하여 탐색 구조를 개선하였습니다.</p></div>
+    <img class="a" src="../img/sv-detail-pair.webp" alt="음료 상세 화면과 장바구니 담기 완료 팝업" style="--x:947;--y:768;--w:836;--hh:839" width="836" height="839" loading="lazy">
+    <div class="grp"><p class="a chip f" style="--x:260;--y:1625">한 번에 장바구니 결제까지</p><p class="a t f" style="--x:260;--y:1675;--w:441">상품 상세, 옵션 선택, 장바구니, 결제 과정을 하나의 주문 플로우로 통합하였습니다.</p></div>
+    <img class="a dk" src="../svg/sv-v95.svg" alt="" style="--x:706.6;--y:1605.5;--w:872;--hh:167">
+    <img class="a dk" src="../svg/sv-v97.svg" alt="" style="--x:1127.3;--y:1728.5;--w:6;--hh:45">
+    <div class="scr">
+    <div class="bx" style="--x:501;--y:1772;--w:836;--hh:838">
+      <img class="a" src="../img/sv-cart.webp" alt="리뉴얼한 장바구니 화면" style="--w:414;--hh:838" loading="lazy">
+      <img class="a" src="../img/sv-pay.webp" alt="리뉴얼한 결제하기 화면" style="--x:422;--w:414;--hh:838" loading="lazy">
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 Final Thoughts (395:4130) -->
+<section class="sec fn" aria-labelledby="fn-t">
+  <div class="vee" style="--vt:55;--va:236;--vc:#fafafa;bottom:calc(707 * var(--S))" aria-hidden="true"></div>
+  <div class="st" style="--h:1904">
+    <img class="a dk" src="../svg/drop-dark-long.svg" alt="" style="--x:952;--y:179;--w:16;--hh:225">
+    <p class="a eb cx f" style="--x:960;--y:432;--ebc:#598c78">Final Thoughts</p>
+    <h2 class="a h2 c f" id="fn-t" style="--x:322;--y:496;--w:1276;--h2c:var(--deep)">복잡한 주문 과정을 단순화하고<br>일관된 주문 경험을 제안하였습니다.</h2>
+    <p class="a ld c f" style="--x:532;--y:634;--w:857;--lh:29;--ldc:#474747">사용지의 취향과 상황을 고려한 설계로,<br class="dk"> 더 빠르고 개인화된 스타벅스 경험을 제공하고자 하였습니다.</p>
+    <div class="a vl dk" style="--x:569;--y:751;--w:4;--hh:320"></div>
+    <div class="a vl dk" style="--x:958;--y:751;--w:4;--hh:320"></div>
+    <div class="a vl dk" style="--x:1347;--y:751;--w:4;--hh:320"></div>
+    <div class="grp feat">
+      <div class="grp">
+        <img class="a" src="../svg/fin-ic-fast.svg" alt="" style="--x:318;--y:798;--w:119;--hh:70">
+        <h3 class="a cx f" style="--x:377;--y:911">FAST ORDER</h3>
+        <p class="a cx f" style="--x:377;--y:953">빠른 주문 경험</p>
+        <p class="a ds f" style="--x:219;--y:1007;--w:317">최근주문, 즐겨찾기, 자주가는 매장으로 원하는 메뉴를 빠르게 주문할 수 있습니다.</p>
+      </div>
+      <div class="grp">
+        <img class="a" src="../svg/fin-ic-person.svg" alt="" style="--x:729;--y:794;--w:74;--hh:79">
+        <h3 class="a cx f" style="--x:765.5;--y:911">PERSONALIZATION</h3>
+        <p class="a cx f" style="--x:766;--y:953">개인화 추천</p>
+        <p class="a ds f" style="--x:622;--y:1007;--w:288">사용자 취향을 반영한 메뉴 추천으로 더 만족스러운 선택을 돕습니다.</p>
+      </div>
+      <div class="grp">
+        <img class="a" src="../svg/fin-ic-custom.svg" alt="" style="--x:1123;--y:795;--w:62;--hh:76">
+        <h3 class="a cx f" style="--x:1153.5;--y:911">CUSTOMIZATION</h3>
+        <p class="a cx f" style="--x:1154;--y:953">직관적 커스터 마이징</p>
+        <p class="a ds f" style="--x:985;--y:1007;--w:338">분산된 옵션을 통합하여 쉽고<br class="dk"> 직관적으로 메뉴를 설정할 수 있습니다.</p>
+      </div>
+      <div class="grp">
+        <img class="a" src="../svg/fin-ic-star.svg" alt="" style="--x:1502.9;--y:792;--w:79;--hh:75">
+        <h3 class="a cx f" style="--x:1545;--y:911">BRAND EXPERIENCE</h3>
+        <p class="a cx f" style="--x:1542;--y:953">일관된 브랜드 경험</p>
+        <p class="a ds f" style="--x:1373;--y:1007;--w:338">일관된 디자인과 흐름으로<br class="dk"> 스타벅스만의 경험을 강화합니다.</p>
+      </div>
+    </div>
+    <img class="a photo" src="../img/photo-roastery.webp" alt="리저브 로스터리의 원두 저장 실린더" style="--y:1208;--w:1920;--hh:583" width="1920" height="583" loading="lazy">
+    <footer class="a foot" style="--y:1785;--w:1920;--hh:119">
+      <img src="../img/logo-footer.webp" alt="STARBUCKS" width="239" height="84">
+      <p class="f">2026 UI/UX App Renewal Project</p>
+    </footer>
+  </div>
+</section>
+</main>
+</body>
+</html>

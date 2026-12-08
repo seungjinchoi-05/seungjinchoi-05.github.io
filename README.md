@@ -5,7 +5,8 @@
 | 경로 | 내용 | 피그마 |
 |---|---|---|
 | `/` | 포트폴리오 홈 (조리개 스플래시·표지·About·Work(GRID/LIST)·Contact) | 최종 `310:6590` · WORK LIST `328:1187` |
-| `/starbucks/` | Starbucks UI/UX Renewal — 표지 → 스크롤 확대 → 웹 쇼잉(HTML/CSS, `starbucks/case.css`) | 표지 `243:1506` · 웹 쇼잉 `243:560` |
+| `/starbucks/` | Starbucks 프로젝트 상세 소개 + `View Project ↗` | 「Starbucks Project_최종」 `247:1785` |
+| `/starbucks/project/` | Starbucks UI/UX Renewal 웹 퍼블리싱 (HTML/CSS, 개별 요소) | `395:3871` |
 | `/annyeong-weg/` | Annyeong Weg 웹 쇼잉 | 콘텐츠 `74:929` |
 
 외부 웹 쇼잉: 말모이 → https://leeyoujoungg.github.io/Malmoi/ · nexTree → https://nextree.framer.website/
