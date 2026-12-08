@@ -77,7 +77,7 @@
 .cl-rpm-unit{margin-top:.5px !important}
 .cl-card__nav{margin-top:4px !important}
 .cl-limit-label{margin-top:4px !important}
-.cl-speed-unit{margin-top:17px !important}   /* 속도 숫자 아래 끝 ~ km/h 위 끝 간격 30px (클러스터 원본 좌표) — 세로 위치만 이동 */
+.cl-speed-unit{margin-top:26px !important}   /* 속도 숫자 아래 끝 ~ km/h 위 끝 간격 = 숫자 높이의 31% (시안 이미지 비율) — 세로 위치만 이동 */
 .cl-info-v{margin-top:4.5px !important}
 .cl-eco{margin-top:4px !important}
 .cl-info-k{margin-top:.5px !important}
