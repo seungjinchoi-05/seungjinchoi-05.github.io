@@ -117,6 +117,7 @@ img.a,.bx img.a{object-fit:cover}
 .so .dash{display:flex;align-items:center;justify-content:center;padding-top:0;border:1px dashed var(--mint);border-radius:calc(155.5 * var(--S));--fs:20;font-weight:500;line-height:1.38;letter-spacing:.01em;color:var(--mint);text-align:center}
 .so h3{--fs:26;font-weight:800;line-height:calc(32 * var(--S));letter-spacing:.01em;color:#f1f8f3;text-align:center;white-space:nowrap}
 .so .ds{--fs:20;font-weight:600;line-height:1.42;letter-spacing:.01em;color:var(--mint);opacity:.6;text-align:center}
+@media (min-width:1100px){.so .bx img[src*="sol-check"],.so .bx h3,.so .bx .ds{translate:0 calc(10 * var(--S))}}
 
 /* ── 10 IA ── */
 .ia .box{border:1px solid rgba(220,244,227,.3);border-radius:calc(5 * var(--S))}
