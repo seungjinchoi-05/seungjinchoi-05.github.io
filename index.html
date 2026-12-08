@@ -138,16 +138,8 @@ html.is-splash .cv-in{opacity:0}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline:1.5px solid #000;outline-offset:6px}
 .track>li{flex:none;scroll-snap-align:start}
-.card{display:flex;flex-direction:column;align-items:center;gap:calc(84 * var(--cu));width:calc(467 * var(--cu));height:calc(518 * var(--cu));padding:calc(23 * var(--cu)) 0 calc(21 * var(--cu));border:1px solid #e9e9e9;border-radius:calc(30 * var(--cu));background:#fbfbfb;color:#080808;transition:background-color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
-/* 호버: 카드가 검정으로 — 글자·밑줄·화살표는 흰색, 커버 이미지는 원래 색 그대로 */
-a.card:hover,a.card:focus-visible{background:#000;border-color:#000;box-shadow:0 18px 36px -20px rgba(0,0,0,.45)}
-a.card:focus-visible{outline-offset:4px}
-a.card .card__name,a.card .card__desc{transition:color .35s var(--ease)}
-a.card .card__name span::after{transition:background-color .35s var(--ease)}
-a.card:hover .card__name,a.card:focus-visible .card__name{color:#fff}
-a.card:hover .card__name span::after,a.card:focus-visible .card__name span::after{background:#fff}
-a.card:hover .card__desc,a.card:focus-visible .card__desc{color:rgba(255,255,255,.82)}
-a.card:hover .card__cover,a.card:focus-visible .card__cover{background:#1a1a1a}
+.card{display:flex;flex-direction:column;align-items:center;gap:calc(84 * var(--cu));width:calc(467 * var(--cu));height:calc(518 * var(--cu));padding:calc(23 * var(--cu)) 0 calc(21 * var(--cu));border:1px solid #e9e9e9;border-radius:calc(30 * var(--cu));background:#fbfbfb;color:#080808;transition:border-color .3s,box-shadow .3s}
+a.card:hover{border-color:#cfcfcf;box-shadow:0 12px 30px -18px rgba(0,0,0,.25)}
 .card__cover{flex:none;width:calc(414 * var(--cu));height:calc(252 * var(--cu));border-radius:calc(30 * var(--cu));background:#f1f1f1;overflow:hidden}
 .card__cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 a.card:hover .card__cover img{transform:scale(1.03)}
@@ -260,7 +252,7 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .spin{animation:none}
-  .card,.card__cover img,.progress__bar,.row,.row__go,.arrow,.top-btn,.card__name svg,a.card .card__name,a.card .card__desc,a.card .card__name span::after{transition:none}
+  .card,.card__cover img,.progress__bar,.row,.row__go,.arrow,.top-btn,.card__name svg{transition:none}
 }
 </style>
 </head>
@@ -391,18 +383,18 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
                 <h3 class="card__name"><span>RANGEYE</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg></h3>
                 <p class="card__desc">차량 센터페시아와 클러스터를<br>설계한 차량 UI/UX 프로젝트</p>
               </div><span class="sr-only">(새 탭에서 웹 쇼잉 열기)</span></a></li>
-            <li><a class="card" href="shape-color/" data-detail>
+            <li><a class="card" href="shape-color/" target="_blank" rel="noopener" data-detail>
               <div class="card__cover" aria-hidden="true"><img src="assets/home/work-form-color.webp" alt="" loading="lazy" decoding="async"></div>
               <div class="card__body">
                 <h3 class="card__name"><span>형태와 컬러풀 배색</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg></h3>
                 <p class="card__desc">전통 탈의 형태와 색채를<br>재해석한 그래픽 디자인 프로젝트</p>
-              </div><span class="sr-only">(상세 보기)</span></a></li>
-            <li><a class="card" href="realism/" data-detail>
+              </div><span class="sr-only">(새 탭에서 상세 보기 열기)</span></a></li>
+            <li><a class="card" href="realism/" target="_blank" rel="noopener" data-detail>
               <div class="card__cover" aria-hidden="true"><img src="assets/home/work-realism.webp" alt="" loading="lazy" decoding="async"></div>
               <div class="card__body">
                 <h3 class="card__name"><span>실사의 위력</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="currentColor"/></svg></h3>
                 <p class="card__desc">손의 형태로 동물 얼굴을 만든<br>AI 이미지 포스터 프로젝트</p>
-              </div><span class="sr-only">(상세 보기)</span></a></li>
+              </div><span class="sr-only">(새 탭에서 상세 보기 열기)</span></a></li>
           </ul>
           <div class="ctrl">
             <div class="arrows">
@@ -432,16 +424,16 @@ a.row:hover .row__go{transform:translate(2px,-2px)}
               <span class="row__thumb"><img src="a/rangeye.webp" alt="" width="1546" height="864" loading="lazy"></span>
               <span class="row__text"><strong class="row__name">RANGEYE</strong><span class="row__desc">차량 센터페시아와 클러스터를 <br>설계한 차량 UI/UX 프로젝트</span></span>
               <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">(새 탭에서 웹 쇼잉 열기)</span></a></li>
-            <li><a class="row" href="shape-color/" data-detail>
+            <li><a class="row" href="shape-color/" target="_blank" rel="noopener" data-detail>
               <span class="row__no">04</span>
               <span class="row__thumb" aria-hidden="true"><img src="assets/home/work-form-color.webp" alt="" loading="lazy" decoding="async"></span>
               <span class="row__text"><strong class="row__name">형태와 컬러풀 배색</strong><span class="row__desc">전통 탈의 형태와 색채를 <br>재해석한 그래픽 디자인 프로젝트</span></span>
-              <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">(상세 보기)</span></a></li>
-            <li><a class="row" href="realism/" data-detail>
+              <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">(새 탭에서 상세 보기 열기)</span></a></li>
+            <li><a class="row" href="realism/" target="_blank" rel="noopener" data-detail>
               <span class="row__no">05</span>
               <span class="row__thumb" aria-hidden="true"><img src="assets/home/work-realism.webp" alt="" loading="lazy" decoding="async"></span>
               <span class="row__text"><strong class="row__name">실사의 위력</strong><span class="row__desc">손의 형태로 동물 얼굴을 만든 <br>AI 이미지 포스터 프로젝트</span></span>
-              <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">(상세 보기)</span></a></li>
+              <svg class="row__go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 16V7H7.98M17 7 7 17" stroke="#080808"/></svg><span class="sr-only">(새 탭에서 상세 보기 열기)</span></a></li>
           </ol>
         </div>
       </div>
