@@ -77,8 +77,8 @@
 .cl-rpm-unit{margin-top:.5px !important}
 .cl-card__nav{margin-top:4px !important}
 .cl-limit-label{margin-top:4px !important}
-.cl-speed-unit{margin-top:29px !important;font-family:"Noto Sans KR",sans-serif !important;font-weight:400 !important}   /* 속도계 시안 이미지와 겹쳐 맞춤: km/h 는 Noto Sans KR 32px, 위치는 시안과 1px 이내 */
-.cl-speed{margin-top:6px !important}   /* 속도 숫자도 시안 위치(6px 아래)로 */
+.cl-speed-unit{margin-top:13px !important;font-family:"Noto Sans KR",sans-serif !important;font-weight:400 !important}   /* 속도계 시안 이미지와 겹쳐 맞춤: km/h 는 Noto Sans KR 32px, 위치는 시안과 1px 이내 */
+.cl-speed{margin-top:-10px !important}   /* 2026-12-09: 숫자·단위 함께 16px 위로 (숫자 중심을 W–E 축에 가깝게) */   /* 속도 숫자도 시안 위치(6px 아래)로 */
 .cl-info-v{margin-top:4.5px !important}
 .cl-eco{margin-top:4px !important}
 .cl-info-k{margin-top:.5px !important}
