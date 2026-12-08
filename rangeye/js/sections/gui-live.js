@@ -170,6 +170,14 @@ window.RANGEYE.register('gui-live', function (section, R) {
   var el05 = $(screens['wildlife-detect'], '.cl');
   var cl05 = el05 ? Cluster(el05) : null;
   var video = $(el05, '[data-cl-video]');
+  var bgv = $(screens.wildlife, '[data-wl-video]');   // 센터페시아 배경 영상: 클러스터 영상과 같은 속도·위치로 재생
+  function syncBg(t, rate, play) {
+    if (!bgv || bgv.readyState < 2 || bgv.error) return;
+    if (Math.abs(bgv.playbackRate - rate) > 0.02) bgv.playbackRate = rate;
+    if (t != null && Math.abs(bgv.currentTime - t) > 0.2) { try { bgv.currentTime = t; } catch (e) {} }
+    if (play && bgv.paused) { var p = bgv.play(); if (p && p.catch) p.catch(function () {}); }
+    if (!play && !bgv.paused) bgv.pause();
+  }
   var det = { deer: $(el05, '[data-cl-det="deer"]'), boar: $(el05, '[data-cl-det="boar"]') };
   // 영상 프레임에서 추적한 동물 위치 (0.25초 간격, 2400×1080 클러스터 좌표 = 영상 px × 1.875, y −135)
   var TRACK = {
@@ -198,6 +206,7 @@ window.RANGEYE.register('gui-live', function (section, R) {
       if (!first) this.vStart = car05.v;
       car05.nav = false; car05.wild = false; car05.dist = 80;
       if (video) { try { video.currentTime = 0; } catch (e) {} }
+      if (bgv) { try { bgv.currentTime = 0; } catch (e) {} }
       det.deer && det.deer.classList.remove('is-in'); det.boar && det.boar.classList.remove('is-in');
     },
     tick: function (t, dt) {
@@ -218,24 +227,40 @@ window.RANGEYE.register('gui-live', function (section, R) {
         if (Math.abs(video.playbackRate - rate) > 0.02) video.playbackRate = rate;
         if (video.paused && !this.ending) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
         this.vt = video.currentTime; dur = (video.duration || 5.04) - 0.12;
+        syncBg(this.vt, rate, !this.ending);
       } else {
         this.vt += dt * rate;
       }
       placeBox(det.deer, track(TRACK.deer, this.vt));
       placeBox(det.boar, track(TRACK.boar, this.vt));
       // 영상 끝: 카드·박스 Fade-out 후 다음 주행 구간
-      if (!this.ending && this.vt >= dur) { this.ending = c; if (video) video.pause(); }
+      if (!this.ending && this.vt >= dur) { this.ending = c; if (video) video.pause(); syncBg(null, rate, false); }
       if (this.ending && c - this.ending > 0.9) this.newCycle(false);
       cl05.render(car05);
       return false;   // 반복
     },
-    pause: function () { if (video && !video.paused) video.pause(); }
+    pause: function () { if (video && !video.paused) video.pause(); if (bgv && !bgv.paused) bgv.pause(); }
   };
 
   /* =========================================================
      03 Ecology Map — 웨이포인트 1→4 순차 표시 후 내비게이션 진행
      하나의 진행값 s(0→1): 방향키 위치·각도, 지나온 경로(Gray)/남은 경로(#BFF634), 진행률 숫자, 진행률 바
      ========================================================= */
+  var home = (function () {
+    /* 02 Home 긴급연락망: 클릭 없이 1→4 순서로 선택 카드가 자동 전환 (비선택 = 투명, 선택 = 흰색 10%) */
+    var cards = ['613:1774', '613:1791', '613:1803', '613:1814'].map(function (id) { return byN(screens.home, id); }).filter(Boolean);
+    if (!cards.length) return null;
+    var GAP = 2.2, last = -1;
+    function set(k) {
+      if (k === last) return; last = k;
+      cards.forEach(function (c, i) { c.classList.toggle('is-on', i === k); c.classList.toggle('is-off', i !== k); });
+    }
+    return {
+      reset: function () { last = -1; set(0); },
+      tick: function (t) { set(Math.floor(t / GAP) % cards.length); return false; }
+    };
+  })();
+
   var eco = (function () {
     var sc = screens.ecology, svg = $(sc, '[data-eco-route]');
     if (!svg) return null;
@@ -305,7 +330,13 @@ window.RANGEYE.register('gui-live', function (section, R) {
       });
       if (counter) counter.textContent = Math.max(0, k + 1) + ' / 4';
     }
-    var WP_GAP = 0.8, NAV0 = 0.4 + WP_GAP * 3 + 0.8, NAV = 11;
+    /* 1) 지도 웨이포인트 1→4 순차 표시  2) 감시초소 카드 1→4 가 차례로 '진행 중' 이 되고,
+       방향키는 활성 카드의 웨이포인트까지 이동 → 도착하면 다음 카드 활성 (진행률·경로 컬러도 같은 이동 거리 사용) */
+    var WP_PT = [[512.75, 301.875], [550.25, 201.875], [512.75, 139.375], [594, 65.625]];
+    var STOP = WP_PT.map(function (p) { return route.nearest(p) / route.L; });
+    STOP[3] = 1;
+    var WP_GAP = 0.45, NAV0 = 0.4 + WP_GAP * 3 + 0.7, LEG = 2.6, HOLD = 0.7;
+    var END = NAV0 + 4 * (LEG + HOLD);
     return {
       reset: function () {
         WP.forEach(function (els) { els.forEach(function (e) { e.style.opacity = 0; }); });
@@ -313,11 +344,13 @@ window.RANGEYE.register('gui-live', function (section, R) {
         ang = phi0; setS(0);
       },
       tick: function (t) {
-        var k = -1;
-        WP.forEach(function (els, i) { var on = t >= 0.4 + WP_GAP * i; if (on) k = i; els.forEach(function (e) { e.style.opacity = on ? '' : 0; }); });
+        WP.forEach(function (els, i) { var on = t >= 0.4 + WP_GAP * i; els.forEach(function (e) { e.style.opacity = on ? '' : 0; }); });
+        if (t < NAV0) { setCard(-1); return false; }
+        var k = Math.min(3, Math.floor((t - NAV0) / (LEG + HOLD)));
+        var from = k ? STOP[k - 1] : 0, to = STOP[k];
         setCard(k);
-        if (t >= NAV0) setS(ease((t - NAV0) / NAV));
-        return t > NAV0 + NAV + 0.1;
+        setS(lerp(from, to, ease((t - NAV0 - k * (LEG + HOLD)) / LEG)));
+        return t > END;
       }
     };
   })();
@@ -458,24 +491,53 @@ window.RANGEYE.register('gui-live', function (section, R) {
         if (b.num && b.label) txt(b.label, 'bar' + i, b.text.slice(0, b.num.at) + (b.num.v * k).toFixed(b.num.dp) + b.text.slice(b.num.at + b.num.s.length));
       });
     }
+    /* 관리 개체 목록 카드: 게이지가 다 찬 뒤 1→4 순서로 활성 카드가 자동 전환 */
+    var cards = $$(sc, '.wl-card'), LIST0 = 0.3 + 0.45 * 3 + 1.4, LIST_GAP = 2.5, lastCard = -2;
+    function setCard(k) {
+      if (k === lastCard) return; lastCard = k;
+      sc.classList.toggle('is-auto', k >= 0);
+      cards.forEach(function (c, i) { c.classList.toggle('is-on', i === k); });
+    }
+    /* 빨간 포인트(need:11)·툴팁: 그리기가 끝나면 관리 필요 곡선을 따라 좌우로 천천히 이동 */
+    var red = pts.filter(function (p) { return p.set === 'need' && p.i === 11; })[0];
+    var BX = 397, BY = 341.86963, TIP_W = 219, CARD_W = 1809, SPEED = 0.55;   // SPEED: 포인트 간격/초
+    function bez(a, b, c, d, u) { var v = 1 - u; return v * v * v * a + 3 * v * v * u * b + 3 * v * u * u * c + u * u * u * d; }
+    function onNeed(pos, dB) {   // pos: 0 … N-1 (포인트 번호 단위)
+      var j = Math.min(B.segs.length - 1, Math.floor(pos)), u = pos - j, c = B.segs[j];
+      var x0 = j ? B.segs[j - 1][4] : B.m[0], y0 = (j ? B.segs[j - 1][5] : B.m[1]) + dB[j];
+      return [BX + bez(x0, c[0], c[2], c[4], u), BY + bez(y0, c[1] + dB[j], c[3] + dB[j + 1], c[5] + dB[j + 1], u)];
+    }
+    function redPos(tm) {   // 11번에서 출발 → 오른쪽 끝 → 왼쪽(6번) ↔ 반복
+      var lo = 6, hi = N - 1, d = tm * SPEED, first = hi - 11;
+      if (d < first) return 11 + d;
+      var span = hi - lo, k = (d - first) % (2 * span);
+      return k < span ? hi - k : lo + (k - span);
+    }
     return {
-      reset: function () { this.tick(0); },
+      reset: function () { lastCard = -2; setCard(-1); this.tick(0); },
       tick: function (t) {
         var r = ease((t - DRAW0) / DRAW), tm = Math.max(0, t - DRAW0 - DRAW);
+        setCard(t < LIST0 ? -1 : Math.floor((t - LIST0) / LIST_GAP) % cards.length);
         reveal(r); bars(t);
         var dA = offsets(tm, 9, 0), dB = offsets(tm, 7, 2);
         var a = build(A, dA);
         avg.setAttribute('d', a);
         area.setAttribute('d', a + ' ' + areaTail.replace(/L 0 [-\d.]+ Z$/, 'L 0 ' + (A.m[1] + dA[0]).toFixed(2) + ' Z'));
         need.setAttribute('d', build(B, dB));
-        pts.forEach(function (p) { p.el.setAttribute('cy', (p.cy + (p.set === 'avg' ? dA : dB)[p.i]).toFixed(2)); });
+        pts.forEach(function (p) { if (p !== red) p.el.setAttribute('cy', (p.cy + (p.set === 'avg' ? dA : dB)[p.i]).toFixed(2)); });
         var mA = dA.reduce(function (x, y) { return x + y; }, 0) / N, mB = dB.reduce(function (x, y) { return x + y; }, 0) / N, b11 = dB[11];
-        if (tip) tip.style.transform = 'translateY(' + b11.toFixed(2) + 'px)';
+        var rp = red ? onNeed(redPos(tm), dB) : null, drop = Math.round(54 + b11 * 0.8);
+        if (rp) {
+          red.el.setAttribute('cx', rp[0].toFixed(2)); red.el.setAttribute('cy', rp[1].toFixed(2));
+          var tipDx = Math.min(CARD_W - TIP_W - 16, rp[0] - 92) - (red.cx - 92);
+          if (tip) tip.style.transform = 'translate(' + tipDx.toFixed(2) + 'px,' + (rp[1] - red.cy).toFixed(2) + 'px)';
+          drop = Math.max(12, Math.min(88, Math.round(54 + (rp[1] - red.cy) * 0.6)));
+        } else if (tip) tip.style.transform = 'translateY(' + b11.toFixed(2) + 'px)';
         txt(nums.avg, 'avg', String(Math.round((58 - mA * 0.45) * r)));
         txt(nums.normal, 'normal', Math.round(64 - mA * 0.5) + '%');
         txt(nums.needv, 'needv', Math.round(31 - mB * 0.5) + '%');
         txt(nums.low, 'low', Math.round(18 + b11 * 0.6) + '%');
-        txt(tipText, 'tip', 'BG-07 활동량 −' + Math.round(54 + b11 * 0.8) + '%');
+        txt(tipText, 'tip', 'BG-07 활동량 −' + drop + '%');
         return false;
       }
     };
@@ -487,11 +549,12 @@ window.RANGEYE.register('gui-live', function (section, R) {
      ========================================================= */
   var SEQ = {
     cluster: [seq01],
+    home: home ? [home] : [],
     ecology: eco ? [eco] : [],
     patrol: patrol ? [patrol] : [],
     wildlife: [seq05, graph].filter(Boolean)
   };
-  var all = [seq01, seq05, eco, patrol, graph].filter(Boolean);
+  var all = [seq01, home, seq05, eco, patrol, graph].filter(Boolean);
   all.forEach(function (s) { s.state = 'idle'; s.t = 0; });
   // 시작 전 상태: 01 = 정차·카드 숨김, 03 = 웨이포인트 숨김, 04 = 방향키 감시초소 A
   if (!R.reducedMotion) { seq01.reset(); eco && eco.reset(); patrol && patrol.reset(); graph && graph.reset(); }
