@@ -15,7 +15,7 @@
 .compare__day{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 /* 중앙 구분선(4px, Figma 551:3219) + 원형 드래그 핸들 */
 .compare__handle{position:absolute;top:0;left:var(--pos);width:64px;height:361px;margin-left:-32px;cursor:ew-resize;touch-action:none;outline:none}
-.compare__divider{position:absolute;left:30px;top:0;width:4px;height:361px;background:rgba(194,207,214,.95)}
+.compare__divider{position:absolute;left:30px;top:0;width:4px;height:361px;background:#000}
 .compare__knob{position:absolute;left:4px;top:152.5px;width:56px;height:56px;border-radius:50%;background:#000;border:1px solid #fff;display:flex;align-items:center;justify-content:center}
 .compare__handle:focus-visible .compare__knob{box-shadow:0 0 0 2px var(--c-primary)}
 .compare.is-dragging{cursor:ew-resize}
