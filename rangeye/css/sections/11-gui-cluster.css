@@ -1,0 +1,85 @@
+/* 01 Cluster — Figma 613:1533 「클러스터」 (2400×1080)
+   GUI 전체 5760×1080 좌표계(.gui-overlay) 안에 원본 좌표 그대로 배치. 수치·색·폰트는 Figma 레이어 속성 값.
+   Auto Layout 프레임(카드·속도 제한 표지·4WD·배터리 정보)은 Flexbox 로 변환. */
+@font-face{font-family:"Aldrich";src:url("../../assets/fonts/aldrich-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../../assets/fonts/pretendard-bold-latin.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+.cl{left:0;top:0;width:2400px;height:1080px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(5,57,169,.99) 0%,#090a0d 70.673%);
+  font-family:"Noto Sans KR",sans-serif;font-weight:400;color:#f2f2f2;-webkit-font-smoothing:antialiased}
+.cl > *{position:absolute;margin:0}
+.cl p{margin:0}
+.cl-t{white-space:nowrap;line-height:1.2}          /* Figma line-height AUTO (Noto Sans KR Regular/Bold 박스 높이 = 1.2em) */
+.cl-bg{left:0;top:0;width:2400px;height:1080px;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cl-v{display:block;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cl-flip-x{transform:scaleX(-1)}
+.cl-flip-y{transform:scaleY(-1)}
+.cl-flip-xy{transform:scale(-1,-1)}
+.cl-dim{color:#b5b2b2}
+.cl-yellow{color:#fbff00}
+
+/* 기어 (Group 130) — 40px, P·R·N Thin / D Bold #BFF634 */
+.cl-gear{top:19px;font-size:40px;font-weight:100;line-height:1.45}
+.cl-gear.is-on{font-weight:700;color:#bff634;line-height:1.2}
+.cl-gear--p{left:1041px}.cl-gear--d{left:1136px}.cl-gear--r{left:1235px}.cl-gear--n{left:1331px}
+
+/* 배터리·RPM 막대 (Rectangle 146 · linear gradient #BFF634 → rgba(255,255,255,.1)) */
+/* Figma 는 그라데이션 색을 비-premultiplied 로 보간 → 같은 두 색 사이를 10% 간격 정지점으로 풀어 동일하게 맞춤 */
+.cl-bar{background:linear-gradient(180deg,rgba(191,246,52,1) 0%,rgba(197,247,72,.91) 10%,rgba(204,248,93,.82) 20%,rgba(210,249,113,.73) 30%,rgba(217,250,133,.64) 40%,rgba(223,250,154,.55) 50%,rgba(229,251,174,.46) 60%,rgba(236,252,194,.37) 70%,rgba(242,253,214,.28) 80%,rgba(249,254,235,.19) 90%,rgba(255,255,255,.1) 100%)}
+.cl-bar--battery{left:274.589px;top:290.273px;width:57.475px;height:649.728px}
+.cl-bar--rpm{left:2067.622px;top:636px;width:57.79px;height:304px}
+.cl-scale{width:57px;text-align:center;font-size:20px}
+
+.cl-stack{left:77px;top:550px;width:168px;display:flex;flex-direction:column;gap:13px;align-items:flex-start}
+.cl-stack > p{width:100%}
+.cl-label{font-size:24px;height:28px}
+.cl-value{font-family:"Urbanist",sans-serif;font-size:40px}
+.cl-rpm-label{left:2157px;top:550px;width:166px}
+.cl-rpm-value{left:2155px;top:591px}
+.cl-rpm-unit{left:2157px;top:640px;width:166px;color:#e6eaee}
+
+/* 카드 (Frame 190 / 192) — Auto Layout: 가로, gap 24, padding 20, 가운데 정렬 */
+.cl-card{top:490px;width:333px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:24px;padding:20px;
+  background:rgba(14,17,22,.82);border:1.5px solid rgba(255,255,255,.1);border-radius:24px;
+  -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px)}
+.cl-card > *{flex:none;position:relative}
+.cl-card--nav{left:453px;height:142px}
+.cl-card--wild{left:1613px;height:156px}
+.cl-card__icon{width:63px;height:62px;background:center/cover no-repeat}
+.cl-card__body{display:block}
+.cl-card__body > *{position:absolute;left:0;top:0}
+.cl-card__body--nav{width:194.5px;height:60.5px}
+.cl-card__body--wild{width:182.5px;height:72.5px}
+.cl-card__title{font-size:24px;letter-spacing:.24px}
+.cl-card__nav{top:32.5px;width:194.5px;height:28px;font-size:26px;font-weight:700}
+.cl-card__dist{left:.5px !important;top:26.5px !important;width:182px;height:46px;font-family:"Pretendard",sans-serif;font-weight:700;font-size:52px;line-height:normal;color:#f51f2e}
+.cl-card__dist small{font-size:26px}
+
+/* 속도계 */
+.cl-dir{font-size:20px;color:#bff634}
+.cl-limit{left:1157px;top:320px;width:82px;height:82px;box-sizing:border-box;border:8px solid red;border-radius:500px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cl-limit > p{flex:none;font-family:"Urbanist",sans-serif;font-size:36px;text-align:center}
+.cl-limit-label{left:1077px;top:412px;width:256px;height:36px;text-align:center;font-size:32px;color:#e6eaee}
+.cl-speed{left:1077px;top:481px;width:243px;height:134px;text-align:center;font-family:"Aldrich",sans-serif;font-size:178px;line-height:normal}
+.cl-speed-unit{left:1103px;top:623px;width:190px;height:36px;text-align:center;font-size:32px;color:#e6eaee}
+.cl-pill{left:1120px;top:726px;width:156px;height:46px;box-sizing:border-box;border:1px solid #fff;border-radius:500px;padding:10px;display:flex;align-items:center;justify-content:center}
+.cl-pill > p{flex:none;font-size:24px;text-align:center}
+
+/* 하단 정보 */
+.cl-icon{top:1004px;width:64px;height:64px;background:center/cover no-repeat}
+.cl-info-k{top:1007px;font-size:24px;font-weight:300;letter-spacing:1.2px;line-height:1.45}
+.cl-info-v{top:1038px;height:32px;font-size:24px;letter-spacing:1.2px;white-space:normal;overflow-wrap:anywhere}
+.cl-eco{left:1171px;top:1025px;width:58px;height:24px;text-align:center;font-size:24px}
+
+/* 고정 크기(Auto resize 없음) 텍스트 박스의 기준선 보정 — Figma 와 웹폰트(Google Noto Sans KR)의 세로 메트릭 차이.
+   top 은 Figma 좌표 그대로 두고, Figma 렌더와 픽셀 비교해 측정한 차이만 margin-top 으로 보정 */
+.cl-rpm-label{margin-top:3.5px !important}
+.cl-rpm-unit{margin-top:.5px !important}
+.cl-card__nav{margin-top:4px !important}
+.cl-limit-label{margin-top:4px !important}
+.cl-speed-unit{margin-top:2px !important}
+.cl-info-v{margin-top:4.5px !important}
+.cl-eco{margin-top:4px !important}
+.cl-info-k{margin-top:.5px !important}
+/* 곰 발바닥 아이콘: Figma 이미지 필터 exposure +0.27 (원본 #A4A3A4 → 렌더 #D6D5D6, 측정 배율 1.305) */
+.cl-card--wild .cl-card__icon{filter:brightness(1.305)}

@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;700&display=swap">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,8 @@
 <link rel="stylesheet" href="css/sections/08-color.css?v=20261208.6">
 <link rel="stylesheet" href="css/sections/09-type.css?v=20261208.6">
 <link rel="stylesheet" href="css/sections/10-driver.css?v=20261208.8">
-<link rel="stylesheet" href="css/sections/11-gui.css?v=20261208.10">
+<link rel="stylesheet" href="css/sections/11-gui.css?v=20261208.11">
+<link rel="stylesheet" href="css/sections/11-gui-cluster.css?v=1">
 </head>
 <body>
 <!-- 1920px 캔버스: 피그마 프레임(Frame 407, 1920×13332) 좌표를 그대로 사용하고 화면 폭에 맞춰 배율 조정 -->
@@ -387,8 +388,93 @@
       <div class="gui-display__screen" data-gui-screen-root>
         <!-- 클러스터 영역(원본 x 0–2400) -->
         <div class="gui-screen gui-screen--cluster is-active" id="gui-screen-cluster" data-screen="cluster">
-          <img src="assets/img/gui/home-night.webp" width="5760" height="1080" alt="" decoding="async">
-          <div class="gui-overlay" data-overlay="cluster"><!-- 속도계 · RPM · 배터리 · 야생동물 접근 경고 --></div>
+          <div class="gui-overlay" data-overlay="cluster">
+            <!-- 01 Cluster — Figma 613:1533 (2400×1080, 5760×1080 좌표계의 x 0–2400) 을 HTML/CSS/SVG 로 재구현 -->
+            <div class="cl" data-cluster role="img" aria-label="클러스터: 주행 속도 58km/h, 보호구역 제한 속도 60, 배터리 78%, 반달가슴곰 80m 접근">
+              <img class="cl-bg" src="assets/img/gui/cluster/bg-night.webp" width="2400" height="1080" alt="" decoding="async">
+
+              <!-- 기어 P D R N (Group 130) -->
+              <p class="cl-t cl-gear cl-gear--p" data-node="613:1542">P</p>
+              <p class="cl-t cl-gear cl-gear--d is-on" data-node="613:1543" data-cl-gear>D</p>
+              <p class="cl-t cl-gear cl-gear--r" data-node="613:1544">R</p>
+              <p class="cl-t cl-gear cl-gear--n" data-node="613:1545">N</p>
+
+              <!-- 배터리 (좌) -->
+              <div class="cl-bar cl-bar--battery" data-node="613:1552" data-cl-battery-bar></div>
+              <p class="cl-t cl-scale" style="left:275px;top:163px" data-node="613:1590">100</p>
+              <p class="cl-t cl-scale" style="left:275px;top:941px" data-node="613:1589">0</p>
+              <div class="cl-stack" data-node="613:1561">
+                <p class="cl-t cl-label">배터리 <span data-cl-battery>78</span><span class="cl-dim">%</span></p>
+                <p class="cl-t cl-value"><span data-cl-range>520</span> <span class="cl-dim">Km</span></p>
+              </div>
+
+              <!-- RPM (우) -->
+              <div class="cl-bar cl-bar--rpm" data-node="613:1556" data-cl-rpm-bar></div>
+              <p class="cl-t cl-scale" style="left:2068px;top:342px" data-node="613:1592">7</p>
+              <p class="cl-t cl-scale" style="left:2068px;top:943px" data-node="613:1591">0</p>
+              <p class="cl-t cl-label cl-rpm-label" data-node="613:1558">RPM</p>
+              <p class="cl-t cl-value cl-rpm-value" data-node="613:1560" data-cl-rpm>4.5</p>
+              <p class="cl-t cl-label cl-rpm-unit" data-node="613:1559">x1000</p>
+
+              <!-- 진행 방향 카드 (Frame 190 · Auto Layout) -->
+              <div class="cl-card cl-card--nav" data-node="613:1615">
+                <span class="cl-card__icon" style="background-image:url(assets/img/gui/cluster/icon-turn-right.png)"></span>
+                <div class="cl-card__body cl-card__body--nav">
+                  <p class="cl-t cl-card__title">진행방향</p>
+                  <p class="cl-t cl-card__nav">우회전 <span class="cl-yellow" data-cl-nav-dist>1.2Km</span> 후</p>
+                </div>
+              </div>
+
+              <!-- 야생동물 접근 카드 (Frame 192 · Auto Layout) -->
+              <div class="cl-card cl-card--wild" data-node="613:1535" data-cl-wildlife>
+                <span class="cl-card__icon" style="background-image:url(assets/img/gui/cluster/icon-paw.png)"></span>
+                <div class="cl-card__body cl-card__body--wild">
+                  <p class="cl-t cl-card__title" data-cl-animal>반달가슴곰 </p>
+                  <p class="cl-t cl-card__dist"><span data-cl-animal-dist>80</span><small> m</small></p>
+                </div>
+              </div>
+
+              <!-- 속도계 -->
+              <img class="cl-v" src="assets/img/gui/cluster/ring-outer.svg" width="630" height="630" alt="" style="left:885px;top:225px" data-node="613:1570">
+              <img class="cl-v" src="assets/img/gui/cluster/ring-brush.svg" width="302" height="317" alt="" style="left:868.865px;top:209.897px" data-node="613:1571">
+              <img class="cl-v cl-flip-x" src="assets/img/gui/cluster/ring-brush.svg" width="302" height="317" alt="" style="left:1229.313px;top:209.897px" data-node="613:1572">
+              <img class="cl-v cl-flip-xy" src="assets/img/gui/cluster/ring-brush.svg" width="302" height="317" alt="" style="left:1229.313px;top:554.024px" data-node="613:1573">
+              <img class="cl-v cl-flip-y" src="assets/img/gui/cluster/ring-brush.svg" width="302" height="317" alt="" style="left:868.865px;top:554.024px" data-node="613:1574">
+              <img class="cl-v" src="assets/img/gui/cluster/ring-inner.svg" width="550" height="550" alt="" style="left:925px;top:265px" data-node="613:1575">
+              <svg class="cl-v cl-gauge" width="296" height="480" viewBox="0 0 296 480" fill="none" style="left:919px;top:259px" data-node="613:1576" aria-hidden="true">
+                <path data-cl-gauge d="M289.457 6.13007C234.603 4.44237 180.499 19.2056 134.105 48.5204C87.7104 77.8353 51.1482 120.361 29.1217 170.626C7.09526 220.892 0.612031 276.598 10.5061 330.579C20.4002 384.559 46.2189 434.345 84.6409 473.531" stroke-width="12" stroke-linecap="round" stroke="#BFF634"/>
+              </svg>
+              <img class="cl-v" src="assets/img/gui/cluster/dots-h.svg" width="636" height="7" alt="" style="left:882px;top:539px" data-node="613:1599">
+              <img class="cl-v" src="assets/img/gui/cluster/dots-v.svg" width="7" height="636" alt="" style="left:1196px;top:224px" data-node="613:1602">
+              <img class="cl-v" src="assets/img/gui/cluster/dots-ne.svg" width="20" height="20" alt="" style="left:1436px;top:293px" data-node="613:1594">
+              <img class="cl-v" src="assets/img/gui/cluster/dots-se.svg" width="20" height="20" alt="" style="left:1436px;top:767px" data-node="613:1607">
+              <img class="cl-v" src="assets/img/gui/cluster/dots-sw.svg" width="20" height="20" alt="" style="left:943px;top:765px" data-node="613:1611">
+              <img class="cl-v" src="assets/img/gui/cluster/dot-4-yellow.svg" width="4" height="4" alt="" style="left:957.971px;top:309.971px" data-node="613:1598">
+              <img class="cl-v" src="assets/img/gui/cluster/dot-2-yellow.svg" width="2" height="2" alt="" style="left:951.193px;top:303.192px" data-node="613:1605">
+              <img class="cl-v" src="assets/img/gui/cluster/dot-2-lime.svg" width="2" height="2" alt="" style="left:944.121px;top:296.122px" data-node="613:1606">
+              <p class="cl-t cl-dir" style="left:1193px;top:189px" data-node="613:1587">N</p>
+              <p class="cl-t cl-dir" style="left:1190px;top:872px" data-node="613:1586">S</p>
+              <p class="cl-t cl-dir" style="left:851.5px;top:527.5px" data-node="613:1588">w</p>
+              <p class="cl-t cl-dir" style="left:1533.5px;top:531.5px" data-node="613:1593">E</p>
+
+              <div class="cl-limit" data-node="613:1583"><p class="cl-t" data-cl-limit>60</p></div>
+              <p class="cl-t cl-limit-label" data-node="613:1578">보호구역 제한 속도</p>
+              <p class="cl-t cl-speed" data-node="613:1577" data-cl-speed>58</p>
+              <p class="cl-t cl-speed-unit" data-node="613:1581">km/h</p>
+              <div class="cl-pill" data-node="613:1579"><p class="cl-t">4WD</p></div>
+
+              <!-- 하단 정보 -->
+              <span class="cl-icon" style="left:646px;background-image:url(assets/img/gui/cluster/icon-patrol-zone.png)" data-node="613:1564"></span>
+              <p class="cl-t cl-info-k" style="left:741px" data-node="613:1568">순찰구역</p>
+              <p class="cl-t cl-info-v" style="left:741px;width:55px" data-node="613:1566">A-3</p>
+              <img class="cl-v" src="assets/img/gui/cluster/arrow-left.svg" width="51" height="15" alt="" style="left:1037px;top:1029.636px" data-node="613:1548">
+              <p class="cl-t cl-eco" data-node="613:1546">ECO</p>
+              <img class="cl-v" src="assets/img/gui/cluster/arrow-right.svg" width="51" height="15" alt="" style="left:1312px;top:1029.636px" data-node="613:1547">
+              <span class="cl-icon" style="left:1589px;background-image:url(assets/img/gui/cluster/icon-altitude.png)" data-node="613:1565"></span>
+              <p class="cl-t cl-info-k" style="left:1684px" data-node="613:1569">ALT</p>
+              <p class="cl-t cl-info-v" style="left:1684px;width:64px" data-node="613:1567">483m</p>
+            </div>
+          </div>
         </div>
         <!-- 센터페시아 영역(원본 x 2400–5760) -->
         <div class="gui-screen gui-screen--center" id="gui-screen-home" data-screen="home">
@@ -436,7 +522,7 @@
 <script src="js/sections/type.js?v=20261208.6" defer></script>
 <script src="js/sections/driver.js?v=20261208.8" defer></script>
 <script src="js/sections/gui.js?v=20261208.10" defer></script>
-<script src="js/sections/gui-live.js?v=2" defer></script>
+<script src="js/sections/gui-live.js?v=3" defer></script>
 <script src="js/main.js?v=20261208.6" defer></script>
 </body>
 </html>

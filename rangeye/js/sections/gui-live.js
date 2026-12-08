@@ -10,12 +10,9 @@ window.RANGEYE.register('gui-live', function(section,R){
  function svg(n,html){let a=el(n,'div',0,0,1920,360,'live-svg');a.innerHTML='<svg viewBox="0 0 1920 360" width="100%" height="100%">'+html+'</svg>';return a;}
  function button(n,x,y,w,h,label,fn){let a=el(n,'button',x,y,w,h,'live-hit');a.setAttribute('aria-label',label);a.title=label;a.onclick=fn;return a;}
  function note(n,txt){let a=ov(n).querySelector('.live-note');if(!a)a=el(n,'div',1040,15,580,25,'live-note');a.textContent=txt;clearTimeout(a.timer);a.timer=setTimeout(()=>a.textContent='',2400);}
- for(const [n,f] of Object.entries({cluster:'home',home:'home',ecology:'ecology',patrol:'patrol',wildlife:'wildlife'}))g.screens[n].querySelector('img').src='assets/img/gui/'+f+'-live.webp';
- const speed=big(num('cluster',353.85,155,90,57,56,'58')), rpm=num('cluster',717.83,198.43,30,16,13.79,'4.5'), dist=num('cluster',577.47,187.69,40,18,17.91,'80', '#ff3434');
- unit('cluster'); speed.classList.add('live-num--speed');
- // 속도 게이지 원호: 원본 GUI에서 측정한 중심·반지름·시작각 (58km/h = 218.8)
+ for(const [n,f] of Object.entries({home:'home',ecology:'ecology',patrol:'patrol',wildlife:'wildlife'}))g.screens[n].querySelector('img').src='assets/img/gui/'+f+'-live.webp';
+ // 01 Cluster 는 Figma 613:1533 기반 HTML/CSS/SVG(.cl)로 재구현 — 인터랙션은 디자인 검수 후 연결
  const ARC_PER_KMH=218.8/58;
- const arc=svg('cluster','<circle cx="398.6" cy="179.2" r="90.7" fill="none" stroke="#BFF634" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="218.8 570" transform="rotate(134.4 398.6 179.2)"/>').querySelector('circle');
  const counts=[num('home',1200.85,281.23,25,20,17.4,'24'),num('home',1249.5,281.2,20,20,17.4,'6'),num('home',1298.1,281.23,20,20,17.4,'2')];
  el('home','div',1463,70,5,5,'live-dot');
  button('home',840,216,164,98,'순찰 구역',()=>g.scrollToStep('ecology'));button('home',1015,216,164,98,'담당 개체',()=>g.scrollToStep('wildlife'));button('home',1190,216,164,98,'관리 현황',()=>g.scrollToStep('wildlife'));button('home',1365,45,250,269,'열화상 센서',()=>g.scrollToStep('wildlife'));
@@ -43,7 +40,7 @@ window.RANGEYE.register('gui-live', function(section,R){
  const TRACK_BOAR=[[440.6,198.1,35.0,27.5],[442.5,200.6,34.4,28.1],[442.5,198.1,38.1,29.4],[445.0,193.1,38.8,30.0],[443.1,190.0,44.4,33.8],[443.8,191.2,44.4,31.9],[445.0,193.8,48.8,35.6],[448.1,195.6,51.2,34.4],[450.0,197.5,53.1,34.4],[451.2,198.1,56.2,33.8],[453.1,196.2,60.6,40.6],[456.9,193.8,65.6,41.2],[461.2,192.5,66.2,43.1],[466.2,192.5,68.8,44.4],[471.9,195.0,72.5,43.1],[476.9,193.8,77.5,44.4],[483.8,189.4,81.2,48.1],[490.0,186.9,86.2,51.2],[495.6,185.6,89.4,54.4],[501.9,183.8,98.1,57.5],[510.6,185.6,102.5,61.2]];
  function at(tr,t){const f=Math.max(0,Math.min(tr.length-1,t*4)),i=Math.min(tr.length-2,Math.floor(f)),k=f-i;return tr[i].map((v,j)=>v+(tr[i+1][j]-v)*k);}
  function box(id,b){const a=detect.querySelector(id),r=a.querySelector('rect'),t=a.querySelector('text'),[x,y,w,h]=b;for(const [k,v] of Object.entries({x,y,width:w,height:h}))r.setAttribute(k,v);t.setAttribute('x',x);t.setAttribute('y',y-15);t.querySelectorAll('tspan').forEach(s=>s.setAttribute('x',x));}
- function tick(now){requestAnimationFrame(tick);if(!visible||now-last<45)return;let dt=last?Math.min((now-last)/1000,.1):0;last=now;let t=(now-start)/1000, p=Math.min(t/6,1), v=Math.round(58-9*p+2*Math.sin(t));speed.textContent=v;rpm.textContent=(4.5-.7*p+.15*Math.sin(t)).toFixed(1);dist.textContent=Math.round(80-28*p);arc.style.strokeDasharray=(v*ARC_PER_KMH)+' 570';
+ function tick(now){requestAnimationFrame(tick);if(!visible||now-last<45)return;let dt=last?Math.min((now-last)/1000,.1):0;last=now;let t=(now-start)/1000, p=Math.min(t/6,1), v=Math.round(58-9*p+2*Math.sin(t));
  if(step==='home'){counts[0].textContent=24;counts[1].textContent=6;counts[2].textContent=2;}
  if(step==='ecology'){let q=Math.min(.6+t*.035,.94),pt=path.getPointAtLength(len*q);progress.textContent=Math.round(q*100)+'%';path.style.strokeDashoffset=len*(1-q);car.setAttribute('cx',pt.x);car.setAttribute('cy',pt.y);}
  if(step==='patrol'){if(running)elapsed+=dt;clock.textContent=[Math.floor(elapsed/3600),Math.floor(elapsed/60)%60,Math.floor(elapsed)%60].map(x=>String(x).padStart(2,'0')).join(':');}
