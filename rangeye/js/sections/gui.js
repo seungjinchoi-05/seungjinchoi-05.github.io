@@ -124,9 +124,31 @@ window.RANGEYE.register('gui', function (section, R) {
 
   /* ---------- 타임라인 ---------- */
   var tl = gsap.timeline({ paused: true, onUpdate: function () { setActive(stepAt(tl.time())); } });
+  /* 차량 내부 목업(cabin.webp 2048×1156 → 폭 1920, top 62)
+     목업 디스플레이의 검은 화면 영역(1920 기준 x 62.81–1856.25, 세로 중심 587.34)에
+     GUI 스크린(3185×597, 베젤 안 24,23)이 항상 겹치도록, 디스플레이 상태에서 목업 transform 을 계산
+     → 줌 아웃 내내 목업 디스플레이와 GUI 의 크기·위치가 일치 */
   var cabin = section.querySelector('[data-gui-after]');
+  var bezel = display.querySelector('.gui-display__bezel');
+  var CABIN = { top: 62, screenL: 62.81, screenW: 1793.44, screenCY: 587.34 };
+  function cabinFor(d) {
+    var s = 3185 * d.scale / CABIN.screenW;
+    return {
+      x: 270 + d.x + 24 * d.scale - CABIN.screenL * s,
+      y: 415 + d.y + (23 + 597 / 2) * d.scale - CABIN.top - CABIN.screenCY * s,
+      scale: s
+    };
+  }
+  // 최종 목업 배치: 목업 0.7배(사용자 지정 크기) 기준으로 GUI 위치를 역산
+  var MOCKUP_S = 0.7;
+  var mockS = CABIN.screenW * MOCKUP_S / 3185;
+  STATE.mockup = {
+    scale: mockS,
+    x: (960 * (1 - MOCKUP_S) + CABIN.screenL * MOCKUP_S) - 24 * mockS - 270,
+    y: (CABIN.top + (625.55 - CABIN.top) * (1 - MOCKUP_S) + CABIN.screenCY * MOCKUP_S) - 415 - (23 + 597 / 2) * mockS
+  };
   cabin.hidden = false;
-  gsap.set(cabin,{autoAlpha:0,scale:1.65,transformOrigin:'50% 52%'});
+  gsap.set(cabin, Object.assign({ autoAlpha: 0, transformOrigin: '0 0' }, cabinFor(STATE.wildlife)));
   var MOVE = 'power1.inOut';
   tl.addLabel('cluster', 0)
     // 01 유지 1.2 → 02 로 수평 이동 1.4
@@ -144,9 +166,12 @@ window.RANGEYE.register('gui', function (section, R) {
     .addLabel('wildlife', 8.6)
     // 05 유지 후 고정 해제
     .addLabel('wildlife-hold', 10)
-     .to(cabin,{autoAlpha:1,scale:.70,duration:1.8,ease:MOVE},10)
-    .to(display,{x:320-270,y:506-415,scale:1280/3233,duration:1.8,ease:MOVE},10)
-    .to(section.querySelector('.gui__copy'),{autoAlpha:0,duration:.5},10)
+    // 05 → 차량 내부 목업: GUI 와 목업이 같은 비율로 함께 줌 아웃, GUI 베젤은 목업 디스플레이 테두리로 교체
+    .to(display, { x: STATE.mockup.x, y: STATE.mockup.y, scale: STATE.mockup.scale, duration: 1.8, ease: MOVE }, 10)
+    .to(cabin, Object.assign({ duration: 1.8, ease: MOVE }, cabinFor(STATE.mockup)), 10)
+    .to(cabin, { autoAlpha: 1, duration: 0.9, ease: 'none' }, 10)
+    .to(bezel, { autoAlpha: 0, duration: 0.9, ease: 'none' }, 10.3)
+    .to(section.querySelector('.gui__copy'), { autoAlpha: 0, duration: .5 }, 10)
     .addLabel('mockup',11.8)
     .set({}, {}, 13);
 

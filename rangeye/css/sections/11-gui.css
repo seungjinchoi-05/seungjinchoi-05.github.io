@@ -41,5 +41,8 @@
 
 /* GSAP 미로드 시: 01 상태 그대로 노출 */
 .no-js .gui-screen[data-screen="cluster"],.no-js .gui-screen[data-screen="home"]{opacity:1;visibility:visible}
-.live-num{font-family:var(--f-suit),sans-serif;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;pointer-events:none!important;font-weight:500}
-.live-svg,.live-fg,.live-video,.live-dot,.live-note{pointer-events:none!important}.live-video{object-fit:fill}.live-fg{object-fit:fill}.live-dot{border-radius:50%;background:#BFF634;animation:live-pulse 1.6s infinite}.live-hit{border:0;background:transparent;cursor:pointer;border-radius:12px}.live-hit:hover,.live-hit:focus-visible{outline:3px solid #BFF634;outline-offset:-3px;background:#bff6340b}.live-note{font:36px var(--f-suit),sans-serif;color:#BFF634;text-align:center}.live-note:empty{display:none}@keyframes live-pulse{50%{opacity:.2}}.gui__after{z-index:0}.gui-display{z-index:1}.gui__copy{z-index:2}.gui__after img{width:100%;height:auto;display:block}.gui__after{top:62px;height:auto}
+.live-num{font-family:"Urbanist",var(--f-suit),sans-serif;line-height:1;white-space:nowrap;pointer-events:none!important;font-weight:400}
+.live-svg,.live-fg,.live-video,.live-dot,.live-note{pointer-events:none!important}.live-video{object-fit:cover}.live-fg{object-fit:fill}.live-dot{border-radius:50%;background:#BFF634;animation:live-pulse 1.6s infinite}.live-hit{border:0;background:transparent;cursor:pointer;border-radius:12px}.live-hit:hover,.live-hit:focus-visible{outline:3px solid #BFF634;outline-offset:-3px;background:#bff6340b}.live-note{font:36px var(--f-suit),sans-serif;color:#BFF634;text-align:center}.live-note:empty{display:none}@keyframes live-pulse{50%{opacity:.2}}.gui__after{z-index:0}.gui-display{z-index:1}.gui__copy{z-index:2}.gui__after img{width:100%;height:auto;display:block}.gui__after{top:62px;height:auto}
+/* 큰 숫자(속도·평균 활동량): 원본 GUI 숫자 폭에 맞춘 굵기·자간 */
+.live-num--big{font-weight:700;transform:scaleX(1.187);transform-origin:0 50%}
+.live-num--speed{text-align:center;transform:scaleX(1.226);transform-origin:50% 50%}
