@@ -1,0 +1,84 @@
+/* 프로젝트 상세 공통 — 피그마 포폴 보드 「Frame 91」(250:2357)·「Frame 92」(250:2772)
+   1920 프레임 좌표를 --u(=1px@1920)로 옮깁니다. 1200px 미만에서는 위에서 아래로 쌓는 흐름으로 바꿉니다.
+   요소 위치: <el class="at" style="--x:180;--y:142;--w:700"> */
+:root{
+  --u:calc(min(100vw,1920px) / 1920);
+  --pre:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --body:"Noto Sans","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --eyebrow:#99a512;
+  --ink:#040b1a;
+  --ease:cubic-bezier(.42,0,.58,1);   /* 피그마 EASE_IN_AND_OUT */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--pre);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;z-index:100;left:12px;top:12px;padding:10px 14px;background:#fff;color:#000;font-size:14px;transform:translateY(-200%);transition:transform .2s}
+.skip:focus{transform:none}
+
+/* 섹션: 배경은 화면 전체, 내용은 1920 캔버스 */
+.dp-sec{position:relative;overflow:hidden;background:var(--bg,#fff)}
+.dp-canvas{position:relative;max-width:1920px;height:calc(var(--h) * var(--u));margin:0 auto}
+.at{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u))}
+
+/* 타이포 — 피그마 텍스트 스타일 */
+.dp-eyebrow{font:400 max(11px,calc(15 * var(--u)))/normal var(--pre);color:var(--eyebrow);white-space:nowrap}
+.dp-h2{font:500 max(24px,calc(48 * var(--u)))/calc(65 / 48) var(--pre);letter-spacing:.01em;color:var(--ink)}
+.dp-h3{font:700 max(15px,calc(26 * var(--u)))/1.4 var(--pre);letter-spacing:.01em;color:rgba(0,0,0,.8)}
+.dp-p{font:400 max(13px,calc(20 * var(--u)))/calc(32 / 20) var(--body);letter-spacing:.01em;color:rgba(0,0,0,.75);text-align:justify}
+.dp-p--30{line-height:1.5}
+.dp-hero-title{font:500 calc(var(--fs) * var(--u))/1 var(--pre);letter-spacing:.01em;color:#fff;white-space:nowrap}
+
+/* 히어로 좌상단 WORK 복귀 */
+.dp-back{position:absolute;z-index:5;left:calc(180 * var(--u));top:0;display:flex;align-items:center;justify-content:center;gap:10px;width:max(150px,calc(283 * var(--u)));height:max(52px,calc(87 * var(--u)));background:#0f0f0f;color:#e5e5e5;font:500 max(12px,calc(16 * var(--u)))/1 var(--pre);letter-spacing:.14em;transition:background .3s var(--ease),color .3s var(--ease)}
+.dp-back svg{width:max(14px,calc(20 * var(--u)));height:auto;transition:transform .3s var(--ease)}
+.dp-back:hover,.dp-back:focus-visible{background:#fff;color:#000}
+.dp-back:hover svg{transform:translateX(-4px)}
+
+/* 맨 위로 */
+.dp-top{position:fixed;z-index:30;right:max(16px,calc(105 * var(--u)));bottom:max(16px,calc(60 * var(--u)));display:grid;place-items:center;width:max(44px,calc(64 * var(--u)));height:max(44px,calc(64 * var(--u)));border:1px solid #000;border-radius:50%;background:#fff;color:#000;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s var(--ease),visibility .3s,background .2s,color .2s}
+.dp-top.is-on{opacity:1;visibility:visible;transform:none}
+.dp-top:hover{background:#000;color:#fff}
+.dp-top svg{width:46%;height:auto}
+
+/* 호버 변형(피그마 CHANGE_TO · Smart animate): 같은 자리의 두 상태를 겹쳐 교차 전환 */
+.morph{position:relative;display:block}
+.morph>img{width:100%;height:auto}
+.morph>img+img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity var(--dur,.3s) var(--ease)}
+.morph:hover>img+img,.morph:focus-visible>img+img,.morph.is-on>img+img{opacity:1}
+
+/* 이미지 교체(타이머·클릭): 교체 이미지가 있을 때만 detail.js가 켭니다 */
+.swap{position:relative;display:block;overflow:hidden}
+.swap>img{width:100%;height:100%;object-fit:cover}
+.swap>img[data-alt]{position:absolute;inset:0;opacity:0;transition:opacity var(--dur,.8s) var(--ease)}
+.swap.is-alt>img[data-alt]{opacity:1}
+button.swap[data-ready]{cursor:pointer}
+button.swap:not([data-ready]){cursor:default}
+.at.morph,.at.swap{position:absolute}
+
+/* ── 1200px 미만: 쌓는 흐름 ── */
+@media (max-width:1199px){
+  .dp-canvas{height:auto;display:flex;flex-direction:column;align-items:flex-start;padding:88px 7vw;gap:20px}
+  .at{position:static;left:auto;top:auto;width:auto;max-width:100%}
+  .at.morph,.at.swap{position:relative;left:auto;top:auto}
+  .dp-eyebrow{font-size:13px}
+  .dp-h2{font-size:clamp(26px,4.2vw,40px);margin-bottom:24px}
+  .dp-h3{font-size:clamp(18px,2.4vw,22px);margin-top:20px}
+  .dp-p{font-size:clamp(15px,1.9vw,17px);line-height:1.75;max-width:720px}
+  .dp-hero-title{white-space:normal;text-shadow:0 2px 28px rgba(0,0,0,.55)}
+  .dp-back{left:7vw}
+}
+@media (max-width:640px){
+  .dp-canvas{padding:68px 22px}
+  .dp-p{text-align:left}
+  .dp-top{right:16px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

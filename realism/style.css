@@ -1,0 +1,90 @@
+/* 실사의 위력 — 피그마 「Frame 92」(250:2772 · 1920 × 7957). 공통 규칙은 ../assets/detail.css */
+
+/* 표지 */
+.rl-hero__art{height:auto}
+.rl-hero__sub{z-index:2;font:300 max(13px,calc(24 * var(--u)))/1.18 var(--pre);letter-spacing:.45em;color:#e5e5e5;white-space:nowrap}
+.rl-hero__title{z-index:2}
+
+/* 컨셉 도출 과정 — 원 4개 (Component 17: 호버 시 Smart animate 0.5s) */
+.rl-keys{margin:0;padding:0;list-style:none}
+.rl-key{position:absolute;left:calc(var(--x) * var(--u));top:calc(342 * var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(24 * var(--u));width:calc(363 * var(--u));aspect-ratio:1;border:2px solid rgba(0,0,0,.2);border-radius:50%;background:rgba(238,238,238,0);text-align:center;cursor:default;transition:background-color .5s var(--ease),color .5s var(--ease)}
+.rl-key__label{font:300 max(11px,calc(20 * var(--u)))/1.4 var(--pre);letter-spacing:.01em;color:rgba(0,0,0,.5);transition:color .5s var(--ease)}
+.rl-key__name{font:600 max(13px,calc(24 * var(--u)))/1.4 var(--pre);letter-spacing:.01em;color:#100202;transition:color .5s var(--ease),font-size .5s var(--ease)}
+.rl-key:hover,.rl-key:focus-visible,.rl-key.is-on{background:#eee}
+.rl-key:focus-visible{outline:2px solid #000;outline-offset:4px}
+.rl-key--d{border:1px solid #8a8a8a;background:rgba(67,67,67,0)}
+.rl-key--d .rl-key__label{color:#565656}
+.rl-key--d .rl-key__name{font-weight:700}
+.rl-key--d:hover,.rl-key--d:focus-visible,.rl-key--d.is-on{background:#434343}
+.rl-key--d:hover .rl-key__label,.rl-key--d:focus-visible .rl-key__label,.rl-key--d.is-on .rl-key__label,
+.rl-key--d:hover .rl-key__name,.rl-key--d:focus-visible .rl-key__name,.rl-key--d.is-on .rl-key__name{color:#fff}
+.rl-key--d:hover .rl-key__name,.rl-key--d:focus-visible .rl-key__name,.rl-key--d.is-on .rl-key__name{font-size:max(14px,calc(26 * var(--u)))}
+
+/* 디자인 컨셉 — 손 사진(투명도 60%) 위 rgba(40,40,40,.63) */
+.rl-concept{background:#fff}
+.rl-concept__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.rl-concept::after{content:"";position:absolute;inset:0;background:rgba(40,40,40,.63)}
+.rl-concept .dp-canvas{z-index:1}
+.rl-concept .dp-h2{color:#fff}
+.rl-concept .dp-h3{color:rgba(255,255,255,.8)}
+.rl-concept .dp-p{color:rgba(255,255,255,.75)}
+
+/* AI 시각화 */
+.rl-ai__ref{height:auto}
+
+/* 서체 */
+.rl-font__mark{--dur:.5s;cursor:pointer}
+.rl-font__mark>img{width:calc(622 / 619 * 100%);max-width:none;margin:-0.16% 0 0 -0.16%}
+
+/* 타이포메세지와 표현 — 포스터 (Component 22·24: 클릭 시 교체) */
+.rl-poster{--dur:.5s;aspect-ratio:713 / 1009;background:#ddd}
+.rl-poster:focus-visible{outline:2px solid #000;outline-offset:6px}
+.rl-series__cap{font:700 max(15px,calc(24 * var(--u)))/1.4 var(--pre);letter-spacing:.01em;color:rgba(0,0,0,.8)}
+.rl-series__cap--b{text-align:right}
+.rl-prompt{letter-spacing:-.03em}
+
+/* ── 1200px 미만 ── */
+@media (max-width:1199px){
+  .rl-hero .dp-canvas{min-height:max(620px,100svh);height:auto;justify-content:flex-end;gap:8px}
+  .rl-hero__art{position:absolute;right:-8vw;top:60px;width:min(72vw,640px)}
+  .rl-hero__sub{text-shadow:0 1px 16px rgba(0,0,0,.6)}
+  .rl-hero__sub{position:relative;font-size:clamp(12px,2.2vw,20px);letter-spacing:.35em}
+  .rl-hero__title{position:relative;font-size:clamp(56px,12vw,110px);margin-bottom:6vh}
+
+  .rl-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%}
+  .rl-key{position:static;width:auto;gap:10px;padding:8px}
+  .rl-key__label{font-size:clamp(10px,1.5vw,15px)}
+  .rl-key__name{font-size:clamp(13px,1.9vw,19px)}
+  .rl-key--d:hover .rl-key__name,.rl-key--d.is-on .rl-key__name{font-size:clamp(14px,2vw,20px)}
+
+  .rl-concept .dp-canvas{min-height:520px}
+  .rl-ai__ref,.rl-font__mark{width:min(100%,620px);margin:18px 0}
+  .rl-ai .rl-ai__ref{align-self:flex-end;margin-right:-7vw}
+
+  .rl-series .dp-canvas{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:14px 5vw;
+    grid-template-areas:"e e" "h h" "pa ph" "pa pt" "ca ." "qh pb" "qt pb" ". cb"}
+  .rl-series .dp-eyebrow{grid-area:e}.rl-series .dp-h2{grid-area:h}
+  .rl-poster{grid-area:pa;width:100%}
+  .rl-poster--b{grid-area:pb;margin-top:48px}
+  .rl-series__cap{grid-area:ca}
+  .rl-series__cap--b{grid-area:cb;text-align:right}
+  .rl-prompt-h{grid-area:ph;margin-top:0;align-self:end}
+  .rl-prompt{grid-area:pt;width:auto}
+  .rl-prompt-h--b{grid-area:qh;margin-top:48px;align-self:end}
+  .rl-prompt--b{grid-area:qt;align-self:end}
+}
+@media (max-width:760px){
+  .rl-keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .rl-series .dp-canvas{display:flex}
+  .rl-series .rl-poster{max-width:460px}
+  .rl-series .rl-prompt-h,.rl-series .rl-prompt{align-self:auto}
+  .rl-series .rl-prompt-h{margin-top:12px}
+  .rl-series__cap--b{order:1;text-align:left}
+  .rl-poster--b{margin-top:36px}
+  .rl-prompt-h--b{order:2;margin-top:12px}
+  .rl-prompt--b{order:3}
+}
+@media (max-width:640px){
+  .rl-hero__art{width:108vw;right:-24vw;top:70px}
+  .rl-ai .rl-ai__ref{margin-right:-22px}
+}
