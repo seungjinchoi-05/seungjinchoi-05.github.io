@@ -23,6 +23,9 @@ window.RANGEYE.register('gui-live', function (section, R) {
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
+  // 검수용 정지 화면 (?static=1): Figma 비교 시 인터랙션 초기 상태를 적용하지 않음
+  if (/[?&]static=1/.test(location.search)) return {};
+
   /* ---------- SVG 경로(M/C/L) → 길이 기준 샘플 (방향키 이동·회전, 경로 분할에 공용) ---------- */
   function Poly(d) {
     var nums = d.match(/-?\d*\.?\d+(?:e-?\d+)?/gi).map(Number), cmds = d.match(/[MCL]/gi), pts = [], i = 0, x = 0, y = 0;
@@ -273,14 +276,46 @@ window.RANGEYE.register('gui-live', function (section, R) {
       if (p !== lastPct && pct) { pct.textContent = p + '%'; lastPct = p; }
       if (bar) bar.style.width = (235.2 + 199.8 * s).toFixed(2) + 'px';
     }
-    var NAV0 = 0.4 + 0.45 * 3 + 0.7, NAV = 11;
+    /* 왼쪽 WAYPOINTS 카드 1→4: 지도 웨이포인트가 나타나는 순간 같은 번호의 카드가 Figma 활성 스타일(613:2373)로 전환
+       이전 카드 = 완료, 현재 = 진행 중, 이후 = 대기 (Figma 비활성/활성 변형의 크기·폰트·컬러 그대로) */
+    var CARD = ['613:2372', '613:2373', '613:2374', '613:2375'].map(function (id) {
+      var c = byN(sc, id), I = function (k) { return byN(sc, 'I' + id + ';' + k); };
+      if (!c) return null;
+      c.setAttribute('data-eco-wp', '');
+      var st = I('226:235'); if (st) { st.style.width = 'auto'; }
+      return { el: c, inner: I('226:232'), row: I('233:300'), title: I('226:233'), status: st, sub: I('226:234'), dot: I('226:231') };
+    }).filter(Boolean);
+    var DOT_ON = '<circle cx="7" cy="7" fill="#BFF634" r="7"></circle><circle cx="7" cy="7" r="4.5" stroke="#5CDEA1" stroke-opacity="0.3" stroke-width="5"></circle>';
+    var DOT_OFF = '<circle cx="7" cy="7" fill="white" fill-opacity="0.35" r="7"></circle>';
+    var counter = byN(sc, '613:2370'); if (counter) counter.style.width = 'auto';
+    var lastK = null;
+    function setCard(k) {
+      if (k === lastK) return; lastK = k;
+      CARD.forEach(function (c, i) {
+        var on = i === k, cs = c.el.style;
+        cs.height = on ? '102px' : '95px'; cs.opacity = on ? '1' : '0.7';
+        cs.background = on ? '#064911' : 'rgba(6,73,17,0)';
+        cs.borderStyle = 'solid'; cs.borderWidth = on ? '1px' : '0px'; cs.borderColor = on ? 'rgba(107,222,92,0.8)' : 'rgba(107,222,92,0)';
+        if (c.inner) c.inner.style.height = on ? '72px' : '67px';
+        if (c.row) { c.row.style.width = on ? '371px' : '373px'; c.row.style.height = on ? '39px' : '36px'; }
+        if (c.title) { c.title.style.fontSize = on ? '30px' : '28px'; c.title.style.height = on ? '39px' : '36px'; }
+        if (c.sub) { c.sub.style.fontSize = on ? '24px' : '22px'; c.sub.style.height = on ? '31px' : '29px'; c.sub.style.width = on ? '371px' : '373px'; }
+        if (c.status) { c.status.textContent = i < k ? '완료' : on ? '진행 중' : '대기'; c.status.style.color = on ? '#bff634' : 'rgba(242,245,240,0.5)'; }
+        if (c.dot) c.dot.innerHTML = on ? DOT_ON : DOT_OFF;
+      });
+      if (counter) counter.textContent = Math.max(0, k + 1) + ' / 4';
+    }
+    var WP_GAP = 0.8, NAV0 = 0.4 + WP_GAP * 3 + 0.8, NAV = 11;
     return {
       reset: function () {
         WP.forEach(function (els) { els.forEach(function (e) { e.style.opacity = 0; }); });
+        lastK = null; setCard(-1);
         ang = phi0; setS(0);
       },
       tick: function (t) {
-        WP.forEach(function (els, i) { var on = t >= 0.4 + 0.45 * i; els.forEach(function (e) { e.style.opacity = on ? '' : 0; }); });
+        var k = -1;
+        WP.forEach(function (els, i) { var on = t >= 0.4 + WP_GAP * i; if (on) k = i; els.forEach(function (e) { e.style.opacity = on ? '' : 0; }); });
+        setCard(k);
         if (t >= NAV0) setS(ease((t - NAV0) / NAV));
         return t > NAV0 + NAV + 0.1;
       }
@@ -388,10 +423,47 @@ window.RANGEYE.register('gui-live', function (section, R) {
       return out;
     }
     function txt(el, k, v) { if (el && last[k] !== v) { el.textContent = v; last[k] = v; } }
+
+    /* 그리기: 실선 · 도트라인 · 하단 그라데이션 영역을 하나의 클립(같은 x)으로 왼쪽 → 오른쪽 공개,
+       데이터 포인트·툴팁은 공개 선이 지나갈 때 순서대로 등장, 평균 활동량은 공개 진행에 맞춰 증가 */
+    var NS = 'http://www.w3.org/2000/svg', X0 = 397, GW = 1384;
+    var defs = $(svg, 'defs') || svg.insertBefore(document.createElementNS(NS, 'defs'), svg.firstChild);
+    var cp = document.createElementNS(NS, 'clipPath'); cp.setAttribute('id', 'wl-draw'); cp.setAttribute('clipPathUnits', 'userSpaceOnUse');
+    var cr = document.createElementNS(NS, 'rect'); /* 클립 좌표 = 곡선 그룹(translate 397) 내부 좌표 */ cr.setAttribute('x', -12); cr.setAttribute('y', -50); cr.setAttribute('height', 700); cr.setAttribute('width', 0);
+    cp.appendChild(cr); defs.appendChild(cp);
+    [avg.parentNode, need.parentNode].forEach(function (gEl) { if (gEl && gEl !== svg) gEl.setAttribute('clip-path', 'url(#wl-draw)'); });
+    pts.forEach(function (p) { p.el.style.transition = 'opacity .4s ease'; p.cx = +p.el.getAttribute('cx'); });
+    if (tip) tip.style.transition = 'opacity .4s ease';
+    var DRAW0 = 0.3, DRAW = 2.8;
+    function reveal(r) {
+      var x = X0 + GW * r;
+      cr.setAttribute('width', (r >= 1 ? GW + 40 : GW * r + 12).toFixed(1));
+      pts.forEach(function (p) { p.el.style.opacity = x >= p.cx ? '' : 0; if (p.set === 'need' && tip) tip.style.opacity = x >= p.cx ? '' : 0; });
+    }
+
+    /* 관리 개체 목록: 상태 게이지 4개가 시간차로 차오르고, 카드의 수치(체온·심박)가 게이지와 같은 진행값으로 변화 */
+    var BARS = [['613:3005', '613:3006', '613:2921'], ['613:3098', '613:3099', '613:3014'], ['613:3191', '613:3192', '613:3107'], ['613:3284', '613:3285', '613:3200']]
+      .map(function (ids) {
+        var fill = byN(sc, ids[0]), dark = byN(sc, ids[1]), label = byN(sc, ids[2]);
+        if (!fill) return null;
+        var w = parseFloat(fill.style.width), text = label ? label.textContent : '', m = text.match(/\d+(?:\.\d+)?/);
+        return { fill: fill, dark: dark, w: w, gap: dark ? w - parseFloat(dark.style.left) : 10, label: label, text: text,
+                 num: m ? { at: m.index, s: m[0], v: parseFloat(m[0]), dp: (m[0].split('.')[1] || '').length } : null };
+      }).filter(Boolean);
+    function bars(t) {
+      BARS.forEach(function (b, i) {
+        var k = ease((t - 0.3 - 0.45 * i) / 1.2), w = b.w * k;
+        b.fill.style.width = w.toFixed(1) + 'px';
+        if (b.dark) b.dark.style.left = (w - b.gap).toFixed(1) + 'px';
+        if (b.num && b.label) txt(b.label, 'bar' + i, b.text.slice(0, b.num.at) + (b.num.v * k).toFixed(b.num.dp) + b.text.slice(b.num.at + b.num.s.length));
+      });
+    }
     return {
       reset: function () { this.tick(0); },
       tick: function (t) {
-        var dA = offsets(t, 9, 0), dB = offsets(t, 7, 2);
+        var r = ease((t - DRAW0) / DRAW), tm = Math.max(0, t - DRAW0 - DRAW);
+        reveal(r); bars(t);
+        var dA = offsets(tm, 9, 0), dB = offsets(tm, 7, 2);
         var a = build(A, dA);
         avg.setAttribute('d', a);
         area.setAttribute('d', a + ' ' + areaTail.replace(/L 0 [-\d.]+ Z$/, 'L 0 ' + (A.m[1] + dA[0]).toFixed(2) + ' Z'));
@@ -399,7 +471,7 @@ window.RANGEYE.register('gui-live', function (section, R) {
         pts.forEach(function (p) { p.el.setAttribute('cy', (p.cy + (p.set === 'avg' ? dA : dB)[p.i]).toFixed(2)); });
         var mA = dA.reduce(function (x, y) { return x + y; }, 0) / N, mB = dB.reduce(function (x, y) { return x + y; }, 0) / N, b11 = dB[11];
         if (tip) tip.style.transform = 'translateY(' + b11.toFixed(2) + 'px)';
-        txt(nums.avg, 'avg', String(Math.round(58 - mA * 0.45)));
+        txt(nums.avg, 'avg', String(Math.round((58 - mA * 0.45) * r)));
         txt(nums.normal, 'normal', Math.round(64 - mA * 0.5) + '%');
         txt(nums.needv, 'needv', Math.round(31 - mB * 0.5) + '%');
         txt(nums.low, 'low', Math.round(18 + b11 * 0.6) + '%');
@@ -422,7 +494,7 @@ window.RANGEYE.register('gui-live', function (section, R) {
   var all = [seq01, seq05, eco, patrol, graph].filter(Boolean);
   all.forEach(function (s) { s.state = 'idle'; s.t = 0; });
   // 시작 전 상태: 01 = 정차·카드 숨김, 03 = 웨이포인트 숨김, 04 = 방향키 감시초소 A
-  if (!R.reducedMotion) { seq01.reset(); eco && eco.reset(); patrol && patrol.reset(); }
+  if (!R.reducedMotion) { seq01.reset(); eco && eco.reset(); patrol && patrol.reset(); graph && graph.reset(); }
 
   var visible = false, step = g.getActive(), leftAt = {};
   function activate(name) {
