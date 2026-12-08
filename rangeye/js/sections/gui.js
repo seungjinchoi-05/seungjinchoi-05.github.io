@@ -168,6 +168,10 @@ window.RANGEYE.register('gui', function (section, R) {
     .to([screens['wildlife-detect'], screens.wildlife], { autoAlpha: 1, duration: 0.6, ease: 'none' }, 7.2)
     .fromTo(bg05, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: 'none', immediateRender: false }, 7.2)
     .addLabel('wildlife', 8.6)
+    // 성능: 새 화면이 완전히 덮은 이전 센터페시아 화면은 숨김(배경 블러가 겹쳐 계산되며 스크롤이 버벅이던 원인)
+    .set(screens.home, { autoAlpha: 0 }, 4.32)
+    .set(screens.ecology, { autoAlpha: 0 }, 6.02)
+    .set([screens.patrol, screens.cluster], { autoAlpha: 0 }, 7.82)
     // 05 유지 후 고정 해제
     .addLabel('wildlife-hold', 10)
     // 05 → 차량 내부 목업: GUI 와 목업이 같은 비율로 함께 줌 아웃, GUI 베젤은 목업 디스플레이 테두리로 교체
@@ -191,32 +195,6 @@ window.RANGEYE.register('gui', function (section, R) {
     scrub: 1
   });
 
-  /* ---------- 화면별 인터랙션 대기(gate) ----------
-     gui-live.js 가 setGate(t) 로 '아직 인터랙션이 끝나지 않은 화면'의 다음 전환 시작 시간을 알려 주면,
-     그 지점보다 아래로는 스크롤이 내려가지 않음(위로는 언제든 가능). setGate(null) = 해제 */
-  var gateT = null;
-  function gateY() { return st.start + (st.end - st.start) * (gateT / tl.duration()); }
-  function gated() { return gateT != null && window.scrollY >= gateY() - 2; }
-  function blockDown(e) { if (gated()) { e.preventDefault(); clampGate(); } }
-  function clampGate() {
-    if (gateT == null) return;
-    var y = gateY(), over = window.scrollY - y;
-    // 화면 1.5배 이상 한 번에 넘어간 경우(새로고침 위치 복원 등)는 막지 않음
-    if (over > 0.5 && over < window.innerHeight * 1.5) window.scrollTo({ top: y, behavior: 'instant' });
-  }
-  window.addEventListener('wheel', function (e) { if (e.deltaY > 0) blockDown(e); }, { passive: false });
-  var touchY = null;
-  window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchmove', function (e) {
-    var y = e.touches[0].clientY;
-    if (touchY != null && y < touchY) blockDown(e);
-    touchY = y;
-  }, { passive: false });
-  window.addEventListener('keydown', function (e) {
-    if (/^(ArrowDown|PageDown|End| |Spacebar)$/.test(e.key) && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) blockDown(e);
-  });
-  window.addEventListener('scroll', clampGate, { passive: true });
-
   return {
     timeline: tl,
     scrollTrigger: st,
@@ -232,8 +210,6 @@ window.RANGEYE.register('gui', function (section, R) {
       if (t == null) return;
       window.scrollTo({ top: st.start + (st.end - st.start) * (t / tl.duration()), behavior: 'smooth' });
     },
-    /** 인터랙션 대기: t(타임라인 시간)보다 아래로 스크롤 금지, null = 해제 */
-    setGate: function (t) { if (t !== gateT) { gateT = t; clampGate(); } },
     /** 타임라인을 확장한 뒤 호출: 고정 구간 길이 재계산 */
     refresh: function () { setPin(); ScrollTrigger.refresh(); }
   };
