@@ -42,7 +42,7 @@ window.RANGEYE.register('gui', function (section, R) {
   var STATE = {
     cluster:  { x: 0, y: 0, scale: 1 },                         // 591:3385  bezel 270,415  3233×643
     home:     { x: -1616, y: 0, scale: 1 },                     // 687:606  bezel -1346,415 3233×643 (크기 유지, 수평 이동만)
-    wildlife: { x: 0, y: 138, scale: 1380 / 3233 }              // 전체 GUI: 폭 1380(270–1650), 세로 중심 y≈690(텍스트 아래 영역 중앙)
+    wildlife: { x: -240, y: 124, scale: 1860 / 3233 }            // 전체 GUI: 폭 1860(30–1890) — 와이드 디스플레이가 화면 가로를 거의 채움, 5760×1080 비율 유지
   };
 
   // 단계별 활성 화면 컨테이너
@@ -139,14 +139,17 @@ window.RANGEYE.register('gui', function (section, R) {
       scale: s
     };
   }
-  // 최종 목업 배치: 목업 0.7배(사용자 지정 크기) 기준으로 GUI 위치를 역산
-  var MOCKUP_S = 0.7;
+  // 최종 목업 배치: 차량 내부 레퍼런스처럼 목업 디스플레이가 화면 가로를 거의 채우도록(목업 1배 = 화면 폭),
+  // 목업 화면 중심을 (960, MOCKUP_CY) 에 두고 GUI 위치를 역산
+  var MOCKUP_S = 1, MOCKUP_CY = 655;
   var mockS = CABIN.screenW * MOCKUP_S / 3185;
   STATE.mockup = {
     scale: mockS,
-    x: (960 * (1 - MOCKUP_S) + CABIN.screenL * MOCKUP_S) - 24 * mockS - 270,
-    y: (CABIN.top + (625.55 - CABIN.top) * (1 - MOCKUP_S) + CABIN.screenCY * MOCKUP_S) - 415 - (23 + 597 / 2) * mockS
+    x: (960 - CABIN.screenW * MOCKUP_S / 2) - 24 * mockS - 270,
+    y: MOCKUP_CY - 415 - (23 + 597 / 2) * mockS
   };
+  // 05 Wildlife 섹션 배경 그라데이션 (sticky 화면 전체, GUI 카드·클러스터에는 적용 안 함)
+  var bg05 = section.querySelector('[data-gui-bg05]');
   cabin.hidden = false;
   gsap.set(cabin, Object.assign({ autoAlpha: 0, transformOrigin: '0 0' }, cabinFor(STATE.wildlife)));
   var MOVE = 'power1.inOut';
@@ -163,6 +166,7 @@ window.RANGEYE.register('gui', function (section, R) {
     // 04 유지 1.2 → 05 줌 아웃 + 클러스터/센터페시아 화면 전환
     .to(display, { x: STATE.wildlife.x, y: STATE.wildlife.y, scale: STATE.wildlife.scale, duration: 1.4, ease: MOVE }, 7.2)
     .to([screens['wildlife-detect'], screens.wildlife], { autoAlpha: 1, duration: 0.6, ease: 'none' }, 7.2)
+    .fromTo(bg05, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: 'none', immediateRender: false }, 7.2)
     .addLabel('wildlife', 8.6)
     // 05 유지 후 고정 해제
     .addLabel('wildlife-hold', 10)
