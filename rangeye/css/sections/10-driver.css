@@ -1,4 +1,4 @@
-/* 10 DRIVER INFORMATION — Figma 683:723 › 551:3188 (1920×1208)
+/* 10 DRIVER INFORMATION — Figma 687:618 › 551:3188 (1920×1208)
    Day / Night 이미지 비교 슬라이더: 이미지 크기·위치 고정, 노출 영역(clip)만 변경 */
 .driver{height:1208px;background:var(--c-black)}
 .driver__title{left:270px;top:254px;width:1380px;color:#fff}
@@ -13,9 +13,9 @@
 .compare{left:0;top:604px;width:1920px;height:361px;border-radius:10.8px;overflow:hidden;background:#05080e;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .compare__img{position:absolute;left:0;top:0;width:1920px;height:361px;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .compare__day{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
-/* 중앙 구분선(8px, Figma 551:3219) + 원형 드래그 핸들 */
+/* 중앙 구분선(4px, Figma 551:3219) + 원형 드래그 핸들 */
 .compare__handle{position:absolute;top:0;left:var(--pos);width:64px;height:361px;margin-left:-32px;cursor:ew-resize;touch-action:none;outline:none}
-.compare__divider{position:absolute;left:28px;top:0;width:8px;height:361px;background:rgba(194,207,214,.95)}
+.compare__divider{position:absolute;left:30px;top:0;width:4px;height:361px;background:rgba(194,207,214,.95)}
 .compare__knob{position:absolute;left:4px;top:152.5px;width:56px;height:56px;border-radius:50%;background:#000;border:1px solid #fff;display:flex;align-items:center;justify-content:center}
 .compare__handle:focus-visible .compare__knob{box-shadow:0 0 0 2px var(--c-primary)}
 .compare.is-dragging{cursor:ew-resize}

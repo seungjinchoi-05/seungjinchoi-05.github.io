@@ -1,4 +1,4 @@
-/* 11 GUI 소개 — Figma 683:723 (591:3373 Cluster · 591:3398 Home · 598:1196 Ecology Map · 598:1203 Patrol Log · 678:684 Wildlife)
+/* 11 GUI 소개 — Figma 687:618 (591:3373 Cluster · 591:3398 Home · 598:1196 Ecology Map · 598:1203 Patrol Log · 678:684 Wildlife)
    하나의 sticky 구간. 좌표는 피그마 1920×1208 프레임 기준(.gui__frame).
    ※ 높이·세로 위치·배율은 js/sections/gui.js 가 화면 높이에 맞춰 설정 */
 .gui-pin{position:relative;width:1920px;height:1208px;background:var(--c-black)}
