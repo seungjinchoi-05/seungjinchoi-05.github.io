@@ -52,20 +52,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .morph>img+img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity var(--dur,.3s) var(--ease)}
 .morph:hover>img+img,.morph:focus-visible>img+img,.morph.is-on>img+img{opacity:1}
 
-/* 이미지 교체(타이머·클릭): 교체 이미지가 있을 때만 detail.js가 켭니다 */
-.swap{position:relative;display:block;overflow:hidden}
-.swap>img{width:100%;height:100%;object-fit:cover}
-.swap>img[data-alt]{position:absolute;inset:0;opacity:0;transition:opacity var(--dur,.8s) var(--ease)}
-.swap.is-alt>img[data-alt]{opacity:1}
-button.swap[data-ready]{cursor:pointer}
-button.swap:not([data-ready]){cursor:default}
-.at.morph,.at.swap{position:absolute}
+.at.morph{position:absolute}
 
 /* ── 1200px 미만: 쌓는 흐름 ── */
 @media (max-width:1199px){
   .dp-canvas{height:auto;display:flex;flex-direction:column;align-items:flex-start;padding:88px 7vw;gap:20px}
   .at{position:static;left:auto;top:auto;width:auto;max-width:100%}
-  .at.morph,.at.swap{position:relative;left:auto;top:auto}
+  .at.morph{position:relative;left:auto;top:auto}
   .dp-eyebrow{font-size:13px}
   .dp-h2{font-size:clamp(26px,4.2vw,40px);margin-bottom:24px}
   .dp-h3{font-size:clamp(18px,2.4vw,22px);margin-top:20px}
