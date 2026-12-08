@@ -124,6 +124,9 @@ window.RANGEYE.register('gui', function (section, R) {
 
   /* ---------- 타임라인 ---------- */
   var tl = gsap.timeline({ paused: true, onUpdate: function () { setActive(stepAt(tl.time())); } });
+  var cabin = section.querySelector('[data-gui-after]');
+  cabin.hidden = false;
+  gsap.set(cabin,{autoAlpha:0,scale:1.65,transformOrigin:'50% 52%'});
   var MOVE = 'power1.inOut';
   tl.addLabel('cluster', 0)
     // 01 유지 1.2 → 02 로 수평 이동 1.4
@@ -141,7 +144,11 @@ window.RANGEYE.register('gui', function (section, R) {
     .addLabel('wildlife', 8.6)
     // 05 유지 후 고정 해제
     .addLabel('wildlife-hold', 10)
-    .set({}, {}, 10);
+     .to(cabin,{autoAlpha:1,scale:.70,duration:1.8,ease:MOVE},10)
+    .to(display,{x:320-270,y:506-415,scale:1280/3233,duration:1.8,ease:MOVE},10)
+    .to(section.querySelector('.gui__copy'),{autoAlpha:0,duration:.5},10)
+    .addLabel('mockup',11.8)
+    .set({}, {}, 13);
 
   layout();
   setActive('cluster');

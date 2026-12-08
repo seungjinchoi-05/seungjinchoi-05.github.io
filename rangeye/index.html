@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="css/sections/08-color.css?v=20261208.6">
 <link rel="stylesheet" href="css/sections/09-type.css?v=20261208.6">
 <link rel="stylesheet" href="css/sections/10-driver.css?v=20261208.8">
-<link rel="stylesheet" href="css/sections/11-gui.css?v=20261208.8">
+<link rel="stylesheet" href="css/sections/11-gui.css?v=20261208.9">
 </head>
 <body>
 <!-- 1920px 캔버스: 피그마 프레임(Frame 407, 1920×13332) 좌표를 그대로 사용하고 화면 폭에 맞춰 배율 조정 -->
@@ -415,11 +415,12 @@
       </div>
     </div>
     <!-- 추후: 05 이후 차량 내부 목업으로 이어지는 줌 아웃 레이어를 여기에 추가 (js/sections/gui.js 의 EXTEND 참고) -->
-    <div class="gui__after" data-gui-after hidden></div>
+    <div class="gui__after" data-gui-after hidden><img src="assets/img/gui/cabin.webp" alt="RANGEYE 차량 내부"></div>
   </div>
 </section>
 </div>
 
+<div data-section="gui-live" hidden></div>
 </main>
 
 <script src="assets/vendor/gsap.min.js?v=20261208.6" defer></script>
@@ -434,7 +435,8 @@
 <script src="js/sections/color.js?v=20261208.6" defer></script>
 <script src="js/sections/type.js?v=20261208.6" defer></script>
 <script src="js/sections/driver.js?v=20261208.8" defer></script>
-<script src="js/sections/gui.js?v=20261208.8" defer></script>
+<script src="js/sections/gui.js?v=20261208.9" defer></script>
+<script src="js/sections/gui-live.js?v=1" defer></script>
 <script src="js/main.js?v=20261208.6" defer></script>
 </body>
 </html>
