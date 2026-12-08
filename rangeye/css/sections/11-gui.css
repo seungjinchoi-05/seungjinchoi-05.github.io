@@ -1,0 +1,43 @@
+/* 11 GUI 소개 — Figma 683:723 (591:3373 Cluster · 591:3398 Home · 598:1196 Ecology Map · 598:1203 Patrol Log · 678:684 Wildlife)
+   하나의 sticky 구간. 좌표는 피그마 1920×1208 프레임 기준(.gui__frame).
+   ※ 높이·세로 위치·배율은 js/sections/gui.js 가 화면 높이에 맞춰 설정 */
+.gui-pin{position:relative;width:1920px;height:1208px;background:var(--c-black)}
+.gui{position:sticky;top:0;height:1208px;background:var(--c-black)}
+.gui__frame{left:0;top:0;width:1920px;height:1208px;transform-origin:50% 0}
+.gui__frame > *{position:absolute}
+
+/* ---------- 상단 텍스트 (위치 고정, 내용만 전환) ---------- */
+.gui__copy{left:0;top:0;width:1920px;height:330px}
+.gui__step{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.gui__step.is-active{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.gui__step > *{position:absolute}
+.gui__title{left:270px;top:243px;font-family:"42dot Sans",var(--f-suit);font-weight:400;font-size:26px;line-height:normal;color:#fff;white-space:nowrap}
+.gui__title b{font-weight:700}
+.gui__num{left:1624px;top:243px;font-family:"42dot Sans",var(--f-suit);font-weight:400;font-size:26px;line-height:normal;color:#fff;white-space:nowrap}
+.gui__desc{left:270px;top:289px;width:913px;font-weight:400;font-size:20px;line-height:32px;letter-spacing:-.4px;color:rgba(255,255,255,.75)}
+.gui__desc--sm{font-size:18px;letter-spacing:-.36px}
+
+/* ---------- 와이드 디스플레이 (01 Cluster 기준 배치: Figma 591:3385 / 591:3386) ---------- */
+.gui-display{left:270px;top:415px;width:3233px;height:643px;transform-origin:0 0;will-change:transform;touch-action:pan-y}
+.gui-display__bezel{position:absolute;inset:0;background:#0a0c12;border:3.667px solid #dbe0eb;border-radius:44px}
+.gui-display__screen{position:absolute;left:24px;top:23px;width:3185px;height:597px;border-radius:19.8px;overflow:hidden;background:#05080e}
+
+/* 화면 컨테이너: 모두 스크린 전체 크기로 겹쳐 두고 clip-path 로 영역을 나눔
+   원본 5760×1080 중 x 0–2400 = 클러스터, x 2400–5760 = 센터페시아 */
+.gui-screen{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none}
+.gui-screen.is-shown{opacity:1;visibility:visible}
+.gui-screen--cluster{clip-path:inset(0 58.3333% 0 0)}
+.gui-screen--center{clip-path:inset(0 0 0 41.6667%)}
+.gui-screen > img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+
+/* 오버레이: 원본 이미지 px 좌표(5760×1080)를 그대로 사용 → 스크린 크기(3185px)로 축소
+   예) 원본에서 x=1200,y=300 인 요소는 style="left:1200px;top:300px" */
+.gui-overlay{position:absolute;left:0;top:0;width:5760px;height:1080px;transform:scale(.552951);transform-origin:0 0;pointer-events:none}
+.gui-overlay > *{position:absolute}
+/* 활성 화면의 오버레이 요소만 클릭 가능 (스크롤은 그대로 페이지로 전달됨) */
+.gui-screen.is-active .gui-overlay > *{pointer-events:auto}
+
+.gui__after{left:0;top:0;width:1920px;height:1208px;pointer-events:none}
+
+/* GSAP 미로드 시: 01 상태 그대로 노출 */
+.no-js .gui-screen[data-screen="cluster"],.no-js .gui-screen[data-screen="home"]{opacity:1;visibility:visible}

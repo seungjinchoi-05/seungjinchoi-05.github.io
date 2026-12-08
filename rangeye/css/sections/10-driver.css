@@ -1,15 +1,23 @@
-/* 10 DRIVER INFORMATION — Figma 551:3188 (1920×1208)
+/* 10 DRIVER INFORMATION — Figma 683:723 › 551:3188 (1920×1208)
    Day / Night 이미지 비교 슬라이더: 이미지 크기·위치 고정, 노출 영역(clip)만 변경 */
 .driver{height:1208px;background:var(--c-black)}
 .driver__title{left:270px;top:254px;width:1380px;color:#fff}
+/* 설명: SUIT Regular 20/40, 우측 정렬, 우측 끝 x=1650 */
+.driver__desc{left:1215px;top:407px;width:435px;font-weight:400;font-size:20px;line-height:40px;letter-spacing:-.6px;color:#fff;text-align:right;white-space:nowrap}
 
-.compare{left:0;top:585px;width:1920px;height:361px;border-radius:10.8px;overflow:hidden;background:#05080e;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.compare__img{position:absolute;left:0;top:0;width:1920px;height:361px;pointer-events:none;-webkit-user-drag:none}
+/* DAY MODE(좌측 상단) / NIGHT MODE(우측 상단) — 비교 뷰포트 바로 위, 텍스트 그리드(270 / 1650)에 정렬 */
+.driver__mode{top:566px;font-size:14px;line-height:20px;letter-spacing:.14em;color:rgba(255,255,255,.8);white-space:nowrap}
+.driver__mode--day{left:270px}
+.driver__mode--night{right:270px;text-align:right}
+
+.compare{left:0;top:604px;width:1920px;height:361px;border-radius:10.8px;overflow:hidden;background:#05080e;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.compare__img{position:absolute;left:0;top:0;width:1920px;height:361px;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .compare__day{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
-/* 중앙 라인(3px) + 드래그 히트 영역 */
-.compare__handle{position:absolute;top:0;left:var(--pos);width:44px;height:361px;margin-left:-20.5px;cursor:ew-resize;touch-action:none;outline:none}
-.compare__divider{position:absolute;left:20.5px;top:0;width:3px;height:361px;background:rgba(194,207,214,.95)}
-.compare__handle:focus-visible .compare__divider{box-shadow:0 0 0 2px var(--c-primary)}
+/* 중앙 구분선(8px, Figma 551:3219) + 원형 드래그 핸들 */
+.compare__handle{position:absolute;top:0;left:var(--pos);width:64px;height:361px;margin-left:-32px;cursor:ew-resize;touch-action:none;outline:none}
+.compare__divider{position:absolute;left:28px;top:0;width:8px;height:361px;background:rgba(194,207,214,.95)}
+.compare__knob{position:absolute;left:4px;top:152.5px;width:56px;height:56px;border-radius:50%;background:#000;border:1px solid #fff;display:flex;align-items:center;justify-content:center}
+.compare__handle:focus-visible .compare__knob{box-shadow:0 0 0 2px var(--c-primary)}
 .compare.is-dragging{cursor:ew-resize}
 
-.driver__gui-layer{left:0;top:585px;width:1920px;height:361px;pointer-events:none}
+.driver__gui-layer{left:0;top:604px;width:1920px;height:361px;pointer-events:none}
