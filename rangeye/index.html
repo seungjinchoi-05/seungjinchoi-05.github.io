@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;700&display=swap">
 <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-deer.webp" as="image">
@@ -23,7 +24,8 @@
 <link rel="stylesheet" href="css/sections/07-inspiration.css?v=20261208.6">
 <link rel="stylesheet" href="css/sections/08-color.css?v=20261208.6">
 <link rel="stylesheet" href="css/sections/09-type.css?v=20261208.6">
-<link rel="stylesheet" href="css/sections/10-driver.css?v=20261208.6">
+<link rel="stylesheet" href="css/sections/10-driver.css?v=20261208.7">
+<link rel="stylesheet" href="css/sections/11-gui.css?v=20261208.7">
 </head>
 <body>
 <!-- 1920px 캔버스: 피그마 프레임(Frame 407, 1920×13332) 좌표를 그대로 사용하고 화면 폭에 맞춰 배율 조정 -->
@@ -318,22 +320,105 @@
   </div>
 </section>
 
-<!-- ============ 10 DRIVER INFORMATION (551:3188) ============ -->
+<!-- ============ 10 DRIVER INFORMATION (Figma 683:723 › 551:3188) ============ -->
 <section class="sec driver" id="driver" data-section="driver" aria-labelledby="h-driver">
   <h2 class="driver__title display" id="h-driver">Driver <br>Information</h2>
-  <!-- Day / Night 비교: 두 이미지는 고정, 노출 영역(clip)만 변경 -->
+  <p class="driver__desc suit">주야간 주행 환경에 따라 컬러와 명암 대비를 조정하여<br>일관된 정보 인지와 안전한 순찰을 지원합니다.</p>
+  <p class="driver__mode driver__mode--day mono" aria-hidden="true">DAY MODE</p>
+  <p class="driver__mode driver__mode--night mono" aria-hidden="true">NIGHT MODE</p>
+  <!-- Day / Night 비교: 두 이미지는 크기·위치 고정, Day 레이어의 노출 영역(clip-path)만 변경 -->
   <div class="compare" data-compare style="--pos:50%">
-    <img class="compare__img compare__img--night" src="assets/img/driver-night@2x.webp" width="1920" height="361" alt="Night Mode 운전자 정보 화면" loading="lazy" decoding="async">
+    <img class="compare__img compare__img--night" src="assets/img/gui/home-night.webp" width="5760" height="1080" alt="Night Mode 홈 화면" decoding="async">
     <div class="compare__day">
-      <img class="compare__img" src="assets/img/driver-day@2x.webp" width="1920" height="361" alt="Day Mode 운전자 정보 화면" loading="lazy" decoding="async">
+      <img class="compare__img" src="assets/img/gui/home-day.webp" width="5760" height="1080" alt="Day Mode 홈 화면" decoding="async">
     </div>
     <div class="compare__handle" data-compare-handle role="slider" tabindex="0" aria-label="Day / Night 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
       <span class="compare__divider"></span>
+      <span class="compare__knob" aria-hidden="true">
+        <svg width="28" height="12" viewBox="0 0 28 12" fill="none"><path d="M6 1 1 6l5 5M22 1l5 5-5 5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
     </div>
   </div>
-  <!-- 추후 GUI 기능 인터랙션(버튼·게이지·숫자·영상) 레이어를 여기에 추가 -->
+  <!-- 추후 GUI 기능 인터랙션(버튼·게이지·숫자·영상) 레이어를 여기에 추가 (비교 뷰포트와 같은 좌표) -->
   <div class="driver__gui-layer" data-gui-layer hidden></div>
 </section>
+
+<!-- ============ 11 GUI 소개 (Figma 683:723 › 591:3373 · 591:3398 · 598:1196 · 598:1203 · 678:684) ============
+     01 Cluster → 02 Home → 03 Ecology Map → 04 Patrol Log → 05 Wildlife Management 을 하나의 sticky 구간에서 연속 재생.
+     · [data-gui-frame] 는 피그마 1920×1208 프레임 좌표계. 화면 높이에 맞춰 js/sections/gui.js 가 세로 위치·배율을 맞춤
+     · [data-gui-display] (베젤 + 스크린) 하나만 이동·축소 → 내부 화면·오버레이가 같은 좌표/비율로 함께 움직임
+     · 각 화면 컨테이너(#gui-screen-*)의 .gui-overlay 는 원본 이미지 좌표(5760×1080 px) 그대로 사용 -->
+<div class="gui-pin" id="gui" data-gui-pin>
+<section class="sec gui" data-section="gui" data-active-screen="cluster" aria-label="RANGEYE GUI 소개">
+  <div class="gui__frame" data-gui-frame>
+
+    <!-- 상단 텍스트: 위치 고정, 단계별 내용만 전환 -->
+    <div class="gui__copy" aria-live="polite">
+      <div class="gui__step is-active" data-gui-step="cluster">
+        <h3 class="gui__title"><span>Cluster—</span><b>야생동물 접근 시 종과 거리를 경고</b></h3>
+        <p class="gui__num">01</p>
+        <p class="gui__desc suit">속도, 배터리, RPM 등 주요 주행 정보를 제공하며, 야생동물 접근 시 종과 거리를 표시하여 안전한 순찰을 지원합니다.</p>
+      </div>
+      <div class="gui__step" data-gui-step="home">
+        <h3 class="gui__title"><span>Home—</span><b>열화상 감지 · 날씨 · 긴급 연락망을 한 화면에 통합</b></h3>
+        <p class="gui__num">02</p>
+        <p class="gui__desc suit">오늘의 순찰 구역과 담당 개체, 관리 현황을 한눈에 확인하고, 열화상 감지·날씨·긴급 연락망을 통합하여 제공합니다</p>
+      </div>
+      <div class="gui__step" data-gui-step="ecology">
+        <h3 class="gui__title"><span>Ecology Map—</span><b>순찰 경로와 관찰 지점을 지형도에 표시</b></h3>
+        <p class="gui__num">03</p>
+        <p class="gui__desc suit" style="width:851px">보호구역의 지형 위에 순찰 경로와 관찰 지점을 표시하고, 순찰 진행률과 다음 목적지 정보를 함께 제공합니다.</p>
+      </div>
+      <div class="gui__step" data-gui-step="patrol">
+        <h3 class="gui__title"><span>Patrol Log—</span><b>구간별 순찰 기록과 현장 정보 관리</b></h3>
+        <p class="gui__num">04</p>
+        <p class="gui__desc suit" style="width:851px">구간별 순찰 기록과 위험 요소를 확인하고, 사진과 메모를 첨부하여 순찰 결과를 관리합니다.</p>
+      </div>
+      <div class="gui__step" data-gui-step="wildlife">
+        <h3 class="gui__title"><span>Wildlife Management—</span><b>야생동물 감지와 개체 상태 모니터링</b></h3>
+        <p class="gui__num">05</p>
+        <p class="gui__desc gui__desc--sm suit" style="width:851px">야생동물의 종과 위치를 감지하고, 관리 개체의 생체 정보와 활동량을 모니터링합니다.</p>
+      </div>
+    </div>
+
+    <!-- 와이드 차량 디스플레이: 01 Cluster 기준 좌표(베젤 270,415 · 3233×643)에 놓고 GSAP 로 이동·축소 -->
+    <div class="gui-display" id="gui-display" data-gui-display>
+      <div class="gui-display__bezel"></div>
+      <div class="gui-display__screen" data-gui-screen-root>
+        <!-- 클러스터 영역(원본 x 0–2400) -->
+        <div class="gui-screen gui-screen--cluster is-active" id="gui-screen-cluster" data-screen="cluster">
+          <img src="assets/img/gui/home-night.webp" width="5760" height="1080" alt="" decoding="async">
+          <div class="gui-overlay" data-overlay="cluster"><!-- 속도계 · RPM · 배터리 · 야생동물 접근 경고 --></div>
+        </div>
+        <!-- 센터페시아 영역(원본 x 2400–5760) -->
+        <div class="gui-screen gui-screen--center" id="gui-screen-home" data-screen="home">
+          <img src="assets/img/gui/home-night.webp" width="5760" height="1080" alt="Home 화면" decoding="async">
+          <div class="gui-overlay" data-overlay="home"><!-- 열화상 영상 · 관리 현황 수치 · 카드 · 버튼 --></div>
+        </div>
+        <div class="gui-screen gui-screen--center" id="gui-screen-ecology" data-screen="ecology">
+          <img src="assets/img/gui/ecology-night.webp" width="5760" height="1080" alt="Ecology Map 화면" decoding="async">
+          <div class="gui-overlay" data-overlay="ecology"><!-- 순찰 경로 드로잉 · 차량 위치 이동 · 순찰 진행률 --></div>
+        </div>
+        <div class="gui-screen gui-screen--center" id="gui-screen-patrol" data-screen="patrol">
+          <img src="assets/img/gui/patrol-night.webp" width="5760" height="1080" alt="Patrol Log 화면" decoding="async">
+          <div class="gui-overlay" data-overlay="patrol"><!-- 순찰 기록 활성화 · 진행 시간 · 버튼 --></div>
+        </div>
+        <!-- 05: 클러스터 = 야생동물 감지, 센터페시아 = 개체관리 -->
+        <div class="gui-screen gui-screen--cluster" id="gui-screen-wildlife-detect" data-screen="wildlife-detect">
+          <img src="assets/img/gui/wildlife-night.webp" width="5760" height="1080" alt="" decoding="async">
+          <div class="gui-overlay" data-overlay="wildlife-detect"><!-- 야간 주행 영상 · 야생동물 감지 박스 · 차량 감속 --></div>
+        </div>
+        <div class="gui-screen gui-screen--center" id="gui-screen-wildlife" data-screen="wildlife">
+          <img src="assets/img/gui/wildlife-night.webp" width="5760" height="1080" alt="Wildlife Management 화면" decoding="async">
+          <div class="gui-overlay" data-overlay="wildlife"><!-- 개체 정보 · 활동량 그래프 --></div>
+        </div>
+      </div>
+    </div>
+    <!-- 추후: 05 이후 차량 내부 목업으로 이어지는 줌 아웃 레이어를 여기에 추가 (js/sections/gui.js 의 EXTEND 참고) -->
+    <div class="gui__after" data-gui-after hidden></div>
+  </div>
+</section>
+</div>
 
 </main>
 
@@ -348,7 +433,8 @@
 <script src="js/sections/inspiration.js?v=20261208.6" defer></script>
 <script src="js/sections/color.js?v=20261208.6" defer></script>
 <script src="js/sections/type.js?v=20261208.6" defer></script>
-<script src="js/sections/driver.js?v=20261208.6" defer></script>
+<script src="js/sections/driver.js?v=20261208.7" defer></script>
+<script src="js/sections/gui.js?v=20261208.7" defer></script>
 <script src="js/main.js?v=20261208.6" defer></script>
 </body>
 </html>
