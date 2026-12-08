@@ -17,8 +17,6 @@ a{color:inherit;text-decoration:none}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* 홈으로 돌아가는 SEUNGJIN (프로젝트 상세 소개 GNB와 같은 Inter Bold 18 · x60) */
-.home{position:fixed;z-index:60;left:calc(60 * var(--S));top:calc(26 * var(--S));padding:4px 0;font:700 max(15px,calc(18 * var(--S)))/1.06 "Inter","Helvetica Neue",Arial,sans-serif;color:#fff;mix-blend-mode:difference}
-.home:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ── 배치 원리 ─────────────────────────── */
 .sec{position:relative;background:var(--bg,#fafafa);color:var(--ink,#1a1a1a);overflow-x:clip}
@@ -251,7 +249,6 @@ img.a,.bx img.a{object-fit:cover}
 @media (max-width:1099px){
   :root{--S:1px}
   .vee{clip-path:polygon(0 0,50% calc(var(--va) * var(--S)),100% 0,100% 100%,0 100%)}
-  .home{left:20px;top:16px}
   .dk{display:none!important}
   .mb{display:block}
   .st{width:auto;height:auto;padding:72px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
