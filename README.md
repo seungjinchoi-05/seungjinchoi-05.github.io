@@ -4,7 +4,7 @@
 
 | 경로 | 내용 | 피그마 |
 |---|---|---|
-| `/` | 포트폴리오 홈 (조리개 스플래시·표지·About·Work(GRID/LIST)·Contact) | 최종 `310:6590` · WORK LIST `328:1187` |
+| `/` | 포트폴리오 홈 (조리개 스플래시·표지·About·Work(GRID/LIST)·Contact) | 최종 `310:6590` · WORK LIST `491:1559` |
 | `/starbucks/` | Starbucks 프로젝트 상세 소개 + `View Project ↗` | 「Starbucks Project_최종」 `247:1785` |
 | `/starbucks/project/` | Starbucks UI/UX Renewal 웹 퍼블리싱 (HTML/CSS, 개별 요소) | `395:3871` |
 | `/annyeong-weg/` | Annyeong Weg 웹 쇼잉 | 콘텐츠 `74:929` |
@@ -16,9 +16,8 @@
 ## 프로젝트 웹 쇼잉 추가하기
 1. `프로젝트명/` 폴더를 만들고 `starbucks/index.html`을 복사해 제목·설명·이미지 목록을 바꿉니다.
    좌측 상단 `SEUNGJIN` 링크(`https://seungjinchoi-05.github.io/`)는 그대로 둡니다.
-2. 홈 `index.html`의 WORK에서 해당 프로젝트를 링크로 바꿉니다. GRID 카드와 LIST 행 두 곳 모두:
-   `<div class="card is-soon" …>` → `<a class="card" href="프로젝트명/" target="_blank" rel="noopener">`,
-   `<div class="row is-soon" …>` → `<a class="row" href="…" target="_blank" rel="noopener">` (닫는 태그도 `</a>`, `준비 중` 표시는 삭제).
+2. 홈 `index.html`의 WORK에서 해당 프로젝트를 링크로 바꿉니다. GRID와 LIST 두 곳 모두 같은 카드 마크업입니다:
+   `<div class="card is-soon" …>` → `<a class="card" href="프로젝트명/" target="_blank" rel="noopener">` (닫는 태그도 `</a>`, `준비 중` 표시는 삭제).
 
 ## 구조
 - `assets/site.css` — 공통 토큰과 GNB (홈·웹 쇼잉 공용)
