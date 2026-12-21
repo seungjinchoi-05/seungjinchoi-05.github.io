@@ -190,11 +190,7 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
       <a class="head__brand" href="#top">S.JIN</a>
       <nav class="head__menu" aria-label="주 메뉴"><a href="#about">ABOUT</a><a href="#work">WORK</a></nav>
     </header>
-    <div class="tilt" id="tilt">
-      <i class="tilt__rule" aria-hidden="true"></i>
-      <span class="tilt__angle" id="tiltAngle" aria-hidden="true">6°</span>
-      <h1 class="tilt__word"><img src="assets/home/promote-sjin.svg" alt="promote s.jin" width="868" height="146"></h1>
-    </div>
+    <h1 style="margin:0;position:absolute;inset:0"><canvas style="display:block;width:100%;height:100%" aria-label="promote s.jin">promote s.jin</canvas></h1>
   </section>
 
   <!-- About -->
@@ -344,34 +340,6 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cover = document.getElementById('top');
 
-  /* ── 표지 기울기: 커서 X → 왼쪽 끝 -8° · 중앙 0° · 오른쪽 끝 +8°, 벗어나면 6°로 복귀 ── */
-  (function(){
-    var tilt = document.getElementById('tilt'), label = document.getElementById('tiltAngle');
-    var REST = 6, MAX = 8, EASE = 140;                 /* EASE: 관성 시간(ms). 클수록 느리게 따라옴 */
-    var now = REST, target = REST, raf = 0, last = 0;
-    function draw(){
-      tilt.style.transform = 'rotate(' + (-now).toFixed(3) + 'deg)';      /* +각도 = 오른쪽이 올라감 */
-      var t = (Math.round(now) || 0) + '°';
-      if(label.textContent !== t) label.textContent = t;
-    }
-    function frame(ts){
-      var dt = Math.min(ts - last, 50); last = ts;
-      now += (target - now) * (calm ? 1 : 1 - Math.exp(-dt/EASE));        /* 주사율과 무관한 lerp */
-      if(Math.abs(target - now) < .005){ now = target; raf = 0; draw(); return; }
-      draw(); raf = requestAnimationFrame(frame);
-    }
-    function aim(v){
-      target = v;
-      if(!raf){ last = performance.now(); raf = requestAnimationFrame(frame); }
-    }
-    cover.addEventListener('pointermove', function(e){
-      var r = cover.getBoundingClientRect(), p = (e.clientX - r.left) / r.width;
-      aim((Math.max(0, Math.min(1, p)) * 2 - 1) * MAX);
-    });
-    /* 터치: 가로 드래그만 전달되고(touch-action: pan-y) 세로 스크롤이 시작되면 pointercancel로 복귀 */
-    ['pointerleave','pointercancel'].forEach(function(n){ cover.addEventListener(n, function(){ aim(REST); }); });
-  })();
-
   /* ── TOP 버튼: 표지를 지나면 노출, 누르면 표지로 ── */
   var topBtn = document.getElementById('topBtn');
   function onScroll(){
@@ -487,5 +455,7 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
   }
 })();
 </script>
+<script src="gsap-3.13.min.js"></script>
+<script src="sjin-cover.js"></script>
 </body>
 </html>
