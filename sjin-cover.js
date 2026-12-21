@@ -21,7 +21,7 @@ return [px,base-y*h/(!b&&j===8?694:566)]
 }}
 
 return [new Path2D(paths.join(' ')),top]}
-const canvas=cover.querySelector('canvas'),ctx=canvas.getContext('2d'),header=cover.querySelector('header'),[logo]=shape(0)
+const canvas=cover.querySelector('canvas'),ctx=canvas.getContext('2d'),header=document.querySelector('.head'),[logo]=shape(0)
 const patterns={p:[30,17,17,17,30,16,16],r:[22,25,16,16,16],o:[14,17,17,17,14],m:[122,85,85,85,85],t:[8,8,30,8,8,8,6],e:[14,17,31,16,14],s:[15,16,14,1,30],'.':[1],j:[1,0,1,1,1,1,1,1,6],i:[1,0,1,1,1,1,1],n:[30,17,17,17,17]}
 let dots=[],col=0
 for(let ch of 'promotes.jin'){
@@ -73,7 +73,7 @@ cover.addEventListener('pointermove',pointer)
 cover.addEventListener('pointerdown',pointer)
 cover.addEventListener('pointerleave',()=>tilt(6))
 new ResizeObserver(resize).observe(canvas)
-header.querySelector('.head__brand').addEventListener('click',e=>{e.preventDefault();play()})
+header.querySelector('.head__brand').addEventListener('click',e=>{if(scrollY<2){e.preventDefault();play()}})
 resize()
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){state.t=3.3;state.a=6;paint()}else play()
 })();

@@ -52,11 +52,12 @@ html{scroll-behavior:smooth;scrollbar-gutter:stable}
 .tilt__angle{position:absolute;left:calc(445 * var(--k));bottom:calc(87 * var(--k));font:400 max(14px,calc(26 * var(--k)))/calc(31 / 26) var(--latin);white-space:nowrap}
 
 /* 헤더: S.JIN x80 · ABOUT x1641 · WORK x1773 · y42 (행 높이 48) */
-.head{position:absolute;z-index:2;inset:0 0 auto;font:400 max(14px,calc(18 * var(--u)))/max(40px,calc(48 * var(--u))) var(--poppins);letter-spacing:-.01em;color:#111}
+.head{position:fixed;z-index:39;inset:0 0 auto;mix-blend-mode:difference;pointer-events:none;font:400 max(14px,calc(18 * var(--u)))/max(40px,calc(48 * var(--u))) var(--poppins);letter-spacing:-.01em;color:white}
+.head a{pointer-events:auto}
+.head a:hover{text-decoration:underline;text-underline-offset:.2em}
 .head__brand,.head__menu{position:absolute;top:max(12px,calc(42 * var(--u)));white-space:nowrap}
-.head__brand{left:max(20px,calc(80 * var(--u)));font-size:max(20px,calc(24 * var(--u)));font-style:italic;font-weight:700;letter-spacing:-.04em}
-.head__menu{left:calc(100vw - 279 * var(--u))}
-.head__menu a+a{position:absolute;left:calc(132 * var(--u))}
+.head__brand{left:var(--pad);font-size:max(20px,calc(24 * var(--u)));font-style:italic;font-weight:700;letter-spacing:-.04em}
+.head__menu{right:var(--pad);display:flex;gap:max(24px,calc(73 * var(--u)))}
 
 /* ── About (310:6704) ────────────────────────── */
 .about{padding:max(80px,calc(170 * var(--u))) var(--pad) max(80px,calc(170 * var(--u)))}
@@ -149,8 +150,6 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
   .about__quote{grid-column:2}
   .cv{grid-column:1 / -1;max-width:640px}
   .cv__row{grid-template-columns:180px auto}
-  .head__menu{left:auto;right:max(20px,calc(94 * var(--u)));display:flex;gap:max(24px,calc(73 * var(--u)))}
-  .head__menu a+a{position:static}
 }
 @media (max-width:900px){
   .cover{--k:calc(78vw / 867.69)}
@@ -183,13 +182,14 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
 </style>
 </head>
 <body>
-<main>
-  <!-- 표지 -->
-  <section class="sec cover" id="top" tabindex="-1" aria-label="표지">
     <header class="head">
       <a class="head__brand" href="#top">S.JIN</a>
       <nav class="head__menu" aria-label="주 메뉴"><a href="#about">ABOUT</a><a href="#work">WORK</a></nav>
     </header>
+<main>
+  <!-- 표지 -->
+  <section class="sec cover" id="top" tabindex="-1" aria-label="표지">
+
     <h1 style="margin:0;position:absolute;inset:0"><canvas style="display:block;width:100%;height:100%" aria-label="promote s.jin">promote s.jin</canvas></h1>
   </section>
 
@@ -456,6 +456,6 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
 })();
 </script>
 <script src="gsap-3.13.min.js"></script>
-<script src="sjin-cover.js"></script>
+<script src="sjin-cover.js?v=header2"></script>
 </body>
 </html>
