@@ -11,35 +11,26 @@
 <meta property="og:url" content="https://seungjinchoi-05.github.io/">
 <link rel="canonical" href="https://seungjinchoi-05.github.io/">
 <script>
-/* 첫 진입·새로고침마다 조리개 스플래시. 상세 페이지에서 돌아온 경우(뒤로가기 · #work)와
-   모션 줄이기 설정에서는 생략합니다. 스플래시 동안에는 스크롤을 잠그고 화면 맨 위에 고정합니다. */
+/* 상세 페이지에서 돌아온 경우(뒤로가기 · #work)를 표시해 보던 위치와 보기 방식을 복원합니다. */
 (function(){var d=document.documentElement;d.classList.add('js');
-  var back=false;
-  try{ var nav=performance.getEntriesByType('navigation')[0]; back=(nav&&nav.type==='back_forward')||/^#(work|projects)$/.test(location.hash); }catch(e){}
-  if(back){ d.classList.add('is-return'); return; }
-  try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    d.classList.add('is-splash','is-locked');
-    if('scrollRestoration' in history) history.scrollRestoration='manual';   /* 새로고침 시 이전 스크롤 위치로 튀지 않도록 */
-  } }catch(e){}
+  try{ var nav=performance.getEntriesByType('navigation')[0];
+    if((nav&&nav.type==='back_forward')||/^#(work|projects)$/.test(location.hash)) d.classList.add('is-return'); }catch(e){}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;500&family=Noto+Sans+KR:wght@400;700&family=Inter:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;500&family=Noto+Sans+KR:wght@400;700&family=Inter:wght@400;700&family=Poppins:ital,wght@0,400;1,700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-/* 피그마 「최종(디벨롭 · 그래픽 진하게)」 310:6590 — 1920 프레임 수치를 --u(1px@1920) 배율로 옮김 */
+/* 피그마 최종 506:2483 — 1920 프레임 수치를 --u(1px@1920) 배율로 옮김 */
 :root{
+  --poppins:"Poppins","Helvetica Neue",Arial,sans-serif;
   --sans:"Zalando Sans","Helvetica Neue",Arial,sans-serif;
   --vh:1vh;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 @supports (height:1svh){:root{--vh:1svh}}
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
-/* 스플래시 동안 스크롤 잠금 — 표지(=스플래시)가 화면 전체를 덮은 채 고정 */
-html.is-locked,html.is-locked body{overflow:hidden;overscroll-behavior:none}
-html.is-locked body{touch-action:none}
-html.is-splash .cover{height:100vh;height:100dvh}
 .sec{position:relative;overflow:hidden;background:#fff}
 .sec__title,.about__body,.work__grid,.contact__grid{position:relative;z-index:1}
 .sec__title{font:400 max(26px,calc(36 * var(--u)))/normal var(--sans);color:#111;letter-spacing:0}
@@ -50,61 +41,22 @@ html.is-splash .cover{height:100vh;height:100dvh}
 .spin--rev{animation-direction:reverse}
 @keyframes spin{to{rotate:360deg}}
 
-/* ── 표지 (310:6591) ─────────────────────────── */
-.cover{height:calc(100 * var(--vh));min-height:560px;color:#111;background:#fff;--k:min(var(--u), calc(100 * var(--vh) / 1080))}
-html.is-cover-transition .cover{transition:background-color 1.3s var(--ease),color 1.3s var(--ease)}
-html.is-cover-transition .cover .gl{transition:background-color 1.3s var(--ease),opacity 1.3s var(--ease),transform 1.3s var(--ease)}
-html.is-cover-transition .cover .deco,
-html.is-cover-transition .cover .cross img,
-html.is-cover-transition .cover .rings,
-html.is-cover-transition .cover .particle{transition:filter 1.3s var(--ease),opacity 1.3s var(--ease)}
-html.is-cover-transition .cover .ap img{transition:filter 1.3s var(--ease)}
-html.is-cover-transition .cover .blade{transition:opacity 1.3s var(--ease),filter 1.3s var(--ease)}
-html.is-cover-transition .cover .cv-in{transition:opacity 1.3s var(--ease),color 1.3s var(--ease),transform 1.3s var(--ease),translate 1.3s var(--ease)}
-html.is-splash .cover{background:#050505;color:#f4f4f4}
-html.is-splash .cover .gl{background:#666}
-html.is-splash .cover .deco,
-html.is-splash .cover .ap img,
-html.is-splash .cover .cross img{filter:brightness(0) invert(1)}
-html.is-splash .cover .rings{opacity:.42}
-html.is-splash .cover .particle{opacity:.58}
-html.is-splash .cover .blade-line,
-html.is-splash .cover .gnode,
-html.is-splash .cover .cross img[src*="crosshair-dot"]{filter:url(#splash-line-only)}
+/* ── 표지 (500:2252) ───────────────────────────
+   사선·글자·각도를 .tilt 한 겹에 모아 화면 중앙을 축으로 함께 회전. 좌표는 0° 상태(504:1494)의 화면 중앙 기준 */
+.cover{height:calc(100 * var(--vh));min-height:560px;color:#111;touch-action:pan-y pinch-zoom;--k:calc(100vw / 1920)}
 .cover:focus{outline:none}
-.gl{position:absolute;z-index:0;background:#dcdcdc}
-.gl--v{top:0;bottom:0;width:1px}
-.gl--h{left:0;right:0;height:1px}
-.gl--v1{left:33.333%}.gl--v2{left:66.667%}
-.gl--h1{top:calc(220 / 1080 * 100%)}.gl--h2{top:calc(835 / 1080 * 100%)}
-.cover .deco{translate:-50% -50%}
-.gnode{width:max(6px,calc(9 * var(--k)))}
-.gnode--a{left:33.36%;top:calc(220.5 / 1080 * 100%)}.gnode--b{left:33.36%;top:calc(835.5 / 1080 * 100%)}
-.gnode--c{left:66.74%;top:calc(220.5 / 1080 * 100%)}.gnode--d{left:66.74%;top:calc(835.5 / 1080 * 100%)}
-.cring--b{left:calc(640.56 / 1920 * 100%);top:calc(220.56 / 1080 * 100%);width:calc(99.36 * var(--k));--dur:90s}
-.cring--a{left:calc(1281.53 / 1920 * 100%);top:calc(835.53 / 1080 * 100%);width:calc(245.06 * var(--k));--dur:140s}
+.tilt{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(-6deg);pointer-events:none;user-select:none}
+.tilt__rule{position:absolute;left:-150vmax;top:calc(-77.5 * var(--k));width:300vmax;height:1px;background:#111}
+.tilt__word{position:absolute;left:calc(-436.93 * var(--k));top:calc(-71.5 * var(--k));width:calc(867.69 * var(--k));margin:0}
+.tilt__word img{width:100%;height:auto}
+.tilt__angle{position:absolute;left:calc(445 * var(--k));bottom:calc(87 * var(--k));font:400 max(14px,calc(26 * var(--k)))/calc(31 / 26) var(--latin);white-space:nowrap}
 
-/* 조리개: 1920×1080 필드를 600 상자(×0.6 = 피그마 1152×648)로 축소 */
-.ap{position:absolute;z-index:1;left:50%;top:calc(527.5 / 1080 * 100%);width:calc(600 * var(--k));height:calc(600 * var(--k));transform:translate(-50%,-50%);pointer-events:none;clip-path:inset(0)}
-.field{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform:scale(var(--fs,.3));will-change:transform}
-.field>*{position:absolute}
-.rings{left:0;top:0;width:1920px;height:1080px;opacity:.86}
-.blade{left:620px;top:200px;width:680px;height:680px;transform-origin:50% 50%;will-change:transform,opacity}
-.cross{left:-3px;top:-1px;width:1920px;height:1080px;opacity:.7}
-.cross img{position:absolute}
-.particle{border-radius:50%}
-
-.c{position:absolute;z-index:2;font:400 max(11px,calc(14 * var(--k)))/calc(22 / 14) var(--sans);white-space:nowrap;margin:0}
-.c--r{text-align:right}
-.c--top{top:calc(46 / 1080 * 100%);opacity:.4}
-.c--l{left:max(20px,calc(119 * var(--u)))}
-.c--rr{right:max(20px,calc(118 * var(--u)))}
-.c-brand{left:50%;transform:translateX(-50%);font-size:max(13px,calc(16 * var(--k)));line-height:normal}
-.c-tag{top:calc(390 / 1080 * 100%);font-size:max(11px,calc(13 * var(--k)));line-height:normal}
-.c-head{top:calc(435 / 1080 * 100%);font-size:max(34px,calc(84 * var(--k)));line-height:.9;letter-spacing:-.05em}
-.c-kr{top:calc(650 / 1080 * 100%);font:400 max(14px,calc(20 * var(--k)))/1.6 var(--kr)}
-.c-cap{top:calc(925 / 1080 * 100%);left:50%;transform:translateX(-50%);text-align:center;font-size:max(11px,calc(13 * var(--k)));line-height:calc(23 / 13);opacity:.4}
-html.is-splash .cv-in{opacity:0}
+/* 헤더: S.JIN x80 · ABOUT x1641 · WORK x1773 · y42 (행 높이 48) */
+.head{position:absolute;z-index:2;inset:0 0 auto;font:400 max(14px,calc(18 * var(--u)))/max(40px,calc(48 * var(--u))) var(--poppins);letter-spacing:-.01em;color:#111}
+.head__brand,.head__menu{position:absolute;top:max(12px,calc(42 * var(--u)));white-space:nowrap}
+.head__brand{left:max(20px,calc(80 * var(--u)));font-size:max(20px,calc(24 * var(--u)));font-style:italic;font-weight:700;letter-spacing:-.04em}
+.head__menu{left:calc(100vw - 279 * var(--u))}
+.head__menu a+a{position:absolute;left:calc(132 * var(--u))}
 
 /* ── About (310:6704) ────────────────────────── */
 .about{padding:max(80px,calc(170 * var(--u))) var(--pad) max(80px,calc(170 * var(--u)))}
@@ -122,7 +74,7 @@ html.is-splash .cv-in{opacity:0}
 .about .ring-b{left:calc((1710.47 - 398.41) * var(--u));top:calc((1113.47 - 398.41) * var(--u));width:calc(796.82 * var(--u));--dur:240s}
 
 /* ── Work (310:6744 · LIST 491:1559) ─────────── */
-.work{padding:max(72px,calc(171 * var(--u))) 0 max(72px,calc(169 * var(--u))) var(--pad)}
+.work{padding:max(72px,calc(171 * var(--u))) 0 max(72px,calc(163 * var(--u))) var(--pad)}
 .work__grid{display:grid;grid-template-columns:calc(283 * var(--u)) minmax(0,1fr);grid-template-areas:"title title" "views body";row-gap:max(12px,calc(18 * var(--u)))}
 .work .sec__title{grid-area:title}
 .views{grid-area:views;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding-right:12px}
@@ -152,8 +104,8 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
 .card__desc{margin-top:calc(26 * var(--cu));font:400 calc(18 * var(--cu))/1.6 var(--kr);letter-spacing:.01em;color:#282828}
 .latin{font-family:"Inter",var(--kr)}
 
-.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:max(20px,calc(33 * var(--u)));padding-right:var(--pad)}
-.arrows{display:flex;gap:max(12px,calc(20 * var(--u)));margin-left:-5px}
+.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:max(20px,calc(25 * var(--u)));padding-right:var(--pad)}
+.arrows{display:flex;gap:8px;margin-left:-5px}
 .arrow{display:grid;place-items:center;width:36px;height:36px;color:#000;transition:color .25s,transform .25s var(--ease)}
 .arrow svg{width:24px;height:24px;overflow:visible}
 .arrow[aria-disabled="true"]{color:#c2c2c2;cursor:default}
@@ -169,8 +121,9 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
 .sheet .card__name span::after{bottom:calc(-6 * var(--cu))}
 .sheet .card__desc{margin-top:calc(25 * var(--cu))}
 .work .ring-c{left:calc((1716.58 - 398.41) * var(--u));top:calc((198.58 - 398.41) * var(--u));width:calc(796.82 * var(--u));--dur:240s}
-.work .orbit-plus{left:calc(221 * var(--u));top:calc(631 * var(--u));width:calc(18 * var(--u))}
-.work .orbit{left:calc((230 - 164) * var(--u));top:calc((640 - 164) * var(--u));width:calc(328 * var(--u));--dur:120s}
+/* 왼쪽 궤도 (491:1842): 중심 x-24 y625 — 화면 왼쪽 바깥에 중심을 두고 일부만 보이게 */
+.work .orbit-plus{left:calc(-40.0875 * var(--u));top:calc(608.9125 * var(--u));width:calc(32.175 * var(--u))}
+.work .orbit{left:calc(-310 * var(--u));top:calc(339 * var(--u));width:calc(572 * var(--u));height:calc(572 * var(--u));--dur:120s}
 
 /* ── Contact (310:6766) ─────────────────────── */
 .contact{min-height:max(460px,calc(858 * var(--u)));padding:max(72px,calc(170 * var(--u))) var(--pad) 0}
@@ -196,24 +149,11 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
   .about__quote{grid-column:2}
   .cv{grid-column:1 / -1;max-width:640px}
   .cv__row{grid-template-columns:180px auto}
-}
-/* ── 세로 화면 · 모바일 표지 ─────────────────── */
-@media (max-width:900px), (max-aspect-ratio:1/1){
-  .cover{--k:calc(min(100vw, 70 * var(--vh)) / 900)}
-  .gl--v,.gnode,.cring--a,.cring--b{display:none}
-  .gl--h1{top:11%}.gl--h2{top:87%}
-  .c--top{top:24px}
-  .c-brand{display:none}
-  .ap{top:47%;width:min(80vw,46 * var(--vh));height:min(80vw,46 * var(--vh))}
-  .c-tag.c--l{top:15%}.c-head.c--l{top:calc(15% + 26px)}
-  .c-kr.c--l{display:none}
-  .cover{--hs:max(34px,calc(84 * var(--k)));--ks:max(14px,calc(20 * var(--k)));--b0:calc(13% + 14px)}
-  .c-kr.c--rr{top:auto;bottom:var(--b0)}
-  .c-head.c--rr{top:auto;bottom:calc(var(--b0) + 3.2 * var(--ks) + 14px)}
-  .c-tag.c--rr{top:auto;bottom:calc(var(--b0) + 3.2 * var(--ks) + 14px + 1.8 * var(--hs) + 12px)}
-  .c-cap{top:auto;bottom:18px;font-size:11px}
+  .head__menu{left:auto;right:max(20px,calc(94 * var(--u)));display:flex;gap:max(24px,calc(73 * var(--u)))}
+  .head__menu a+a{position:static}
 }
 @media (max-width:900px){
+  .cover{--k:calc(78vw / 867.69)}
   .about__body{grid-template-columns:1fr;max-width:560px}
   .about__photo{max-width:320px}
   .about__quote{grid-column:auto;padding:16px 0 0}
@@ -243,67 +183,18 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
 </style>
 </head>
 <body>
-<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
-  <defs>
-    <filter id="splash-line-only" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-      <feMorphology in="SourceAlpha" operator="erode" radius="3" result="inner" />
-      <feComposite in="SourceAlpha" in2="inner" operator="out" result="outline" />
-      <feFlood flood-color="#f4f4f4" result="line-color" />
-      <feComposite in="line-color" in2="outline" operator="in" result="line-only" />
-    </filter>
-  </defs>
-</svg>
 <main>
   <!-- 표지 -->
   <section class="sec cover" id="top" tabindex="-1" aria-label="표지">
-    <i class="gl gl--v gl--v1 cv-in" aria-hidden="true"></i><i class="gl gl--v gl--v2 cv-in" aria-hidden="true"></i>
-    <i class="gl gl--h gl--h1 cv-in" aria-hidden="true"></i><i class="gl gl--h gl--h2 cv-in" aria-hidden="true"></i>
-    <img class="deco gnode gnode--a cv-in" src="assets/home/grid-node.svg" alt="" width="9" height="9">
-    <img class="deco gnode gnode--b cv-in" src="assets/home/grid-node.svg" alt="" width="9" height="9">
-    <img class="deco gnode gnode--c cv-in" src="assets/home/grid-node.svg" alt="" width="9" height="9">
-    <img class="deco gnode gnode--d cv-in" src="assets/home/grid-node.svg" alt="" width="9" height="9">
-    <img class="deco cring--b spin cv-in" src="assets/home/ring-cover-b.svg" alt="" width="99" height="99">
-    <img class="deco cring--a spin spin--rev cv-in" src="assets/home/ring-cover-a.svg" alt="" width="245" height="245">
-
-    <div class="ap" id="ap" aria-hidden="true">
-      <div class="field" id="field">
-        <img class="rings" id="rings" src="assets/home/lens-rings.svg" alt="" width="1920" height="1080">
-        <img class="blade blade-fill" src="assets/home/blade-1.svg" alt="" width="680" height="680">
-        <img class="blade blade-fill" src="assets/home/blade-2.svg" alt="" width="680" height="680">
-        <img class="blade blade-fill" src="assets/home/blade-3.svg" alt="" width="680" height="680">
-        <img class="blade blade-fill" src="assets/home/blade-4.svg" alt="" width="680" height="680">
-        <img class="blade blade-fill" src="assets/home/blade-5.svg" alt="" width="680" height="680">
-        <img class="blade blade-fill" src="assets/home/blade-6.svg" alt="" width="680" height="680">
-        <img class="blade blade-fill" src="assets/home/blade-7.svg" alt="" width="680" height="680">
-        <img class="blade blade-fill" src="assets/home/blade-8.svg" alt="" width="680" height="680">
-        <img class="blade blade-line" src="assets/home/blade-1.svg" alt="" width="680" height="680">
-        <img class="blade blade-line" src="assets/home/blade-2.svg" alt="" width="680" height="680">
-        <img class="blade blade-line" src="assets/home/blade-3.svg" alt="" width="680" height="680">
-        <img class="blade blade-line" src="assets/home/blade-4.svg" alt="" width="680" height="680">
-        <img class="blade blade-line" src="assets/home/blade-5.svg" alt="" width="680" height="680">
-        <img class="blade blade-line" src="assets/home/blade-6.svg" alt="" width="680" height="680">
-        <img class="blade blade-line" src="assets/home/blade-7.svg" alt="" width="680" height="680">
-        <img class="blade blade-line" src="assets/home/blade-8.svg" alt="" width="680" height="680">
-        <div class="cross">
-          <img src="assets/home/crosshair-lines.svg" alt="" width="71" height="69" style="left:925px;top:507px">
-          <img src="assets/home/crosshair-dot.svg" alt="" width="10" height="10" style="left:955.3px;top:535.3px">
-        </div>
-      </div>
+    <header class="head">
+      <a class="head__brand" href="#top">S.JIN</a>
+      <nav class="head__menu" aria-label="주 메뉴"><a href="#about">ABOUT</a><a href="#work">WORK</a></nav>
+    </header>
+    <div class="tilt" id="tilt">
+      <i class="tilt__rule" aria-hidden="true"></i>
+      <span class="tilt__angle" id="tiltAngle" aria-hidden="true">6°</span>
+      <h1 class="tilt__word"><img src="assets/home/promote-sjin.svg" alt="promote s.jin" width="868" height="146"></h1>
     </div>
-
-    <p class="c c--top c--l cv-in">DESIGN PORTFOLIO</p>
-    <h1 class="c c--top c-brand cv-in">SEUNGJIN</h1>
-    <p class="c c--top c--rr c--r cv-in">USER EXPERIENCE</p>
-
-    <p class="c c-tag c--l cv-in">[ BEFORE ]</p>
-    <p class="c c-head c--l cv-in">From<br>visuals.</p>
-    <p class="c c-kr c--l cv-in">전에는 시안에<br>시선을 빼앗겼지만,</p>
-
-    <p class="c c-tag c--rr c--r cv-in">[ NOW ]</p>
-    <p class="c c-head c--rr c--r cv-in">To<br>people.</p>
-    <p class="c c-kr c--rr c--r cv-in">이제 사용자의<br>눈으로 본다.</p>
-
-    <p class="c c-cap cv-in">APERTURE<br>A SHIFT IN PERSPECTIVE</p>
   </section>
 
   <!-- About -->
@@ -338,8 +229,8 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
   <section class="sec work" id="work" aria-labelledby="work-title">
     <span id="projects" aria-hidden="true"></span>
     <img class="deco ring-c spin spin--rev" src="assets/home/ring-lg.svg" alt="" width="797" height="797" loading="lazy">
-    <img class="deco orbit spin" src="assets/home/ring-orbit.svg" alt="" width="328" height="328" loading="lazy">
-    <img class="deco orbit-plus" src="assets/home/orbit-plus.svg" alt="" width="18" height="18">
+    <img class="deco orbit spin" src="assets/home/ring-orbit.svg" alt="" width="572" height="572" loading="lazy">
+    <img class="deco orbit-plus" src="assets/home/orbit-plus.svg" alt="" width="32" height="32">
     <div class="work__grid">
       <h2 class="sec__title" id="work-title">WORK</h2>
       <div class="views" role="group" aria-label="프로젝트 보기 방식">
@@ -451,143 +342,35 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
 (function(){
   var root = document.documentElement;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function clamp(v){ return v<0?0:v>1?1:v; }
-  function seg(p,a,b){ return clamp((p-a)/(b-a)); }
-  function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
-  function lerp(a,b,t){ return a+(b-a)*t; }
+  var cover = document.getElementById('top');
 
-  /* ── 표지 조리개 ─────────────────────────────── */
-  var cover = document.getElementById('top'), ap = document.getElementById('ap'), field = document.getElementById('field');
-  var blades = [].slice.call(document.querySelectorAll('.blade-fill'));
-  var lineBlades = [].slice.call(document.querySelectorAll('.blade-line'));
-  var ins = [].slice.call(cover.querySelectorAll('.cv-in'));
-
-  /* 초점 파티클 32개 (피그마 Focus particle 1–32) */
-  var P=[[1371.56,644.19,0],[1375.79,737.55,1],[1321.42,810.31,0],[1254.13,867.65,0],[1178.69,909.49,0],[1114.78,981.1,0],[1023.93,992.14,0],[934.83,985.16,0],[849.38,959.7,1],[754.19,966.36,0],[681.3,909.42,0],[622.51,840.81,0],[579.51,763.79,0],[553.28,681.81,0],[495.56,605.36,0],[500.91,512.74,1],[526.67,428.46,0],[566.42,351.02,0],[580.17,255.3,0],[650.11,195.07,0],[728.71,150.91,0],[812.46,123.85,0],[896.24,112.61,1],[983.84,72.47,0],[1071.62,96.98,0],[1150.9,137.4,0],[1218.92,191.39,0],[1309.97,223.42,0],[1355.29,303.61,0],[1381.63,387.58,1],[1393.34,476.37,0],[1386.18,561.75,0]];
-  P.forEach(function(p){ var i=document.createElement('img'); i.className='particle'; i.alt=''; i.src='assets/home/particle-'+(p[2]?'l':'s')+'.svg';
-    var s=p[2]?5.5:2.4; i.style.cssText='left:'+p[0]+'px;top:'+p[1]+'px;width:'+s+'px;height:'+s+'px'; field.appendChild(i); });
-
-  /* 날개 [x, y, 회전°]: 닫힘 → 중간 → 열림(피그마 표지 상태 · 불투명도 .46) */
-  var SHUT=[0,0,0];
-  var ROT =[[56.6,6.8,10.31],[35.2,44.8,6.3],[-6.8,56.6,7.45],[-44.8,35.2,9.91],[-56.6,-6.8,10.31],[-35.2,-44.8,6.3],[6.8,-56.6,7.45],[44.8,-35.2,9.91]];
-  var OPEN=[[134,16.2,24.06],[83.3,106.2,20.05],[-16.2,134,21.2],[-106.2,83.3,23.66],[-134,-16.2,24.06],[-83.3,-106.2,20.05],[16.2,-134,21.2],[106.2,-83.3,23.66]];
-  function mix(A,B,t){ return [lerp(A[0],B[0],t),lerp(A[1],B[1],t),lerp(A[2],B[2],t)]; }
-  function setBlades(b){                       /* b: 0 닫힘 · .5 중간 · 1 열림 */
-    var splash = root.classList.contains('is-splash');
-    blades.forEach(function(el,i){
-      var v = b<.5 ? mix(SHUT,ROT[i],ease(b*2)) : mix(ROT[i],OPEN[i],ease(b*2-1));
-      var transform='translate('+v[0].toFixed(2)+'px,'+v[1].toFixed(2)+'px) rotate('+(-v[2]).toFixed(3)+'deg)';
-      var opacity=(b<.5 ? lerp(1,.86,b*2) : lerp(.86,.46,b*2-1)).toFixed(3);
-      el.style.transform=transform;
-      el.style.opacity=splash ? '0' : opacity;
-      lineBlades[i].style.transform=transform;
-      lineBlades[i].style.opacity=splash ? opacity : '0';
-    });
-  }
-  var sEnd=.6, sStart=1;
-  function measure(){
-    sEnd = ap.offsetWidth/1000;                                   /* 600 상자 → 0.6 */
-    var short = Math.min(cover.clientWidth, cover.clientHeight);
-    sStart = Math.max(short*1.12/828, sEnd*1.8);                  /* 링 지름 828이 화면을 살짝 넘도록 */
-  }
-  function setZoom(z){
-    field.style.setProperty('--fs', lerp(sStart,sEnd,z).toFixed(4));
-    ap.style.clipPath = z>=1 ? '' : 'inset(' + (-(1-z)*3000).toFixed(1) + 'px)';
-  }
-  function setIntro(t){                         /* 그리드 → 글자 순으로 등장 */
-    var g = ease(seg(t,0,.55)), tx = seg(t,.25,1);
-    ins.forEach(function(el,i){
-      if(el.classList.contains('gl')){
-        el.style.opacity = g;
-        el.style.transform = el.classList.contains('gl--v') ? 'scaleY('+g+')' : 'scaleX('+g+')';
-      } else {
-        var d = ease(clamp(tx*1.3 - (i%4)*.08));
-        el.style.opacity = d;
-        el.style.translate = el.classList.contains('deco') ? '' : '0 '+((1-d)*14).toFixed(1)+'px';
-      }
-    });
-  }
-  function clearIntro(){ ins.forEach(function(el){ el.style.opacity=''; el.style.transform=''; el.style.translate=''; }); }
-
-  /* 표지에 머무는 동안 조리개가 천천히 커지고 작아지며 날개가 닫혔다 열림 */
-  var raf = 0, live = false, inView = true, motionStart = 0;
-  function coverMotion(now){
-    if(!live || !inView || calm){ raf=0; return; }
-    if(!motionStart) motionStart=now-4500;              /* 전환 직후에는 표지의 열린 상태에서 시작 */
-    var phase=((now-motionStart)%9000)/9000;
-    var wave=(1-Math.cos(phase*Math.PI*2))/2;
-    setZoom(lerp(.78,1,wave));
-    setBlades(lerp(.42,1,wave));
-    raf=requestAnimationFrame(coverMotion);
-  }
-  function startCoverMotion(){
-    if(!live || !inView || calm || raf) return;
-    raf=requestAnimationFrame(coverMotion);
-  }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      inView=es[0].isIntersecting;
-      if(inView) startCoverMotion();
-      else if(raf){ cancelAnimationFrame(raf); raf=0; }
-    }).observe(cover);
-  }
-
-  /* 스크롤 잠금: 스플래시가 끝날 때까지 휠·터치·키 스크롤을 막고 맨 위에 고정 */
-  var KEYS = {' ':1,'Spacebar':1,'PageDown':1,'PageUp':1,'ArrowDown':1,'ArrowUp':1,'Home':1,'End':1};
-  function block(e){ if(e.type !== 'keydown' || KEYS[e.key]) e.preventDefault(); }
-  function toTop(){ if(scrollY || scrollX) scrollTo({top:0, left:0, behavior:'instant'}); }
-  function lock(){
-    toTop();
-    ['wheel','touchmove','keydown'].forEach(function(n){ addEventListener(n, block, {passive:false}); });
-    addEventListener('scroll', toTop, {passive:true});        /* 브라우저 스크롤 복원·앵커 이동도 맨 위로 되돌림 */
-    addEventListener('load', toTop);
-  }
-  function unlock(){
-    ['wheel','touchmove','keydown'].forEach(function(n){ removeEventListener(n, block, {passive:false}); });
-    removeEventListener('scroll', toTop, {passive:true}); removeEventListener('load', toTop);
-    root.classList.remove('is-locked');
-    if('scrollRestoration' in history) history.scrollRestoration = 'auto';
-  }
-
-  function goLive(){
-    live = true;
-    unlock();
-    clearIntro();
-    var wasSplash=root.classList.contains('is-splash');
-    root.classList.remove('is-splash');
-    if(wasSplash && !calm){
-      root.classList.add('is-cover-transition');
-      setTimeout(function(){ root.classList.remove('is-cover-transition'); },1300);
+  /* ── 표지 기울기: 커서 X → 왼쪽 끝 -8° · 중앙 0° · 오른쪽 끝 +8°, 벗어나면 6°로 복귀 ── */
+  (function(){
+    var tilt = document.getElementById('tilt'), label = document.getElementById('tiltAngle');
+    var REST = 6, MAX = 8, EASE = 140;                 /* EASE: 관성 시간(ms). 클수록 느리게 따라옴 */
+    var now = REST, target = REST, raf = 0, last = 0;
+    function draw(){
+      tilt.style.transform = 'rotate(' + (-now).toFixed(3) + 'deg)';      /* +각도 = 오른쪽이 올라감 */
+      var t = (Math.round(now) || 0) + '°';
+      if(label.textContent !== t) label.textContent = t;
     }
-    setZoom(1); setBlades(1); startCoverMotion();
-  }
-
-  /* 스플래시: 크게 닫힌 조리개 → 열리며 축소 → 표지로 부드럽게 전환 (약 3초) */
-  measure();
-  if(root.classList.contains('is-splash')){
-    lock();
-    var failsafe = setTimeout(function(){ if(!live){ off(); goLive(); } }, 7000);   /* 어떤 경우에도 잠금이 남지 않게 */
-    var DUR = 3000, t0 = 0, skip = false;
-    setZoom(0); setBlades(0); setIntro(0);
-    var frame = function(now){
-      if(!t0) t0 = now;
-      if(skip){ t0 = Math.min(t0, now - DUR*.82); skip = false; }   /* 상호작용하면 빠르게 마무리 */
-      var p = clamp((now - t0)/DUR);
-      setZoom(ease(seg(p,.1,.78)));
-      setBlades(seg(p,.04,.82));
-      setIntro(seg(p,.55,1));
-      if(p<1) requestAnimationFrame(frame); else if(!live){ clearTimeout(failsafe); off(); goLive(); }
-    };
-    var hurry = function(){ skip = true; };
-    var evs = ['wheel','touchstart','keydown','pointerdown'];
-    var off = function(){ evs.forEach(function(n){ removeEventListener(n, hurry); }); };
-    evs.forEach(function(n){ addEventListener(n, hurry, {passive:true}); });
-    requestAnimationFrame(frame);
-  } else {
-    goLive();
-  }
-  /* bfcache로 돌아온 경우에도 잠금·스플래시가 남지 않게 */
-  addEventListener('pageshow', function(e){ if(e.persisted && !live) goLive(); });
+    function frame(ts){
+      var dt = Math.min(ts - last, 50); last = ts;
+      now += (target - now) * (calm ? 1 : 1 - Math.exp(-dt/EASE));        /* 주사율과 무관한 lerp */
+      if(Math.abs(target - now) < .005){ now = target; raf = 0; draw(); return; }
+      draw(); raf = requestAnimationFrame(frame);
+    }
+    function aim(v){
+      target = v;
+      if(!raf){ last = performance.now(); raf = requestAnimationFrame(frame); }
+    }
+    cover.addEventListener('pointermove', function(e){
+      var r = cover.getBoundingClientRect(), p = (e.clientX - r.left) / r.width;
+      aim((Math.max(0, Math.min(1, p)) * 2 - 1) * MAX);
+    });
+    /* 터치: 가로 드래그만 전달되고(touch-action: pan-y) 세로 스크롤이 시작되면 pointercancel로 복귀 */
+    ['pointerleave','pointercancel'].forEach(function(n){ cover.addEventListener(n, function(){ aim(REST); }); });
+  })();
 
   /* ── TOP 버튼: 표지를 지나면 노출, 누르면 표지로 ── */
   var topBtn = document.getElementById('topBtn');
@@ -601,7 +384,7 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
     if(history.replaceState) history.replaceState(null,'',location.pathname);
   });
   addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', function(){ measure(); onScroll(); });
+  addEventListener('resize', onScroll);
   onScroll();
 })();
 

@@ -4,7 +4,7 @@
 
 | 경로 | 내용 | 피그마 |
 |---|---|---|
-| `/` | 포트폴리오 홈 (조리개 스플래시·표지·About·Work(GRID/LIST)·Contact) | 최종 `310:6590` · WORK LIST `491:1559` |
+| `/` | 포트폴리오 홈 (기울기 인터랙션 표지·About·Work(GRID/LIST)·Contact) | 최종 `506:2483` · WORK LIST `491:1559` |
 | `/starbucks/` | Starbucks 프로젝트 상세 소개 + `View Project ↗` | 「Starbucks Project_최종」 `247:1785` |
 | `/starbucks/project/` | Starbucks UI/UX Renewal 웹 퍼블리싱 (HTML/CSS, 개별 요소) | `395:3871` |
 | `/annyeong-weg/` | Annyeong Weg 웹 쇼잉 | 콘텐츠 `74:929` |
@@ -23,4 +23,4 @@
 - `assets/site.css` — 공통 토큰과 GNB (홈·웹 쇼잉 공용)
 - `assets/showcase.css` — 웹 쇼잉 페이지 레이아웃
 - `assets/detail.css`·`assets/detail.js` — 프로젝트 상세(`shape-color/`, `realism/`) 공통: 1920 좌표 배치(`.at` + `--x/--y/--w`), 1200px 미만 세로 흐름, 호버 변형(`.morph`)
-- `assets/home/` — 표지 조리개 SVG(피그마에서 내보낸 원본), 섹션 조리개 링 `ring-*.svg`·`grid-node.svg`·`orbit-plus.svg`·`link-arrow.svg`(피그마 노드 수치 기준), 프로필 사진, 카드 커버 원
+- `assets/home/` — 표지 글자 `promote-sjin.svg`(피그마 벡터 원본), 섹션 조리개 링 `ring-*.svg`·`grid-node.svg`·`orbit-plus.svg`·`link-arrow.svg`(피그마 노드 수치 기준), 프로필 사진, 카드 커버 원
