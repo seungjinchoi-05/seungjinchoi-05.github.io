@@ -63,12 +63,13 @@ html{scroll-behavior:smooth;scrollbar-gutter:stable}
 .head__menu{right:var(--pad);display:flex;gap:max(24px,calc(73 * var(--u)))}
 
 /* ── About (310:6704) ────────────────────────── */
-.about{padding:max(80px,calc(170 * var(--u))) var(--pad) max(80px,calc(170 * var(--u)))}
-.about__body{display:grid;grid-template-columns:calc(405 * var(--u)) calc(587 * var(--u)) minmax(0,calc(670 * var(--u)));margin-top:max(14px,calc(18 * var(--u)))}
+.about{padding:max(80px,calc(170 * var(--u))) var(--pad) max(80px,calc(162 * var(--u)))}
+.about .sec__title{line-height:1.5}
+.about__body{display:grid;grid-template-columns:calc(405 * var(--u)) calc(587 * var(--u)) minmax(0,calc(670 * var(--u)));margin-top:calc(8 * var(--u))}
 .about__photo{width:100%;height:auto;aspect-ratio:405/506;object-fit:cover;background:#e6e6e6}
-.about__quote{align-self:end;padding-left:calc(20 * var(--u));font:400 max(14px,calc(18 * var(--u)))/1.4 var(--kr);letter-spacing:-.02em;color:rgba(42,43,48,.7)}
-.cv{margin-top:calc(70 * var(--u))}
-.cv__group+.cv__group{margin-top:max(36px,calc(63 * var(--u)))}
+.about__quote{align-self:end;padding-left:calc(20 * var(--u));font:400 max(14px,calc(18 * var(--u)))/calc(26 / 18) var(--kr);letter-spacing:-.02em;color:rgba(42,43,48,.7)}
+.cv{margin-top:calc(61 * var(--u))}
+.cv__group+.cv__group{margin-top:max(36px,calc(51 * var(--u)))}
 .cv__label{font:400 max(12px,calc(14 * var(--u)))/calc(26 / 14) var(--sans);letter-spacing:.04em;color:#111;margin-bottom:max(10px,calc(16 * var(--u)))}
 .cv__row{display:grid;grid-template-columns:calc(283 * var(--u)) auto;align-items:center}
 .cv__row+.cv__row{margin-top:max(4px,calc(7 * var(--u)))}
@@ -148,6 +149,10 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
 .top-btn:focus-visible{outline-offset:3px}
 
 /* ── 태블릿 ─────────────────────────────────── */
+@media (min-width:1201px){
+  .about__quote{align-self:start;margin-top:calc(506 * var(--u) - 2lh)}
+  .cv__row{grid-template-columns:min(calc(283 * var(--u)),calc(100% - 278px)) 1fr}
+}
 @media (max-width:1200px){
   .about__body{grid-template-columns:calc(405 * var(--u)) minmax(0,1fr)}
   .about__quote{grid-column:2}
