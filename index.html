@@ -19,13 +19,16 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;500&family=Noto+Sans+KR:wght@400;700&family=Inter:wght@400;700&family=Poppins:ital,wght@0,400;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;500&family=Noto+Sans+KR:wght@400;700&family=Poppins:ital,wght@0,400;0,500;0,700;1,700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* 피그마 최종 506:2483 — 1920 프레임 수치를 --u(1px@1920) 배율로 옮김 */
 :root{
-  --poppins:"Poppins","Helvetica Neue",Arial,sans-serif;
-  --sans:"Zalando Sans","Helvetica Neue",Arial,sans-serif;
+  --poppins:"Poppins","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --kr:var(--poppins);
+  --latin:var(--poppins);
+  --sans:var(--poppins);
+  --wordmark:"Zalando Sans","Helvetica Neue",Arial,sans-serif;
   --vh:1vh;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
@@ -103,7 +106,7 @@ a.card:hover .card__cover img{transform:scale(1.03)}
 .card__name svg{flex:none;width:calc(24 * var(--cu));height:calc(24 * var(--cu));transition:transform .3s var(--ease)}
 a.card:hover .card__name svg{transform:translate(2px,-2px)}
 .card__desc{margin-top:calc(26 * var(--cu));font:400 calc(18 * var(--cu))/1.6 var(--kr);letter-spacing:.01em;color:#282828}
-.latin{font-family:"Inter",var(--kr)}
+.latin{font-family:var(--poppins)}
 
 .ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:max(20px,calc(25 * var(--u)));padding-right:var(--pad)}
 .arrows{display:flex;gap:8px;margin-left:-5px}
@@ -134,7 +137,7 @@ a.card:hover .card__name svg{transform:translate(2px,-2px)}
 .contact__links a span{text-decoration:underline;text-decoration-color:#bfbfbf;text-underline-offset:3px;transition:text-decoration-color .2s}
 .contact__links a:hover span{text-decoration-color:#111}
 .contact__links img{margin-top:4px}
-.mark{position:absolute;z-index:0;left:calc(-24 * var(--u));bottom:calc(-60 * var(--u));margin:0;font:500 calc(420 * var(--u))/1 var(--sans);letter-spacing:-.04em;color:#f1f1f1;white-space:nowrap;user-select:none}
+.mark{position:absolute;z-index:0;left:calc(-24 * var(--u));bottom:calc(-60 * var(--u));margin:0;font:500 calc(420 * var(--u))/1 var(--wordmark);letter-spacing:-.04em;color:#f1f1f1;white-space:nowrap;user-select:none}
 .contact .ring-d{left:calc((1480.53 - 599.5) * var(--u));top:calc((711.5 - 599.5) * var(--u));width:calc(1199 * var(--u));--dur:300s}
 
 /* TOP: 표지를 지나면 노출 (피그마 310:6775) */
