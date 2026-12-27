@@ -65,7 +65,10 @@ ctx.lineWidth=.85/s;ctx.beginPath();let reach=w/(2*s)*fade;ctx.moveTo(960-reach,
 ctx.translate(1385,top(1385));ctx.rotate(-a*Math.PI/180);ctx.textAlign='right';ctx.font=Math.max(18,13/s)+'px Arial';ctx.fillText(Math.round(a)+'°',0,-10/s)
 }ctx.globalAlpha=1;header.style.opacity=smooth((t-2.65)/.64);header.style.visibility=t>2.65?'visible':'hidden'}
 function resize(){let d=Math.min(devicePixelRatio,2);canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;paint()}
-function play(){ready=false;gsap.killTweensOf(state);state.a=state.t=0;timeline=gsap.timeline({onUpdate:paint,onComplete:()=>ready=true}).to(state,{t:3.3,duration:3.3,ease:'none'}).to(state,{a:6,duration:.65,ease:'power2.inOut'},2.65)}
+function guardWheel(e){
+  if(!e.ctrlKey && e.deltaY>0 && scrollY<2 && timeline && timeline.isActive() && !ready) e.preventDefault()
+}
+function play(){ready=false;window.addEventListener('wheel',guardWheel,{passive:false});gsap.killTweensOf(state);state.a=state.t=0;timeline=gsap.timeline({onUpdate:paint,onComplete:()=>{ready=true;window.removeEventListener('wheel',guardWheel)}}).to(state,{t:3.3,duration:3.3,ease:'none'}).to(state,{a:6,duration:.65,ease:'power2.inOut'},2.65)}
 function tilt(a){if(ready)gsap.to(state,{a,duration:.48,overwrite:true,ease:'power3.out',onUpdate:paint})}
 
 function pointer(e){tilt(Math.max(-20,Math.min(20,(e.clientX/innerWidth-.5)*42)))}
