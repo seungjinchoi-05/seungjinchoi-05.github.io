@@ -38,8 +38,6 @@
 .motion-organic g{animation:spinPetals 3.3s linear .065s infinite both}
 .motion-division .half{animation:firstSplit 2.45s ease-in-out .065s infinite both}
 .motion-division .quarters{animation:secondSplit 2.45s ease-in-out .065s infinite both}
-.motion-division .cut1{animation:cutOne 2.45s ease-in-out .065s infinite both}
-.motion-division .cut2{animation:cutTwo 2.45s ease-in-out .065s infinite both}
 }
 @keyframes meet{0%,100%{transform:translateX(var(--offset))}50%{transform:none}}
 @keyframes blend{0%,18%,82%,100%{opacity:0}46%,54%{opacity:1}}
@@ -47,8 +45,6 @@
 @keyframes spinPetals{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
 @keyframes firstSplit{0%,20%,100%{opacity:0}24%,90%{opacity:1}}
 @keyframes secondSplit{0%,54%,94%,100%{opacity:0}58%,84%{opacity:1}}
-@keyframes cutOne{0%,4%{stroke-dashoffset:520;opacity:1}20%{stroke-dashoffset:0;opacity:1}24%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes cutTwo{0%,38%{stroke-dashoffset:520;opacity:1}54%{stroke-dashoffset:0;opacity:1}58%,100%{stroke-dashoffset:0;opacity:0}}
 .motion-division line{stroke:#021C5C;stroke-width:3;stroke-dasharray:520;opacity:0}
 @media(prefers-reduced-motion:reduce){.sc-step__art svg{transition:none!important}}
 </style>
@@ -139,7 +135,7 @@
           <span class="morph sc-step__art" tabindex="0" aria-label="분할 도형 (마우스를 올리면 색이 입혀짐)"><img src="assets/process-division.svg" alt="" width="366" height="366"><svg class="motion-division" aria-hidden="true" width="366" height="366" viewBox="0 0 366 366" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path class="half" d="M0 0H366L0 366Z" fill="#FF3F94"/>
 <g class="quarters"><path d="M0 0V366L183 183Z" fill="#425ECB"/><path d="M366 0V366L183 183Z" fill="#021C5C"/></g>
-<line class="cut1" x1="366" y1="0" x2="0" y2="366"/><line class="cut2" x1="0" y1="0" x2="366" y2="366"/></svg></span>
+</svg></span>
           <h3 class="sc-step__title">분할</h3>
           <p class="sc-step__desc">형태를 단순한 단위로 나누어 리듬감 있는 시각적 요소로 확장했습니다.</p>
         </li>
