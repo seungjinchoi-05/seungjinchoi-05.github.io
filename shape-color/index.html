@@ -43,9 +43,15 @@
 @keyframes blend{0%,18%,82%,100%{opacity:0}46%,54%{opacity:1}}
 @keyframes mirror{0%,100%{transform:scaleX(.01)}48%,52%{transform:scaleX(1)}}
 @keyframes spinPetals{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
-@keyframes firstSplit{0%,20%,100%{opacity:0}24%,90%{opacity:1}}
-@keyframes secondSplit{0%,54%,94%,100%{opacity:0}58%,84%{opacity:1}}
-.motion-division line{stroke:#021C5C;stroke-width:3;stroke-dasharray:520;opacity:0}
+@keyframes firstSplit{
+  0%,3%,97%,100%{transform:rotate(-45deg) scaleY(0) rotate(45deg)}
+  21%,79%{transform:rotate(-45deg) scaleY(1) rotate(45deg)}
+}
+@keyframes secondSplit{
+  0%,26%,74%,100%{transform:rotate(45deg) scaleY(0) rotate(-45deg)}
+  43%,57%{transform:rotate(45deg) scaleY(1) rotate(-45deg)}
+}
+.motion-division .half,.motion-division .quarters{transform-box:view-box;transform-origin:50% 50%}
 @media(prefers-reduced-motion:reduce){.sc-step__art svg{transition:none!important}}
 </style>
 </head>
