@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap');
+a.sj-return {
+  position:fixed; z-index:2147483646;
+  top:max(12px,min(2.1875vw,42px),env(safe-area-inset-top));
+  left:max(20px,min(6.25vw,120px),env(safe-area-inset-left));
+  display:inline-flex; align-items:center; min-height:44px; min-width:44px;
+  font:400 clamp(20px,1.25vw,24px)/1 Poppins,sans-serif;
+  letter-spacing:-.04em; text-decoration:none; color:white;
+  mix-blend-mode:difference; pointer-events:auto;
+}
+a.sj-return:hover {text-decoration:underline;text-underline-offset:5px}
+a.sj-return:focus-visible {outline:2px solid;outline-offset:4px}
